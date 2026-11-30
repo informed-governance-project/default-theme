@@ -1,40 +1,88 @@
 $(document).ready(function () {
-  const $sectorregulation = $('#id_sectorregulation');
-  const $workflow = $('#id_workflow');
-  $sectorregulation.find('option[data-regulation]').hide();
-  $workflow.find('option[data-sectorregulation]').hide();
+  const POLL_INTERVAL_MS = 2000;
+  // Backstop for a worker that dies mid-task without ever setting a final status.
+  const MAX_POLL_ATTEMPTS = 300;
 
+  const $form = $('#exportIncidentsForm');
+  const $regulation = $('#id_regulation');
+  // DropdownCheckboxSelectMultiple names the select after the field, not id_<field>.
+  const $sectorregulations = $('#sectorregulations');
+  const $reports = $('#workflows');
+  const $reportsField = $('#incident_export_reports');
 
-  $('#id_regulation').on('change', function () {
-    const selectedReg = $(this).val();
-    $sectorregulation.find('option').each(function () {
-      const srReg = $(this).data('regulation');
-      if (!srReg || srReg == selectedReg) {
-        $(this).show();
-      } else {
-        $(this).hide();
-      }
-    });
-    $sectorregulation.val('');
-    $workflow.val('');
-  });
+  function readJson(id) {
+    const $script = $(`#${id}`);
+    return $script.length ? JSON.parse($script.text()) : {};
+  }
 
-  $('#id_sectorregulation').on('change', function () {
-    const selectedSectorReg = $(this).val();
-    $workflow.find('option').each(function () {
-      const wfRegs = String($(this).data('sectorregulation') ?? '')
-        .split(',')
-        .filter(id => id !== '');
-      if (wfRegs.length === 0 || wfRegs.includes(selectedSectorReg)) {
-        $(this).show();
-      } else {
-        $(this).hide();
-      }
-    });
-    $workflow.val('');
-  });
+  const sectorregulationsByRegulation = readJson('incident_export_sectorregulations_by_regulation');
+  const reportsBySectorregulation = readJson('incident_export_reports_by_sectorregulation');
 
-  datePickers = [];
+  function readOptions($select) {
+    return $select.find('option').map(function () {
+      return { value: Number($(this).val()), text: $(this).text().trim() };
+    }).get();
+  }
+
+  const allSectorregulations = readOptions($sectorregulations);
+  const allReports = readOptions($reports);
+
+  // Rebuild a dropdown with the options allowed, keeping those still ticked.
+  function restrictOptions($select, allOptions, allowed) {
+    const selected = ($select.val() || []).map(Number);
+
+    // Destroy before the options change: the plugin restores the original select on
+    // destroy, so tearing it down afterwards would bring the old options back.
+    if ($select.data('multiselect')) {
+      $select.multiselect('destroy');
+    }
+
+    $select.empty();
+    allOptions
+      .filter(option => allowed.includes(option.value))
+      .forEach(option => {
+        const element = new Option(option.text, option.value);
+        element.selected = selected.includes(option.value);
+        $select.append(element);
+      });
+
+    initMultiselect($select);
+  }
+
+  // An empty choice stands for every option the choice above leads to.
+  function applyRegulationFilter() {
+    const regulation = $regulation.val();
+    const allowed = regulation
+      ? (sectorregulationsByRegulation[regulation] || [])
+      : allSectorregulations.map(option => option.value);
+    restrictOptions($sectorregulations, allSectorregulations, allowed);
+    applySectorregulationFilter();
+  }
+
+  function applySectorregulationFilter() {
+    const chosen = ($sectorregulations.val() || []).map(String);
+    const sectorregulations = chosen.length
+      ? chosen
+      : $sectorregulations.find('option').map(function () { return $(this).val(); }).get();
+    const allowed = [...new Set(sectorregulations.flatMap(id => reportsBySectorregulation[id] || []))];
+    restrictOptions($reports, allReports, allowed);
+  }
+
+  // A summary has one row per incident whatever its reports, so it takes no report filter.
+  function applyMode() {
+    const isDetailed = $form.find('input[name="mode"]:checked').val() === 'detailed';
+    $reportsField.toggleClass('d-none', !isDetailed);
+  }
+
+  initMultiselect($form);
+  applyRegulationFilter();
+  applyMode();
+
+  $regulation.on('change', applyRegulationFilter);
+  $sectorregulations.on('change', applySectorregulationFilter);
+  $form.find('input[name="mode"]').on('change', applyMode);
+
+  const datePickers = [];
   document.querySelectorAll('.input-group[data-td-target-input="nearest"]').forEach(function (groupEl) {
     const inputEl = groupEl.querySelector('.datetimepicker-input:not([disabled])');
     const defaultTempusdOptions = {
@@ -80,7 +128,7 @@ $(document).ready(function () {
     const maxDateAttr = inputEl?.getAttribute('data-max-date');
     const minDateAttr = inputEl?.getAttribute('data-min-date');
     const maxDate = maxDateAttr ? new Date(maxDateAttr) : undefined;
-    const minDate = maxDateAttr ? new Date(minDateAttr) : undefined;
+    const minDate = minDateAttr ? new Date(minDateAttr) : undefined;
     const options = {
       ...defaultTempusdOptions,
       restrictions: {
@@ -130,85 +178,93 @@ $(document).ready(function () {
     isUpdating = false;
   });
 
-  $("#exportIncidentsForm").on("submit", function (e) {
-    e.preventDefault();
-    const csrftoken = getCsrftoken();
-    const form = this;
-    const $form = $(form);
-    const url = $form.attr("action");
-    const formData = new FormData(form);
+  // Mirrors the markup django-bootstrap5 renders, so the alert is dismissible like the
+  // messages the server sends back.
+  function buildAlert(message) {
+    return (
+      `<div class="alert alert-danger alert-dismissible fade show" role="alert">${message}` +
+      `<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="${gettext('Close')}"></button></div>`
+    );
+  }
 
-    fetch(url, {
-      method: "POST",
-      headers: {
-        "X-CSRFToken": csrftoken,
-      },
-      body: formData
+  function showMessages(html) {
+    const messagesContainer = $('#messages-container');
+    if (messagesContainer.length && html) {
+      messagesContainer.html(html);
+    }
+  }
+
+  function closeModal() {
+    const modalEl = $form.closest('.modal');
+    if (!modalEl.length) return;
+
+    const modal = bootstrap.Modal.getInstance(modalEl[0]);
+    modalEl[0].addEventListener('hidden.bs.modal', () => {
+      document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+      document.body.classList.remove('modal-open');
+      document.body.style.removeProperty('overflow');
+      document.body.style.removeProperty('padding-right');
+    }, { once: true });
+    modal.hide();
+  }
+
+  function pollExportStatus(exportUuid, attempt = 1) {
+    fetch(`/incidents/export_incidents/${exportUuid}/status`, {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
     })
-      .then(response => {
-        if (!response.ok) {
-          return response.json().then(data => {
-            const modalEl = $form.closest(".modal");
-            if (modalEl.length) {
-              const modal = bootstrap.Modal.getInstance(modalEl[0]);
-              modalEl[0].addEventListener('hidden.bs.modal', () => {
-                document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
-                document.body.classList.remove('modal-open');
-                document.body.style.removeProperty('overflow');
-                document.body.style.removeProperty('padding-right');
-              }, { once: true });
-              modal.hide();
-            }
-            if (data.messages) {
-              const messagesContainer = $("#messages-container");
-              if (messagesContainer.length) {
-                messagesContainer.html(data.messages);
-              }
-              throw new Error(response.statusText);
-            }
-          });
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'RUNNING') {
+          if (attempt >= MAX_POLL_ATTEMPTS) {
+            stop_spinner();
+            closeModal();
+            showMessages(buildAlert(gettext('The export is taking longer than expected. Please try again later.')));
+            return;
+          }
+          setTimeout(() => pollExportStatus(exportUuid, attempt + 1), POLL_INTERVAL_MS);
+          return;
         }
 
-        let filename = "export.csv";
-        const disposition = response.headers.get("Content-Disposition") || "";
-        const match = disposition.match(/filename="?([^"]+)"?/);
-        if (match && match[1]) filename = match[1];
-
-        return response.blob().then(blob => ({ blob, filename }));
-      })
-      .then(({ blob, filename }) => {
-        const modalEl = $form.closest(".modal");
-        const link = document.createElement("a");
-
-        link.href = URL.createObjectURL(blob);
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
         stop_spinner();
+        closeModal();
 
-        if (modalEl.length) {
-          const modal = bootstrap.Modal.getInstance(modalEl[0]);
-          modalEl[0].addEventListener('hidden.bs.modal', () => {
-              // delete backdrop
-            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
-              // Restore body
-            document.body.classList.remove('modal-open');
-            document.body.style.removeProperty('overflow');
-            document.body.style.removeProperty('padding-right');
-          }, { once: true });
-          modal.hide();
+        if (data.status === 'DONE' && data.download_uuid) {
+          window.location = `/incidents/export_incidents/${data.download_uuid}/download`;
+          return;
         }
 
+        showMessages(data.messages);
       })
       .catch(error => {
-        console.error("Error:", error);
+        console.error('Error:', error);
         stop_spinner();
+      });
+  }
+
+  $form.on('submit', function (e) {
+    e.preventDefault();
+
+    load_spinner();
+
+    fetch($form.attr('action'), {
+      method: 'POST',
+      headers: { 'X-CSRFToken': getCsrftoken() },
+      body: new FormData(this),
+    })
+      .then(response => response.json().then(data => ({ ok: response.ok, data })))
+      .then(({ ok, data }) => {
+        if (!ok) {
+          stop_spinner();
+          closeModal();
+          showMessages(data.messages);
+          return;
+        }
+
+        pollExportStatus(data.export_uuid);
       })
-      .finally(() => stop_spinner());
+      .catch(error => {
+        console.error('Error:', error);
+        stop_spinner();
+      });
   });
 });
-
-
-
-
