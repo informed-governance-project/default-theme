@@ -174,8 +174,33 @@ window.initMultiselect = function (scope, overrides) {
       $select.multiselect('destroy');
     }
     $select.multiselect(config);
+    labelMultiselectButton($select);
   });
 };
+
+// The plugin hides the select behind a button of its own, which the select's label does not
+// describe, so a screen reader would announce the button with no name. Two forms of a page
+// can hold selects of the same name, hence the same id, such as a dashboard filter and an
+// export pop-up: the label is looked up within the select's form, and the ids given to the
+// label and the button are numbered rather than derived from the select's.
+let multiselectLabelCount = 0;
+
+function labelMultiselectButton($select) {
+  const selectId = $select.attr('id');
+  const plugin = $select.data('multiselect');
+  if (!selectId || !plugin) return;
+
+  const $scope = $select.closest('form').length ? $select.closest('form') : $(document);
+  const $label = $scope.find(`label[for="${CSS.escape(selectId)}"]`).first();
+  if (!$label.length) return;
+
+  multiselectLabelCount += 1;
+  if (!$label.attr('id')) {
+    $label.attr('id', `multiselect-label-${multiselectLabelCount}`);
+  }
+  const buttonId = `multiselect-button-${multiselectLabelCount}`;
+  plugin.$button.attr({ id: buttonId, 'aria-labelledby': `${$label.attr('id')} ${buttonId}` });
+}
 
 $(document).ready(function () {
   initMultiselect();

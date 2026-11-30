@@ -1,7 +1,7 @@
 $(document).ready(function () {
   const POLL_INTERVAL_MS = 2000;
   // Backstop for a worker that dies mid-task without ever setting a final status.
-  const MAX_POLL_ATTEMPTS = 150;
+  const MAX_POLL_ATTEMPTS = 300;
 
   const $form = $('#exportSecurityObjectivesForm');
   const $regulation = $('#id_regulation');
