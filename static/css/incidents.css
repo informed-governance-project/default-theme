@@ -162,3 +162,14 @@
     background-image: url('/static/images/icons/ico-contact-hover.svg');
     transition: background-image 0.25s ease-out;
 }
+
+/* Incident awaiting assignment to an operator: a bar on the leading edge of the first visible cell.
+   Bootstrap paints cell backgrounds with an inset shadow, which hides a shadow set on the row,
+   so the bar is stacked on top of that shadow. */
+#incidents-table tr.awaiting-assignment > td:not(.d-none):not(td:not(.d-none) ~ td) {
+    box-shadow: inset 4px 0 0 var(--bs-warning), inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+}
+
+#incidents-table .awaiting-assignment-badge {
+    width: fit-content;
+}
