@@ -175,3 +175,81 @@ $(document).ready(function () {
 
 });
 
+
+// Assignment of an incident notified without an operator. The dialog names who gains access,
+// and warns when the chosen operator is not the legal entity declared in the notification.
+$(document).ready(function () {
+  const $modal = $('#assign_incident');
+  const $select = $('#assign-company');
+  const $warning = $('#assign-warning');
+  const $mismatch = $('#assign-mismatch');
+  const $accessLoss = $('#assign-access-loss');
+  const $help = $('#assign-company-help');
+  const $confirm = $('#assign-confirm');
+
+  function normalise(name) {
+    return String(name || '').trim().toLowerCase();
+  }
+
+  function updateAssignWarnings() {
+    const $selected = $select.find('option:selected');
+    const isChosen = Boolean($select.val());
+    $confirm.prop('disabled', !isChosen);
+    $warning.toggleClass('d-none', !isChosen);
+    $mismatch.toggleClass('d-none', !isChosen || normalise($selected.text()) === normalise($modal.data('declared-name')));
+    const losesAccess = isChosen && $selected.data('notifier-loses-access') === true;
+    $accessLoss.toggleClass('d-none', !losesAccess);
+    if (isChosen) {
+      $warning.text($warning.data('message').replace('%(operator)s', $selected.text()));
+    }
+    if (losesAccess) {
+      $accessLoss.text(
+        $accessLoss.data('message')
+          .replace('%(user)s', $modal.data('notifier-name'))
+          .replace('%(operator)s', $selected.text())
+      );
+    }
+  }
+
+  $(document).on('click', '.assign_incident', function () {
+    const $trigger = $(this);
+    // attr, not data: jQuery would turn a numeric-looking name into a number
+    const declaredName = $trigger.attr('data-declared-name');
+    $modal.data('declared-name', declaredName);
+    $('#assign-incident-form').attr('action', $trigger.attr('data-assign-url'));
+    $('#assign-incident-ref').text($trigger.attr('data-incident-ref'));
+    $('#assign-declared-name').text(declaredName);
+    const notifierName = $trigger.attr('data-notifier-name');
+    $modal.data('notifier-name', notifierName || $help.data('unknown-notifier'));
+    $select.find('option:not(:first), optgroup').remove();
+    const companies = JSON.parse($trigger.attr('data-companies'));
+    const isRegulatorChoice = companies.some(function (company) { return !company.notifier_is_member; });
+    $help.text($help.data(isRegulatorChoice ? 'regulator-message' : 'notifier-message'));
+    function option(company) {
+      return $('<option>').val(company.id).text(company.name).data('notifier-loses-access', company.notifier_loses_access);
+    }
+    if (isRegulatorChoice) {
+      // Two groups, so that leaving the notifier's operators is a deliberate choice
+      const membersLabel = notifierName
+        ? $select.data('members-label').replace('%(user)s', notifierName)
+        : $select.data('members-label-unknown');
+      const $members = $('<optgroup>').attr('label', membersLabel);
+      const $others = $('<optgroup>').attr('label', $select.data('others-label'));
+      companies.forEach(function (company) {
+        (company.notifier_is_member ? $members : $others).append(option(company));
+      });
+      if ($members.children().length) {
+        $select.append($members);
+      }
+      $select.append($others);
+    } else {
+      companies.forEach(function (company) {
+        $select.append(option(company));
+      });
+    }
+    $select.val('');
+    updateAssignWarnings();
+  });
+
+  $select.on('change', updateAssignWarnings);
+});
