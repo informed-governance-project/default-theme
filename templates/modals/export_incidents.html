@@ -9,6 +9,8 @@
   <script src='{% static "js/export_incidents.js" %}'></script>
 {% endblock %}
 {% block content %}
+  {{ sectorregulations_by_regulation|json_script:"incident_export_sectorregulations_by_regulation" }}
+  {{ reports_by_sectorregulation|json_script:"incident_export_reports_by_sectorregulation" }}
   <div class="modal-content">
     <div class="modal-header bg-primary text-white px-4 small">
       <h5 class="modal-title" id="export_incidents_label">
@@ -26,40 +28,11 @@
       <div class="modal-body py-4 px-5">
         {% csrf_token %}
         {% bootstrap_form_errors form %}
+        {% bootstrap_field form.mode %}
         {% bootstrap_field form.regulation %}
-        <div class="mb-3 required-field">
-          <label for="id_sectorregulation" class="form-label">
-            {{ form.sectorregulation.label }}
-          </label>
-          <select name="sectorregulation"
-                  id="id_sectorregulation"
-                  class="form-select"
-                  required>
-            <option value selected>
-              ---------
-            </option>
-            {% for sr in form.fields.sectorregulation.queryset %}
-              <option value="{{ sr.id }}" data-regulation="{{ sr.regulation.id }}">
-                {{ sr }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
-        <div class="mb-3 required-field">
-          <label for="id_workflow" class="form-label">
-            {{ form.workflow.label }}
-          </label>
-          <select name="workflow" id="id_workflow" class="form-select" required>
-            <option value selected>
-              ---------
-            </option>
-            {% for wf in form.fields.workflow.queryset %}
-              <option value="{{ wf.id }}"
-                      data-sectorregulation="{{ wf.sectorregulation_ids|join:',' }}">
-                {{ wf }}
-              </option>
-            {% endfor %}
-          </select>
+        {% bootstrap_field form.sectorregulations %}
+        <div id="incident_export_reports">
+          {% bootstrap_field form.workflows %}
         </div>
         <div class="row">
           <div class="col-6">
