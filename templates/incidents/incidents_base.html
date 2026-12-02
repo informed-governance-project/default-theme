@@ -119,6 +119,18 @@
       </div>
     </div>
   </div>
+  {% if awaiting_assignment_count %}
+    <div class="alert alert-warning d-flex align-items-center gap-3"
+         role="status">
+      <i class="bi bi-exclamation-circle-fill h4 m-0" aria-hidden="true"></i>
+      <div>
+        <strong>
+          {% blocktranslate count counter=awaiting_assignment_count %}{{ counter }} incident is awaiting assignment to an operator.{% plural %}{{ counter }} incidents are awaiting assignment to an operator.{% endblocktranslate %}
+        </strong>
+        {% translate "Until you assign them, only you and the regulator can see them. Use the More options menu of each incident." %}
+      </div>
+    </div>
+  {% endif %}
   {% if filter.qs %}
     <table id="incidents-table"
            data-default-sort-field="{{ default_sort_field }}"
@@ -266,7 +278,9 @@
       <tbody>
         {% for incident in incidents %}
           {% timezone time_zone %}
-          <tr>
+          <tr {% if incident.is_awaiting_assignment and is_regulator or incident.is_awaiting_assignment and is_observer or incident.assignable_companies and not is_regulator %}
+                class="awaiting-assignment"
+              {% endif %}>
             <!-- Incident status  -->
             <td class="col-1 table-group-divider py-3
                        {% if not visible_columns.status %}
@@ -313,6 +327,11 @@
                   <span class="visually-hidden">{% translate "The incident has been closed" %}</span>
                 {% endif %}
               </div>
+              {% if incident.assignable_companies and not is_regulator %}
+                <span class="badge rounded-pill text-bg-warning d-block mt-2 awaiting-assignment-badge">{% translate "To assign" %}</span>
+              {% elif incident.is_awaiting_assignment and is_regulator or incident.is_awaiting_assignment and is_observer %}
+                <span class="badge rounded-pill text-bg-warning d-block mt-2 awaiting-assignment-badge">{% translate "Not assigned" %}</span>
+              {% endif %}
             </td>
             <!-- Incident last update date -->
             <td class="col-1 table-group-divider py-3
@@ -453,6 +472,11 @@
                        {% endif %}"
                 data-column="reference">
               {{ incident.incident_id }}
+              {% if not visible_columns.status %}
+                {% if incident.is_awaiting_assignment and is_regulator or incident.is_awaiting_assignment and is_observer or incident.assignable_companies and not is_regulator %}
+                  <span class="visually-hidden">{% translate "Awaiting assignment to an operator" %}</span>
+                {% endif %}
+              {% endif %}
             </td>
             <!-- Sectors -->
             <td class="col-2 table-group-divider py-3 px-2 list-sectors
@@ -591,6 +615,18 @@
                         </button>
                       </div>
                     </li>
+                    {% if incident.assignable_companies %}
+                      <li>
+                        <div class="dropdown-item">
+                          <button type="button"
+                                  class="btn btn-sm p-0 d-flex justify-content-start w-100 text-start assign_incident"
+                                  {% include "incidents/assign_incident_data.html" %}>
+                            <i class="custom-icon-assign h4" aria-hidden="true"></i>
+                            {% translate "Assign to an operator" %}
+                          </button>
+                        </div>
+                      </li>
+                    {% endif %}
                     {% block more_options_actions %}
                     {% endblock %}
                   </ul>
@@ -612,6 +648,16 @@
 {% endif %}
 <!-- Modal dialogs -->
 {% block content_modals %}
+  <div class="modal fade"
+       id="assign_incident"
+       data-bs-keyboard="false"
+       tabindex="-1"
+       aria-labelledby="assign_incident_label"
+       aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      {% include "modals/assign_incident.html" %}
+    </div>
+  </div>
   <div class="modal fade"
        id="access_log"
        data-bs-keyboard="false"
@@ -674,6 +720,9 @@
             {% bootstrap_field filter.form.incident_status label_class="fw-bold" wrapper_class="mb-3" %}
             {% bootstrap_field filter.form.is_significative_impact label_class="fw-bold" wrapper_class="mb-3" %}
             {% bootstrap_field filter.form.affected_sectors label_class="fw-bold" wrapper_class="affected-sector-filter mb-3" %}
+            {% if is_regulator and not is_regulator_incidents %}
+              {% bootstrap_field filter.form.operator_assignment label_class="fw-bold" wrapper_class="mb-3" %}
+            {% endif %}
           </div>
           <div class="modal-footer">
             <button class="btn btn-secondary btn-sm spinner-trigger"

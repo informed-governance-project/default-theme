@@ -562,3 +562,40 @@ function syncConditionals() {
     }
   });
 }
+
+// Legal Entity Name of an operator user: locked to the operator in use, unless the user
+// notifies for another legal entity, in which case the incident is linked to no operator.
+$(document).ready(function () {
+  const $legalEntity = $('#legal-entity');
+  if (!$legalEntity.length) {
+    return;
+  }
+  const $name = $('#id_0-company_name');
+  const $flag = $('#id_0-notify_for_other_entity');
+  const $notifyOther = $('#notify-other-entity');
+  const $backToOperator = $('#back-to-operator');
+  const $help = $('#other-entity-help');
+
+  function setOtherEntity(isOther) {
+    $flag.val(isOther ? 'True' : 'False');
+    $name.prop('disabled', !isOther);
+    $notifyOther.toggleClass('d-none', isOther);
+    $backToOperator.toggleClass('d-none', !isOther);
+    // A live region: setting its text is what gets the change announced
+    $help.text(isOther ? $help.data('message') : '');
+  }
+
+  $notifyOther.on('click', function () {
+    setOtherEntity(true);
+    $name.val('').trigger('focus');
+  });
+
+  $backToOperator.on('click', function () {
+    $name.val($legalEntity.data('company-name'));
+    setOtherEntity(false);
+    $notifyOther.trigger('focus');
+  });
+
+  // Coming back to this step after choosing another legal entity
+  setOtherEntity($flag.val() === 'True');
+});

@@ -1,0 +1,73 @@
+{% load i18n %}
+<div class="modal-content">
+  <div class="modal-header bg-primary text-white px-4 small">
+    <h5 class="modal-title" id="assign_incident_label">
+      {% translate "Assign incident" %} <span id="assign-incident-ref"></span>
+    </h5>
+    <button type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="{% translate 'Close' %}">
+    </button>
+  </div>
+  <form id="assign-incident-form" method="post" action="#">
+    {% csrf_token %}
+    <div class="modal-body py-4 px-5">
+      <p>
+        {% translate "Declared legal entity:" %}
+        <strong id="assign-declared-name"></strong>
+      </p>
+      <div class="required-field">
+        <label for="assign-company" class="form-label fw-bold">
+          {% translate "Operator" %}
+        </label>
+        <select id="assign-company"
+                name="company"
+                class="form-select"
+                required
+                aria-describedby="assign-company-help"
+                data-members-label="{% translate 'Operators of %(user)s' %}"
+                data-members-label-unknown="{% translate 'Operators of the user who notified the incident' %}"
+                data-others-label="{% translate 'Other operators' %}">
+          <option value="">
+            {% translate "Select an operator" %}
+          </option>
+        </select>
+        <div id="assign-company-help"
+             class="form-text"
+             data-notifier-message="{% translate 'Only the operators you are attached to are listed.' %}"
+             data-regulator-message="{% translate 'The operators of the user who notified the incident are listed first.' %}"
+             data-unknown-notifier="{% translate 'The user who notified the incident' %}">
+        </div>
+      </div>
+      <div id="assign-mismatch"
+           class="alert alert-danger small mt-3 mb-0 d-none"
+           role="alert">
+        {% translate "The selected operator differs from the declared legal entity. Check that the incident concerns this operator before confirming." %}
+      </div>
+      <div id="assign-access-loss"
+           class="alert alert-danger small mt-3 mb-0 d-none"
+           role="alert"
+           data-message="{% translate '%(user)s is not a member of %(operator)s and will lose access to this incident.' %}">
+      </div>
+      <div id="assign-warning"
+           class="alert alert-warning small fw-bold mt-3 mb-0 d-none"
+           role="status"
+           data-message="{% translate 'All users of %(operator)s will have access to this incident and its reports.' %}">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button"
+              class="btn btn-sm btn-secondary"
+              data-bs-dismiss="modal">
+        {% translate "Cancel" %}
+      </button>
+      <button id="assign-confirm"
+              type="submit"
+              class="btn btn-sm btn-primary"
+              disabled>
+        {% translate "Confirm assignment" %}
+      </button>
+    </div>
+  </form>
+</div>

@@ -2,10 +2,38 @@
 {% load i18n %}
 <div class="row">
   <div class="col-12 required-field">
-    <label class="h6">
+    <label class="h6" for="{{ wizard.form.company_name.id_for_label }}">
       {{ _("Legal Entity Name") }}
     </label>
-    {% bootstrap_field wizard.form.company_name show_label=False placeholder=_("Name") %}
+    {% if active_company %}
+      <div id="legal-entity"
+           class="d-flex flex-column flex-lg-row gap-lg-3 align-items-lg-start"
+           data-company-name="{{ active_company.name }}">
+        <div class="flex-grow-1">
+          {% bootstrap_field wizard.form.company_name show_label=False placeholder=_("Name") %}
+        </div>
+        <button id="notify-other-entity"
+                type="button"
+                class="btn btn-sm btn-outline-primary mb-3"
+                aria-controls="id_0-company_name">
+          {% translate "I want to notify for another legal entity" %}
+        </button>
+        <button id="back-to-operator"
+                type="button"
+                class="btn btn-sm btn-link mb-3 d-none"
+                aria-controls="id_0-company_name">
+          {% blocktranslate with name=active_company.name %}Back to {{ name }}{% endblocktranslate %}
+        </button>
+      </div>
+      <p id="other-entity-help"
+         class="small text-body-secondary"
+         role="status"
+         data-message="{% translate 'The incident will not be linked to any operator: only you and the regulator will see it until you assign it to an operator you are attached to.' %}">
+      </p>
+      {{ wizard.form.notify_for_other_entity }}
+    {% else %}
+      {% bootstrap_field wizard.form.company_name show_label=False placeholder=_("Name") %}
+    {% endif %}
   </div>
   <div class="col-12 required-field">
     <label class="h6">

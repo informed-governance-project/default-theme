@@ -13978,6 +13978,10 @@ a.changelink {
   background-image: url("/static/images/icons/ico-log.svg");
 }
 
+.custom-icon-assign {
+  background-image: url("/static/images/icons/ico-assign.svg");
+}
+
 .custom-icon-more-options {
   background-image: url("/static/images/icons/ico-more-options.svg");
 }

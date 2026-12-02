@@ -1,0 +1,1 @@
+data-bs-toggle="modal" data-bs-target="#assign_incident" data-assign-url="{% url 'assign_incident' incident.public_id %}" data-incident-ref="{{ incident.incident_id }}" data-declared-name="{{ incident.company_name }}" data-companies="{{ incident.assignable_companies }}" data-notifier-name="{{ incident.contact_user.get_full_name }}"
