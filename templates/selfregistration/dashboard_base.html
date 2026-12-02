@@ -1,0 +1,249 @@
+{% extends "selfregistration/base.html" %}
+{% load i18n static %}
+{% block bootstrap5_extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet"
+        href="{% static 'css/selfregistration_dashboard.css' %}">
+{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h2 class="h3 fw-bolder">
+        {% translate "Dashboard" %}
+      </h2>
+      <div class="hr-separator">
+      </div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <form method="get" action="{% url dashboard_url_name %}" role="search">
+        <label class="visually-hidden" for="procedure-search">
+          {% translate "Search procedures" %}
+        </label>
+        {% for name, values in filter_params.lists %}
+          {% for value in values %}
+            <input type="hidden" name="{{ name }}" value="{{ value }}">
+          {% endfor %}
+        {% endfor %}
+        <div class="input-group input-group-sm">
+          <button class="btn btn-outline-dark"
+                  type="submit"
+                  aria-label="{% translate 'Search' %}">
+            <img src="{% static 'images/self-registration/ico-search.svg' %}"
+                 width="16"
+                 height="16"
+                 alt="">
+          </button>
+          <input class="form-control border-dark"
+                 type="search"
+                 id="procedure-search"
+                 name="search"
+                 value="{{ search }}"
+                 placeholder="{% translate 'Search procedures' %}">
+        </div>
+      </form>
+      <button type="button"
+              class="btn btn-filter-gray btn-sm d-inline-flex align-items-center gap-1"
+              data-bs-toggle="modal"
+              data-bs-target="#sr-filters"
+              aria-haspopup="dialog">
+        {% translate "Filter" %}
+        {% if filter_params %}
+          <span>({% translate "Active" %})</span>
+        {% endif %}
+        <img src="{% static 'images/self-registration/ico-filter.svg' %}"
+             width="18"
+             height="18"
+             alt="">
+      </button>
+      {% block dashboard_toolbar_actions %}
+      {% endblock %}
+      <button type="button"
+              class="btn p-1 border-0"
+              data-bs-toggle="modal"
+              data-bs-target="#sr-status-legend"
+              title="{% translate 'Status legend' %}"
+              aria-label="{% translate 'Status legend' %}">
+        <img src="{% static 'images/self-registration/ico-legend.svg' %}"
+             width="24"
+             height="24"
+             alt="">
+      </button>
+    </div>
+  </div>
+  {% block dashboard_status_groups %}
+  {% endblock %}
+  {% if answer_rows %}
+    <div class="table-responsive sr-dashboard-table-wrap">
+      <table class="table table-striped align-middle sr-dashboard-table">
+        <caption class="visually-hidden">{% translate "Procedures" %}</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              {% translate "Status" %}
+            </th>
+            <th scope="col">
+              {% translate "Creation date" %}
+            </th>
+            <th scope="col">
+              {% if is_regulator %}
+                {% translate "Operator" %}
+              {% else %}
+                {% translate "Procedure" %}
+              {% endif %}
+            </th>
+            <th scope="col">
+              {% translate "Regulator" %}
+            </th>
+            <th scope="col">
+              {% translate "Regulation" %}
+            </th>
+            <th scope="col">
+              {% translate "Reference" %}
+            </th>
+            <th scope="col">
+              {% translate "Sectors" %}
+            </th>
+            <th scope="col">
+              {% translate "Actions" %}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for answer, tone, icon in answer_rows %}
+            <tr>
+              <td>
+                {% include "selfregistration/status_badge.html" with tone=tone icon=icon label=answer.get_status_display only %}
+              </td>
+              <td class="text-nowrap">
+                {{ answer.creation_date|date:"SHORT_DATE_FORMAT" }}
+                <br>
+                <span class="small text-body-secondary"><i class="bi bi-clock" aria-hidden="true"></i> {{ answer.creation_date|time:"H:i" }}</span>
+              </td>
+              <td>
+                {% if is_regulator %}
+                  {% if answer.company_name %}
+                    {{ answer.company_name }}
+                  {% elif answer.company %}
+                    {{ answer.company.name }}
+                  {% else %}
+                    —
+                  {% endif %}
+                {% else %}
+                  {{ answer.procedure_template.name }}
+                {% endif %}
+              </td>
+              <td>
+                {{ answer.procedure_template.regulator }}
+              </td>
+              <td>
+                {{ answer.procedure_template.regulation }}
+              </td>
+              <th scope="row" class="text-break fw-normal">
+                {{ answer.reference }}
+              </th>
+              <td>
+              </td>
+              <td class="border-left-dashed">
+                {% url 'selfregistration_procedure' answer.public_id as procedure_url %}
+                <div class="d-flex align-items-center gap-2">
+                  {% if is_regulator %}
+                    <button class="btn p-1 border-0"
+                            type="button"
+                            disabled
+                            aria-label="{% translate 'Open procedure (unavailable)' %}">
+                      <img src="{% static 'images/self-registration/ico-edit.svg' %}"
+                           width="20"
+                           height="20"
+                           alt="">
+                    </button>
+                  {% else %}
+                    <a class="btn p-1 border-0"
+                       href="{{ procedure_url }}"
+                       title="{% translate 'Open procedure' %}"
+                       aria-label="{% translate 'Open procedure' %}">
+                      <img src="{% static 'images/self-registration/ico-edit.svg' %}"
+                           width="20"
+                           height="20"
+                           alt="">
+                    </a>
+                  {% endif %}
+                  <button class="btn p-1 border-0"
+                          type="button"
+                          disabled
+                          aria-label="{% translate 'Download PDF report (unavailable)' %}">
+                    <img src="{% static 'images/self-registration/ico-pdf.svg' %}"
+                         width="20"
+                         height="20"
+                         alt="">
+                  </button>
+                  {% if not is_regulator %}
+                    <button class="btn p-1 border-0"
+                            type="button"
+                            disabled
+                            aria-label="{% translate 'Delete procedure (unavailable)' %}">
+                      <img src="{% static 'images/self-registration/ico-trash.svg' %}"
+                           width="20"
+                           height="20"
+                           alt="">
+                    </button>
+                  {% endif %}
+                  <div class="dropdown">
+                    <button class="btn p-1 border-0"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            data-bs-config='{"popperConfig":{"strategy":"fixed"}}'
+                            aria-expanded="false"
+                            title="{% translate 'More options' %}"
+                            aria-label="{% translate 'More options' %}">
+                      <img src="{% static 'images/self-registration/ico-more-options.svg' %}"
+                           width="20"
+                           height="20"
+                           alt="">
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      {% if not is_regulator %}
+                        <li>
+                          <a class="dropdown-item" href="{{ procedure_url }}">{% translate "Open procedure" %}</a>
+                        </li>
+                      {% endif %}
+                      <li>
+                        <button class="dropdown-item" type="button" disabled>
+                          <img src="{% static 'images/self-registration/ico-log.svg' %}"
+                               width="20"
+                               height="20"
+                               alt="">
+                          {% translate "Access Log" %}
+                        </button>
+                      </li>
+                      <li>
+                        <button class="dropdown-item" type="button" disabled>
+                          <img src="{% static 'images/self-registration/ico-versioning.svg' %}"
+                               width="20"
+                               height="20"
+                               alt="">
+                          {% translate "Versions" %}
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif search or filter_params %}
+    <p class="text-body-secondary">
+      {% translate "No procedures match your filters." %}
+    </p>
+  {% else %}
+    <p class="text-body-secondary">
+      {% translate "No procedures yet." %}
+    </p>
+  {% endif %}
+{% endblock %}
+{% block app_modals %}
+  {% include "selfregistration/dashboard_filters.html" %}
+  {% include "selfregistration/status_legend.html" %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "selfregistration/dashboard_base.html" %}
+{% load i18n %}
+{% block dashboard_toolbar_actions %}
+  <button type="button" class="btn btn-outline-dark btn-sm" disabled>
+    <i class="bi bi-download" aria-hidden="true"></i> {% translate "Export" %}
+  </button>
+{% endblock %}
+{% block dashboard_status_groups %}
+  <nav class="d-flex flex-wrap gap-2 mb-4"
+       aria-label="{% translate 'Status groups' %}">
+    {% for key, label, count, query in status_groups %}
+      <a class="btn btn-sm rounded-pill
+                {% if key == selected_group %}
+                  btn-dark
+                {% else %}
+                  btn-outline-dark
+                {% endif %}"
+         href="{% url 'selfregistration_regulator_dashboard' %}{% if query %}?{{ query }}{% endif %}"
+         {% if key == selected_group %}
+           aria-current="true"
+         {% endif %}>
+        <span class="sr-legend-dot sr-dashboard-group-dot sr-status--{{ key }}"
+              aria-hidden="true"></span>
+        {{ label }}
+        {% if key %}
+          <span class="fw-semibold">{{ count }}</span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </nav>
+{% endblock %}

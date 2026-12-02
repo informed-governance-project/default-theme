@@ -52,6 +52,13 @@
   background-color: var(--sr-status-color);
 }
 
+.sr-dashboard-group-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  background-color: var(--sr-status-color, currentColor);
+}
+
 .sr-legend-entry {
   display: grid;
   grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);

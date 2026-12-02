@@ -9,20 +9,35 @@
       {{ current_module|upper }}
     </h1>
     <nav class="hstack gap-3" aria-label="{% translate 'Self-registration' %}">
-      <a class="fw-bold"
-         href="{% url 'selfregistration' %}"
-         {% if request.resolver_match.url_name == "selfregistration" %}
-           aria-current="page"
-         {% endif %}>
-        {% translate "Overview" %}
-      </a>
-      {% if request.resolver_match.url_name == "selfregistration" %}
-        <a class="btn btn-primary"
-           href="{% url 'selfregistration_new_procedure' %}"
-           data-bs-toggle="modal"
-           data-bs-target="#sr-new-procedure">
-          {% translate "New procedure" %}
+      {% if is_regulator %}
+        <a href="{% url 'selfregistration_register_data' %}"
+           {% if request.resolver_match.url_name == "selfregistration_register_data" %}
+             class="fw-bold text-primary text-decoration-underline" aria-current="page"
+           {% endif %}>
+          {% translate "Register data" %}
         </a>
+        <a href="{% url 'selfregistration_regulator_dashboard' %}"
+           {% if request.resolver_match.url_name == "selfregistration_regulator_dashboard" %}
+             class="fw-bold text-primary text-decoration-underline" aria-current="page"
+           {% endif %}>
+          {% translate "Dashboard" %}
+        </a>
+      {% else %}
+        <a class="fw-bold"
+           href="{% url 'selfregistration' %}"
+           {% if request.resolver_match.url_name == "selfregistration" %}
+             aria-current="page"
+           {% endif %}>
+          {% translate "Overview" %}
+        </a>
+        {% if request.resolver_match.url_name == "selfregistration" %}
+          <a class="btn btn-primary"
+             href="{% url 'selfregistration_new_procedure' %}"
+             data-bs-toggle="modal"
+             data-bs-target="#sr-new-procedure">
+            {% translate "New procedure" %}
+          </a>
+        {% endif %}
       {% endif %}
     </nav>
   </div>

@@ -7,7 +7,10 @@
   <div class="modal-dialog modal-dialog-scrollable">
     <form class="modal-content"
           method="get"
-          action="{% url 'selfregistration' %}">
+          action="{% url dashboard_url_name %}">
+      {% if selected_group %}
+        <input type="hidden" name="group" value="{{ selected_group }}">
+      {% endif %}
       {% if search %}
         <input type="hidden" name="search" value="{{ search }}">
       {% endif %}
@@ -133,7 +136,7 @@
         <small class="text-body-secondary me-auto">
           {% blocktranslate count count=answer_rows|length %}{{ count }} procedure{% plural %}{{ count }} procedures{% endblocktranslate %}
         </small>
-        <a href="{% url 'selfregistration' %}{% if search %}?search={{ search|urlencode }}{% endif %}"
+        <a href="{% url dashboard_url_name %}{% if search %}?search={{ search|urlencode }}{% endif %}"
            class="btn btn-secondary btn-sm spinner-trigger">
           {% translate "Reset all" %}
         </a>
