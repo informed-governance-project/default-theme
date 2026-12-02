@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 12:58+0100\n"
+"POT-Creation-Date: 2026-12-02 11:44+0100\n"
 "PO-Revision-Date: 2026-11-25 07:28+0000\n"
 "Last-Translator: Christophe Vermeulen <Christophe.Vermeulen@ibpt.be>\n"
 "Language: nl\n"
@@ -116,7 +116,7 @@ msgid "These elements were imported successfully"
 msgstr ""
 
 #: theme/templates/admin/import_export_extensions/includes/job_status.html:7
-#: theme/templates/incidents/incidents_base.html:136
+#: theme/templates/incidents/incidents_base.html:149
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:16
 #: theme/templates/modals/report_versions.html:30
 #: theme/templates/modals/so_dashboard_hide_columns.html:16
@@ -140,6 +140,7 @@ msgstr "Opgelet"
 
 #: theme/templates/admin/includes/account_actions_confirm.html:20
 #: theme/templates/incidents/declaration.html:280
+#: theme/templates/modals/assign_incident.html:63
 #: theme/templates/modals/create_api_key.html:74
 #: theme/templates/modals/create_report_project.html:94
 #: theme/templates/modals/delete_incident.html:26
@@ -186,9 +187,10 @@ msgstr "Vervangen door"
 
 #: theme/templates/admin/includes/email_placeholders_help.html:43
 #: theme/templates/incidents/declaration.html:282
-#: theme/templates/incidents/incidents_base.html:668
+#: theme/templates/incidents/incidents_base.html:715
 #: theme/templates/modals/accept_terms.html:37
 #: theme/templates/modals/access_log_base.html:22
+#: theme/templates/modals/assign_incident.html:10
 #: theme/templates/modals/contacts_incident.html:12
 #: theme/templates/modals/copy_so_declaration.html:16
 #: theme/templates/modals/create_api_key.html:15
@@ -261,7 +263,8 @@ msgstr "Django-instellingen"
 #: theme/templates/admin/settings_list.html:19
 #: theme/templates/cookiebanner/bootstrap5.html:53
 #: theme/templates/home/contact.html:32
-#: theme/templates/incidents/contact_form.html:8
+#: theme/templates/incidents/contact_form.html:13
+#: theme/templates/incidents/contact_form.html:35
 #: theme/templates/modals/reporting_dashboard_hide_columns.html:19
 #: theme/templates/modals/so_contacts.html:18
 #: theme/templates/parts/api_keys_table.html:13
@@ -450,16 +453,16 @@ msgid "Contact form"
 msgstr "Contactformulier"
 
 #: theme/templates/home/contact.html:35
-#: theme/templates/incidents/contact_form.html:21
-#: theme/templates/incidents/contact_form.html:54
+#: theme/templates/incidents/contact_form.html:49
+#: theme/templates/incidents/contact_form.html:82
 #: theme/templates/modals/so_contacts.html:22
 #: theme/templates/registration/signup.html:31
 msgid "First name"
 msgstr "Voornaam"
 
 #: theme/templates/home/contact.html:40
-#: theme/templates/incidents/contact_form.html:29
-#: theme/templates/incidents/contact_form.html:62
+#: theme/templates/incidents/contact_form.html:57
+#: theme/templates/incidents/contact_form.html:90
 #: theme/templates/modals/so_contacts.html:26
 #: theme/templates/registration/password_reset_form.html:32
 msgid "Email"
@@ -2038,43 +2041,58 @@ msgstr "Exporteren"
 msgid "Legal Entity Name"
 msgstr "Naam juridische entiteit"
 
-#: theme/templates/incidents/contact_form.html:12
+#: theme/templates/incidents/contact_form.html:19
+msgid "I want to notify for another legal entity"
+msgstr ""
+
+#: theme/templates/incidents/contact_form.html:25
+#, python-format
+msgid "Back to %(name)s"
+msgstr ""
+
+#: theme/templates/incidents/contact_form.html:31
+msgid ""
+"The incident will not be linked to any operator: only you and the regulator "
+"will see it until you assign it to an operator you are attached to."
+msgstr ""
+
+#: theme/templates/incidents/contact_form.html:40
 #: theme/templates/modals/contacts_incident.html:24
 #: theme/templates/report/incidents/contacts.html:18
 msgid "Contact Information"
 msgstr "Informatie aanspreekpunt"
 
-#: theme/templates/incidents/contact_form.html:16
-#: theme/templates/incidents/contact_form.html:49
+#: theme/templates/incidents/contact_form.html:44
+#: theme/templates/incidents/contact_form.html:77
 msgid "Job title"
 msgstr "Functiebenaming"
 
-#: theme/templates/incidents/contact_form.html:24
-#: theme/templates/incidents/contact_form.html:57
+#: theme/templates/incidents/contact_form.html:52
+#: theme/templates/incidents/contact_form.html:85
 #: theme/templates/registration/signup.html:32
 msgid "Last name"
 msgstr "Achternaam"
 
-#: theme/templates/incidents/contact_form.html:32
-#: theme/templates/incidents/contact_form.html:65
+#: theme/templates/incidents/contact_form.html:60
+#: theme/templates/incidents/contact_form.html:93
 msgid "Telephone"
 msgstr "Telefoon"
 
-#: theme/templates/incidents/contact_form.html:40
+#: theme/templates/incidents/contact_form.html:68
 #: theme/templates/modals/contacts_incident.html:50
 #: theme/templates/report/incidents/contacts.html:66
 msgid "Technical Contact Information"
 msgstr "Informatie technisch aanspreekpunt"
 
-#: theme/templates/incidents/contact_form.html:43
+#: theme/templates/incidents/contact_form.html:71
 msgid "Is the contact also the technical contact?"
 msgstr "Is het aanspreekpunt ook het technisch aanspreekpunt?"
 
-#: theme/templates/incidents/contact_form.html:74
+#: theme/templates/incidents/contact_form.html:102
 msgid "References"
 msgstr "Referenties"
 
-#: theme/templates/incidents/contact_form.html:76
+#: theme/templates/incidents/contact_form.html:104
 msgid "Optional"
 msgstr "Optioneel"
 
@@ -2083,13 +2101,13 @@ msgid "Report an incident"
 msgstr "Een incident melden"
 
 #: theme/templates/incidents/declaration.html:41
-#: theme/templates/incidents/incidents_base.html:154
+#: theme/templates/incidents/incidents_base.html:167
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:18
 msgid "Creation date"
 msgstr "Aanmaakdatum"
 
 #: theme/templates/incidents/declaration.html:49
-#: theme/templates/incidents/incidents_base.html:145
+#: theme/templates/incidents/incidents_base.html:158
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:17
 #: theme/templates/modals/so_dashboard_hide_columns.html:17
 #: theme/templates/report/security_objectives/cover.html:53
@@ -2109,7 +2127,7 @@ msgid "Contacts"
 msgstr "Aanspreekpunten"
 
 #: theme/templates/incidents/declaration.html:79
-#: theme/templates/incidents/incidents_base.html:230
+#: theme/templates/incidents/incidents_base.html:243
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:30
 #: theme/templates/report/incidents/cover.html:19
 #: theme/templates/report/incidents/details.html:11
@@ -2127,7 +2145,7 @@ msgid "Company"
 msgstr "Onderneming"
 
 #: theme/templates/incidents/declaration.html:93
-#: theme/templates/incidents/incidents_base.html:221
+#: theme/templates/incidents/incidents_base.html:234
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:29
 #: theme/templates/modals/reporting_dashboard_hide_columns.html:20
 #: theme/templates/reporting/dashboard.html:103
@@ -2169,7 +2187,7 @@ msgid "Filter incidents by status, sector, etc"
 msgstr "Filteren op status, sector enz"
 
 #: theme/templates/incidents/incidents_base.html:42
-#: theme/templates/incidents/incidents_base.html:663
+#: theme/templates/incidents/incidents_base.html:710
 #: theme/templates/reporting/add_recommendations.html:42
 #: theme/templates/reporting/add_recommendations.html:43
 #: theme/templates/reporting/add_recommendations.html:60
@@ -2253,42 +2271,55 @@ msgstr "Revisie vereist"
 msgid "Passed"
 msgstr "Geslaagd"
 
-#: theme/templates/incidents/incidents_base.html:126
+#: theme/templates/incidents/incidents_base.html:129
+#, python-format
+msgid "%(counter)s incident is awaiting assignment to an operator."
+msgid_plural "%(counter)s incidents are awaiting assignment to an operator."
+msgstr[0] ""
+msgstr[1] ""
+
+#: theme/templates/incidents/incidents_base.html:131
+msgid ""
+"Until you assign them, only you and the regulator can see them. Use the More "
+"options menu of each incident."
+msgstr ""
+
+#: theme/templates/incidents/incidents_base.html:139
 msgid "Incidents table"
 msgstr "Tabel Incidenten"
 
-#: theme/templates/incidents/incidents_base.html:163
+#: theme/templates/incidents/incidents_base.html:176
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:19
 msgid "Detection date"
 msgstr "Datum van ontdekking"
 
-#: theme/templates/incidents/incidents_base.html:172
+#: theme/templates/incidents/incidents_base.html:185
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:20
 msgid "Start date"
 msgstr "Datum van aanvang"
 
-#: theme/templates/incidents/incidents_base.html:181
+#: theme/templates/incidents/incidents_base.html:194
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:21
 msgid "Resolution date"
 msgstr "Datum van oplossing"
 
-#: theme/templates/incidents/incidents_base.html:191
+#: theme/templates/incidents/incidents_base.html:204
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:23
 msgid "Operator Acronym"
 msgstr "Acroniem Operator"
 
-#: theme/templates/incidents/incidents_base.html:200
+#: theme/templates/incidents/incidents_base.html:213
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:24
 msgid "Operator Name"
 msgstr "Naam Operator"
 
-#: theme/templates/incidents/incidents_base.html:211
+#: theme/templates/incidents/incidents_base.html:224
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:27
 #: theme/templates/report/incidents/details.html:35
 msgid "Regulator"
 msgstr "Regulator"
 
-#: theme/templates/incidents/incidents_base.html:239
+#: theme/templates/incidents/incidents_base.html:252
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:31
 #: theme/templates/modals/reporting_dashboard_hide_columns.html:23
 #: theme/templates/modals/so_dashboard_hide_columns.html:27
@@ -2299,7 +2330,7 @@ msgstr "Regulator"
 msgid "Sectors"
 msgstr "Sectoren"
 
-#: theme/templates/incidents/incidents_base.html:247
+#: theme/templates/incidents/incidents_base.html:260
 #: theme/templates/modals/create_report_project.html:42
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:32
 #: theme/templates/report/base/template.html:8
@@ -2308,7 +2339,7 @@ msgstr "Sectoren"
 msgid "Report"
 msgstr "Rapport"
 
-#: theme/templates/incidents/incidents_base.html:251
+#: theme/templates/incidents/incidents_base.html:264
 #: theme/templates/parts/api_keys_table.html:30
 #: theme/templates/reporting/dashboard.html:131
 #: theme/templates/reporting/recommendations.html:56
@@ -2316,55 +2347,68 @@ msgstr "Rapport"
 msgid "Actions"
 msgstr "Acties"
 
-#: theme/templates/incidents/incidents_base.html:259
+#: theme/templates/incidents/incidents_base.html:272
 msgid "Column settings"
 msgstr "Kolominstellingen"
 
-#: theme/templates/incidents/incidents_base.html:282
-#: theme/templates/incidents/incidents_base.html:285
+#: theme/templates/incidents/incidents_base.html:297
+#: theme/templates/incidents/incidents_base.html:300
 msgid "Incident with significant impact"
 msgstr "Incident met aanzienlijke gevolgen"
 
-#: theme/templates/incidents/incidents_base.html:291
-#: theme/templates/incidents/incidents_base.html:294
+#: theme/templates/incidents/incidents_base.html:306
+#: theme/templates/incidents/incidents_base.html:309
 msgid "No significant impact"
 msgstr "Geen aanzienlijke gevolgen"
 
-#: theme/templates/incidents/incidents_base.html:301
-#: theme/templates/incidents/incidents_base.html:304
+#: theme/templates/incidents/incidents_base.html:316
+#: theme/templates/incidents/incidents_base.html:319
 msgid "The incident is still ongoing"
 msgstr "Het incident is nog aan de gang"
 
-#: theme/templates/incidents/incidents_base.html:310
-#: theme/templates/incidents/incidents_base.html:313
+#: theme/templates/incidents/incidents_base.html:325
+#: theme/templates/incidents/incidents_base.html:328
 msgid "The incident has been closed"
 msgstr "Het incident is afgesloten"
 
-#: theme/templates/incidents/incidents_base.html:326
+#: theme/templates/incidents/incidents_base.html:332
+msgid "To assign"
+msgstr ""
+
+#: theme/templates/incidents/incidents_base.html:334
+#| msgid "Not filled"
+msgid "Not assigned"
+msgstr ""
+
+#: theme/templates/incidents/incidents_base.html:346
 msgid "Last update date"
 msgstr "Laatste update"
 
-#: theme/templates/incidents/incidents_base.html:342
+#: theme/templates/incidents/incidents_base.html:362
 msgid "Incident notification submission date"
 msgstr "Datum van indiening van de incidentmelding"
 
-#: theme/templates/incidents/incidents_base.html:359
+#: theme/templates/incidents/incidents_base.html:379
 #: theme/templates/report/incidents/timeline.html:27
 msgid "Incident detection date"
 msgstr "Datum waarop het incident is ontdekt"
 
-#: theme/templates/incidents/incidents_base.html:380
+#: theme/templates/incidents/incidents_base.html:400
 #: theme/templates/report/incidents/timeline.html:35
 msgid "Incident start date"
 msgstr "Datum van aanvang van het incident"
 
-#: theme/templates/incidents/incidents_base.html:402
+#: theme/templates/incidents/incidents_base.html:422
 #: theme/templates/report/incidents/timeline.html:43
 msgid "Incident resolution date"
 msgstr "Datum van oplossing van het incident"
 
-#: theme/templates/incidents/incidents_base.html:533
-#: theme/templates/incidents/incidents_base.html:535
+#: theme/templates/incidents/incidents_base.html:478
+msgid "Awaiting assignment to an operator"
+msgstr ""
+
+#: theme/templates/incidents/incidents_base.html:558
+#: theme/templates/incidents/incidents_base.html:560
 #: theme/templates/modals/report_versions.html:7
 #: theme/templates/modals/report_versions.html:21
 #: theme/templates/modals/so_versions.html:7
@@ -2381,18 +2425,18 @@ msgstr "Datum van oplossing van het incident"
 msgid "Version control"
 msgstr "Versiebeheer"
 
-#: theme/templates/incidents/incidents_base.html:543
-#: theme/templates/incidents/incidents_base.html:566
 #: theme/templates/incidents/incidents_base.html:568
+#: theme/templates/incidents/incidents_base.html:591
+#: theme/templates/incidents/incidents_base.html:593
 msgid "Download PDF report"
 msgstr "Het PDF-verslag downloaden"
 
-#: theme/templates/incidents/incidents_base.html:576
+#: theme/templates/incidents/incidents_base.html:601
 msgid "More options"
 msgstr "Meer opties"
 
-#: theme/templates/incidents/incidents_base.html:589
-#: theme/templates/incidents/incidents_base.html:590
+#: theme/templates/incidents/incidents_base.html:614
+#: theme/templates/incidents/incidents_base.html:615
 #: theme/templates/modals/access_log_base.html:17
 #: theme/templates/reporting/dashboard.html:278
 #: theme/templates/security_objectives/so_dashboard_base.html:323
@@ -2401,11 +2445,15 @@ msgstr "Meer opties"
 msgid "Access Log"
 msgstr "Toegangsregister"
 
-#: theme/templates/incidents/incidents_base.html:610
+#: theme/templates/incidents/incidents_base.html:626
+msgid "Assign to an operator"
+msgstr ""
+
+#: theme/templates/incidents/incidents_base.html:647
 msgid "No incident reports have been submitted yet."
 msgstr "Nog geen incidentrapporten ingediend."
 
-#: theme/templates/incidents/incidents_base.html:684
+#: theme/templates/incidents/incidents_base.html:734
 #: theme/templates/reporting/add_recommendations.html:80
 #: theme/templates/reporting/dashboard.html:344
 #: theme/templates/reporting/project_dashboard.html:374
@@ -2413,7 +2461,7 @@ msgstr "Nog geen incidentrapporten ingediend."
 msgid "Reset"
 msgstr "Resetten"
 
-#: theme/templates/incidents/incidents_base.html:687
+#: theme/templates/incidents/incidents_base.html:737
 #: theme/templates/reporting/add_recommendations.html:83
 #: theme/templates/reporting/dashboard.html:347
 #: theme/templates/reporting/project_dashboard.html:377
@@ -2487,6 +2535,74 @@ msgstr "Actie"
 #: theme/templates/modals/so_access_log.html:60
 msgid "No entries"
 msgstr "Geen registraties"
+
+#: theme/templates/modals/assign_incident.html:5
+#| msgid "Notify an incident"
+msgid "Assign incident"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:17
+msgid "Declared legal entity:"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:22
+#| msgid "Operator Name"
+msgid "Operator"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:29
+#, python-format
+msgid "Operators of %%(user)s"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:30
+msgid "Operators of the user who notified the incident"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:31
+msgid "Other operators"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:33
+#| msgid "Select company"
+msgid "Select an operator"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:38
+msgid "Only the operators you are attached to are listed."
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:39
+msgid "The operators of the user who notified the incident are listed first."
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:40
+#| msgid "Status of the incident"
+msgid "The user who notified the incident"
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:46
+msgid ""
+"The selected operator differs from the declared legal entity. Check that the "
+"incident concerns this operator before confirming."
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:51
+#, python-format
+msgid ""
+"%%(user)s is not a member of %%(operator)s and will lose access to this "
+"incident."
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:56
+#, python-format
+msgid ""
+"All users of %%(operator)s will have access to this incident and its reports."
+msgstr ""
+
+#: theme/templates/modals/assign_incident.html:69
+msgid "Confirm assignment"
+msgstr ""
 
 #: theme/templates/modals/contacts_incident.html:27
 msgid "Contact and Technical Contact Information"
