@@ -44,7 +44,11 @@
               {% elif user_module.type == "reporting" %}
                 {% translate "Generate annual reports from the security objectives and risk analysis towards informed governance." %}
               {% elif user_module.type == "selfregistration" %}
-                {% translate "Configure self-registration forms." %}
+                {% if user.is_operator %}
+                  {% translate "View self-registration procedures." %}
+                {% else %}
+                  {% translate "Configure self-registration forms." %}
+                {% endif %}
               {% endif %}
             </p>
             <div class="d-flex">

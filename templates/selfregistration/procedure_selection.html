@@ -1,0 +1,86 @@
+{% load i18n %}
+{% if error %}
+  <div class="alert alert-danger" role="alert">
+    {{ error }}
+  </div>
+{% endif %}
+{% if not regulations %}
+  <p>
+    {% translate "No procedures are available for this operator." %}
+  </p>
+{% endif %}
+<form method="post" action="{% url 'selfregistration_new_procedure' %}">
+  {% csrf_token %}
+  <input type="hidden" name="creation_token" value="{{ creation_token }}">
+  <div class="mb-3 required-field">
+    <label for="sr-regulation" class="form-label fw-bold">
+      {% translate "Select a regulation" %}
+    </label>
+    <select id="sr-regulation"
+            name="regulation"
+            class="form-select"
+            required
+            {% if not regulations %}
+              disabled
+            {% endif %}>
+      <option value="">
+        {% translate "Select a regulation" %}
+      </option>
+      {% for label, procedures in regulations %}
+        <option value="{{ procedures.0.reference }}"
+                {% if procedures.0.reference|stringformat:"s" == selected_regulation %}
+                  selected
+                {% endif %}>
+          {{ label }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3 required-field">
+    <label for="sr-procedure" class="form-label fw-bold">
+      {% translate "Select a procedure" %}
+    </label>
+    <select id="sr-procedure"
+            name="procedure"
+            class="form-select"
+            required
+            {% if not regulations %}
+              disabled
+            {% endif %}>
+      <option value="">
+        {% translate "Select a procedure" %}
+      </option>
+      {% for label, procedures in regulations %}
+        <optgroup label="{{ label }}" data-regulation="{{ procedures.0.reference }}">
+          {% for option in procedures %}
+            <option value="{{ option.reference }}"
+                    {% if option.reference|stringformat:"s" == selected_procedure %}
+                      selected
+                    {% endif %}>
+              {% if option.name %}
+                {{ option.name }} —
+              {% endif %}
+              {{ option.regulator }}
+            </option>
+          {% endfor %}
+        </optgroup>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="d-flex flex-wrap justify-content-end gap-2 pt-2">
+    {% if in_modal %}
+      <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">
+        {% translate "Cancel" %}
+      </button>
+    {% else %}
+      <a class="btn btn-outline-dark" href="{% url 'selfregistration' %}">{% translate "Cancel" %}</a>
+    {% endif %}
+    <button type="submit"
+            class="btn btn-primary"
+            {% if not regulations %}
+              disabled
+            {% endif %}>
+      {% translate "Start procedure" %}
+    </button>
+  </div>
+</form>

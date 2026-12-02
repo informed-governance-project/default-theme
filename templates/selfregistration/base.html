@@ -1,0 +1,29 @@
+{% extends "home/base.html" %}
+{% load i18n %}
+{% block title %}
+  {% translate "Self-registration" %}
+{% endblock %}
+{% block subheader %}
+  <div class="container-fluid d-flex flex-wrap gap-3 bg-light py-4 align-items-center mb-4">
+    <h1 class="h2 fw-bolder me-auto mb-0">
+      {{ current_module|upper }}
+    </h1>
+    <nav class="hstack gap-3" aria-label="{% translate 'Self-registration' %}">
+      <a class="fw-bold"
+         href="{% url 'selfregistration' %}"
+         {% if request.resolver_match.url_name == "selfregistration" %}
+           aria-current="page"
+         {% endif %}>
+        {% translate "Overview" %}
+      </a>
+      {% if request.resolver_match.url_name == "selfregistration" %}
+        <a class="btn btn-primary"
+           href="{% url 'selfregistration_new_procedure' %}"
+           data-bs-toggle="modal"
+           data-bs-target="#sr-new-procedure">
+          {% translate "New procedure" %}
+        </a>
+      {% endif %}
+    </nav>
+  </div>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% load i18n %}
+<div class="modal fade right-modal sr-filter-panel pt-sm-5 pe-sm-5"
+     id="sr-filters"
+     tabindex="-1"
+     aria-labelledby="sr-filters-title"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content"
+          method="get"
+          action="{% url 'selfregistration' %}">
+      {% if search %}
+        <input type="hidden" name="search" value="{{ search }}">
+      {% endif %}
+      <div class="modal-header">
+        <h2 class="modal-title h4 fw-bold" id="sr-filters-title">
+          {% translate "Filters" %}
+        </h2>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="{% translate 'Close' %}">
+        </button>
+      </div>
+      <div class="modal-body small d-grid gap-3">
+        <div>
+          <label class="form-label fw-bold" for="sr-filter-regulation">
+            {% translate "Regulation" %}
+          </label>
+          <select class="form-select form-select-sm"
+                  id="sr-filter-regulation"
+                  name="regulation">
+            <option value="">
+              {% translate "All regulations" %}
+            </option>
+            {% for value, label in filter_choices.regulation %}
+              <option value="{{ value }}"
+                      {% if value == filter_params.regulation %}
+                        selected
+                      {% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <fieldset>
+          <legend class="form-label fw-bold fs-6 mb-1">
+            {% translate "Last submission for this regulation" %}
+          </legend>
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm w-auto"
+                    name="submission_comparison"
+                    aria-label="{% translate 'Submission date comparison' %}">
+              <option value="before">
+                {% translate "Before" %}
+              </option>
+              <option value="after"
+                      {% if filter_params.submission_comparison == "after" %}
+                        selected
+                      {% endif %}>
+                {% translate "After" %}
+              </option>
+            </select>
+            <input type="date"
+                   class="form-control form-control-sm"
+                   name="submission_date"
+                   value="{{ filter_params.submission_date }}"
+                   aria-label="{% translate 'Last submission date' %}">
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="form-label fw-bold fs-6 mb-1">
+            {% translate "Status" %}
+          </legend>
+          <div class="d-flex flex-wrap gap-2">
+            {% for code, label in status_choices %}
+              <input type="checkbox"
+                     class="btn-check"
+                     id="sr-filter-status-{{ forloop.counter }}"
+                     name="status"
+                     value="{{ code }}"
+                     {% if code in selected_statuses %}
+                       checked
+                     {% endif %}>
+              <label class="btn btn-sm btn-outline-primary rounded-pill"
+                     for="sr-filter-status-{{ forloop.counter }}">
+                {{ label }}
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div>
+          <label class="form-label fw-bold" for="sr-filter-sector">
+            {% translate "Sector" %}
+          </label>
+          <select class="form-select form-select-sm"
+                  id="sr-filter-sector"
+                  name="sector">
+            <option value="">
+              {% translate "All sectors" %}
+            </option>
+            {% for value, label in filter_choices.sector %}
+              <option value="{{ value }}"
+                      {% if value == filter_params.sector %}
+                        selected
+                      {% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="form-label fw-bold" for="sr-filter-regulator">
+            {% translate "Regulator" %}
+          </label>
+          <select class="form-select form-select-sm"
+                  id="sr-filter-regulator"
+                  name="regulator">
+            <option value="">
+              {% translate "All regulators" %}
+            </option>
+            {% for value, label in filter_choices.regulator %}
+              <option value="{{ value }}"
+                      {% if value == filter_params.regulator %}
+                        selected
+                      {% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <small class="text-body-secondary me-auto">
+          {% blocktranslate count count=answer_rows|length %}{{ count }} procedure{% plural %}{{ count }} procedures{% endblocktranslate %}
+        </small>
+        <a href="{% url 'selfregistration' %}{% if search %}?search={{ search|urlencode }}{% endif %}"
+           class="btn btn-secondary btn-sm spinner-trigger">
+          {% translate "Reset all" %}
+        </a>
+        <button type="submit" class="btn btn-primary btn-sm spinner-trigger">
+          {% translate "Apply filters" %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

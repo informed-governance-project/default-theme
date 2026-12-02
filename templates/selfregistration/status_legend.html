@@ -1,0 +1,51 @@
+{% load i18n %}
+<div class="modal fade"
+     id="sr-status-legend"
+     tabindex="-1"
+     aria-labelledby="sr-status-legend-title"
+     aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content overflow-hidden">
+      <div class="modal-header bg-primary text-white px-4">
+        <h2 class="modal-title fs-5 fw-bold" id="sr-status-legend-title">
+          {% translate "Status legend" %}
+        </h2>
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal"
+                aria-label="{% translate 'Close' %}">
+        </button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-4">
+          {% for column in legend_columns %}
+            <div class="col-lg-6">
+              {% for tone, title, subtitle, entries in column %}
+                <section class="sr-legend-group sr-status--{{ tone }}">
+                  <h3 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+                    <span class="sr-legend-dot" aria-hidden="true"></span>{{ title }}
+                  </h3>
+                  <p class="small text-body-secondary ms-4 mb-3">
+                    {{ subtitle }}
+                  </p>
+                  <dl class="d-grid gap-2 mb-0">
+                    {% for status, icon, description in entries %}
+                      <div class="sr-legend-entry">
+                        <dt>
+                          {% include "selfregistration/status_badge.html" with tone=tone icon=icon label=status.label only %}
+                        </dt>
+                        <dd class="small mb-0">
+                          {{ description }}
+                        </dd>
+                      </div>
+                    {% endfor %}
+                  </dl>
+                </section>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
