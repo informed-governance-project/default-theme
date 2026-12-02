@@ -281,18 +281,13 @@
               {% translate "Previous" %}
             </button>
           {% endif %}
-          {% if step <= confirmation_step %}
-            <button class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
+          {% if primary_action %}
+            <button id="sr-wizard-primary"
+                    class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
                     name="action"
                     type="submit"
-                    value="{% if step < confirmation_step %}
-                             next
-                           {% elif procedure.signature_required %}
-                             signature
-                           {% else %}
-                             submit
-                           {% endif %}">
-              {% if step < confirmation_step or procedure.signature_required %}
+                    value="{{ primary_action }}">
+              {% if primary_action != "submit" %}
                 {% translate "Next" %}
                 <i class="bi bi-chevron-right" aria-hidden="true"></i>
               {% else %}
