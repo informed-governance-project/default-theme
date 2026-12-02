@@ -194,21 +194,24 @@ $(document).ready(function () {
   function updateAssignWarnings() {
     const $selected = $select.find('option:selected');
     const isChosen = Boolean($select.val());
-    $confirm.prop('disabled', !isChosen);
-    $warning.toggleClass('d-none', !isChosen);
-    $mismatch.toggleClass('d-none', !isChosen || normalise($selected.text()) === normalise($modal.data('declared-name')));
+    const operator = $selected.text();
     const losesAccess = isChosen && $selected.data('notifier-loses-access') === true;
-    $accessLoss.toggleClass('d-none', !losesAccess);
+    $confirm.prop('disabled', !isChosen);
+    // Text first, then shown: an alert revealed empty is announced empty.
+    // Replacement functions keep a "$&" in a name from being read as a pattern.
     if (isChosen) {
-      $warning.text($warning.data('message').replace('%(operator)s', $selected.text()));
+      $warning.text($warning.data('message').replace('%(operator)s', () => operator));
     }
     if (losesAccess) {
       $accessLoss.text(
         $accessLoss.data('message')
-          .replace('%(user)s', $modal.data('notifier-name'))
-          .replace('%(operator)s', $selected.text())
+          .replace('%(user)s', () => $modal.data('notifier-name'))
+          .replace('%(operator)s', () => operator)
       );
     }
+    $warning.toggleClass('d-none', !isChosen);
+    $mismatch.toggleClass('d-none', !isChosen || normalise(operator) === normalise($modal.data('declared-name')));
+    $accessLoss.toggleClass('d-none', !losesAccess);
   }
 
   $(document).on('click', '.assign_incident', function () {
@@ -231,7 +234,7 @@ $(document).ready(function () {
     if (isRegulatorChoice) {
       // Two groups, so that leaving the notifier's operators is a deliberate choice
       const membersLabel = notifierName
-        ? $select.data('members-label').replace('%(user)s', notifierName)
+        ? $select.data('members-label').replace('%(user)s', () => notifierName)
         : $select.data('members-label-unknown');
       const $members = $('<optgroup>').attr('label', membersLabel);
       const $others = $('<optgroup>').attr('label', $select.data('others-label'));

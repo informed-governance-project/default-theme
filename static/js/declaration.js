@@ -581,7 +581,8 @@ $(document).ready(function () {
     $name.prop('disabled', !isOther);
     $notifyOther.toggleClass('d-none', isOther);
     $backToOperator.toggleClass('d-none', !isOther);
-    $help.toggleClass('d-none', !isOther);
+    // A live region: setting its text is what gets the change announced
+    $help.text(isOther ? $help.data('message') : '');
   }
 
   $notifyOther.on('click', function () {

@@ -17,26 +17,28 @@
         {% translate "Declared legal entity:" %}
         <strong id="assign-declared-name"></strong>
       </p>
-      <label for="assign-company" class="form-label fw-bold">
-        {% translate "Operator" %} <span aria-hidden="true">*</span>
-      </label>
-      <select id="assign-company"
-              name="company"
-              class="form-select"
-              required
-              aria-describedby="assign-company-help"
-              data-members-label="{% translate 'Operators of %(user)s' %}"
-              data-members-label-unknown="{% translate 'Operators of the user who notified the incident' %}"
-              data-others-label="{% translate 'Other operators' %}">
-        <option value="">
-          ---------
-        </option>
-      </select>
-      <div id="assign-company-help"
-           class="form-text"
-           data-notifier-message="{% translate 'Only the operators you are attached to are listed.' %}"
-           data-regulator-message="{% translate 'The operators of the user who notified the incident are listed first.' %}"
-           data-unknown-notifier="{% translate 'The user who notified the incident' %}">
+      <div class="required-field">
+        <label for="assign-company" class="form-label fw-bold">
+          {% translate "Operator" %}
+        </label>
+        <select id="assign-company"
+                name="company"
+                class="form-select"
+                required
+                aria-describedby="assign-company-help"
+                data-members-label="{% translate 'Operators of %(user)s' %}"
+                data-members-label-unknown="{% translate 'Operators of the user who notified the incident' %}"
+                data-others-label="{% translate 'Other operators' %}">
+          <option value="">
+            {% translate "Select an operator" %}
+          </option>
+        </select>
+        <div id="assign-company-help"
+             class="form-text"
+             data-notifier-message="{% translate 'Only the operators you are attached to are listed.' %}"
+             data-regulator-message="{% translate 'The operators of the user who notified the incident are listed first.' %}"
+             data-unknown-notifier="{% translate 'The user who notified the incident' %}">
+        </div>
       </div>
       <div id="assign-mismatch"
            class="alert alert-danger small mt-3 mb-0 d-none"
