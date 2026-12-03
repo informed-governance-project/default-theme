@@ -26,7 +26,7 @@
     </a>
     <button class="btn btn-outline-dark sr-dialog-action" type="button" disabled>
       {% translate "Download PDF" %}
-      <img src="{% static 'images/self-registration/ico-pdf.svg' %}"
+      <img src="{% static 'images/icons/ico-pdf.svg' %}"
            width="20"
            height="20"
            alt="">
@@ -35,7 +35,7 @@
       {% if answer.status == "UNSUBMITTED" %}
         <a class="btn btn-outline-dark sr-dialog-action" href="{{ view_url }}">
           {% translate "Update" %}
-          <img src="{% static 'images/self-registration/ico-edit.svg' %}"
+          <img src="{% static 'images/icons/ico-edit.svg' %}"
                width="20"
                height="20"
                alt="">
@@ -46,7 +46,7 @@
           {% csrf_token %}
           <button class="btn btn-outline-dark sr-dialog-action" type="submit">
             {% translate "Update" %}
-            <img src="{% static 'images/self-registration/ico-edit.svg' %}"
+            <img src="{% static 'images/icons/ico-edit.svg' %}"
                  width="20"
                  height="20"
                  alt="">
@@ -56,7 +56,7 @@
     {% endif %}
     <button class="btn btn-outline-dark sr-dialog-action" type="button" disabled>
       {% translate "View log" %}
-      <img src="{% static 'images/self-registration/ico-log.svg' %}"
+      <img src="{% static 'images/icons/ico-log.svg' %}"
            width="20"
            height="20"
            alt="">
@@ -66,7 +66,7 @@
        data-sr-versions
        aria-haspopup="dialog">
       {% translate "Version control" %}
-      <img src="{% static 'images/self-registration/ico-versioning.svg' %}"
+      <img src="{% static 'images/icons/ico-versioning.svg' %}"
            width="20"
            height="20"
            alt="">
@@ -76,7 +76,7 @@
               type="button"
               disabled>
         {% translate "Request deregistration" %}
-        <img src="{% static 'images/self-registration/ico-deregistration.svg' %}"
+        <img src="{% static 'images/icons/ico-deregistration.svg' %}"
              width="20"
              height="20"
              alt="">

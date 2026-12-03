@@ -35,7 +35,7 @@
               {% if version.status == "REVISION_REQUIRED" %}
                 <i class="custom-icon-failed" aria-hidden="true"></i>
               {% elif icon %}
-                {% with "images/self-registration/"|add:icon|add:".svg" as icon_path %}
+                {% with "images/icons/"|add:icon|add:".svg" as icon_path %}
                   <img src="{% static icon_path %}" width="16" height="16" alt="">
                 {% endwith %}
               {% endif %}

@@ -1,7 +1,7 @@
 {% load static %}
 <span class="sr-status sr-status--{{ tone }}">
   {% if icon %}
-    {% with "images/self-registration/"|add:icon|add:".svg" as icon_path %}
+    {% with "images/icons/"|add:icon|add:".svg" as icon_path %}
       <img src="{% static icon_path %}" width="16" height="16" alt="">
     {% endwith %}
   {% endif %}
