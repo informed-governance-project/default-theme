@@ -1,0 +1,59 @@
+{% load i18n %}
+<h3 class="visually-hidden">
+  {% translate "Confirmation" %}
+</h3>
+<div class="d-grid gap-2">
+  {% for title, rows in confirmation_sections %}
+    <details class="sr-confirmation-section border rounded-2 bg-body"
+             {% if forloop.counter == 2 or forloop.first and forloop.last %}
+               open
+             {% endif %}>
+      <summary class="d-flex justify-content-between align-items-center gap-2 px-3 py-2 fw-bold">
+        {{ title }}
+        <i class="bi bi-chevron-down sr-confirmation-chevron" aria-hidden="true"></i>
+      </summary>
+      {% if rows %}
+        <dl class="sr-confirmation-values mb-0 px-3 pb-3">
+          {% for label, value in rows %}
+            <dt class="fw-semibold">
+              {{ label }}
+            </dt>
+            <dd class="text-body-secondary">
+              {{ value|default:"—"|linebreaksbr }}
+            </dd>
+          {% endfor %}
+        </dl>
+      {% else %}
+        <p class="text-body-secondary mb-0 px-3 pb-3">
+          {% translate "No answers provided." %}
+        </p>
+      {% endif %}
+    </details>
+  {% endfor %}
+</div>
+<div class="form-check mt-4">
+  <input class="form-check-input
+                {% if confirmation_error %}
+                  is-invalid
+                {% endif %}"
+         type="checkbox"
+         id="sr-confirm-information"
+         name="confirm_information"
+         value="1"
+         required
+         {% if confirmed %}
+           checked
+         {% endif %}
+         {% if confirmation_error %}
+           aria-invalid="true" aria-describedby="sr-confirmation-error"
+         {% endif %}>
+  <label class="form-check-label fw-bold" for="sr-confirm-information">
+    {% translate "I confirm that the information provided is accurate and complete" %}
+    <span aria-hidden="true">*</span>
+  </label>
+  {% if confirmation_error %}
+    <div class="invalid-feedback" id="sr-confirmation-error">
+      {{ confirmation_error }}
+    </div>
+  {% endif %}
+</div>

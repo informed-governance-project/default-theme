@@ -74,11 +74,50 @@ button.sr-stepper__label:focus-visible {
   outline-offset: 3px;
 }
 
+.sr-confirmation-section summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.sr-confirmation-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.sr-confirmation-section summary:focus-visible {
+  border-radius: 0.375rem;
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.sr-confirmation-section[open] .sr-confirmation-chevron {
+  transform: rotate(180deg);
+}
+
+.sr-confirmation-values {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.sr-confirmation-values dd {
+  margin-bottom: 0;
+}
+
 @media (max-width: 575.98px) {
   .sr-stepper {
     display: flex;
     flex-direction: column;
     align-items: start;
     border-radius: 1rem;
+  }
+
+  .sr-confirmation-values {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .sr-confirmation-values dd:not(:last-child) {
+    margin-bottom: 0.5rem;
   }
 }

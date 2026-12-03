@@ -76,7 +76,10 @@
           {{ error }}
         </div>
       {% endif %}
-      <div class="card mb-4 {% if page %}bg-transparent border-0{% endif %}">
+      <div class="card mb-4
+                  {% if page or step == confirmation_step %}
+                    bg-transparent border-0
+                  {% endif %}">
         <div class="card-body">
           {% if step == 0 %}
             <h3 class="h5 mb-3">
@@ -200,57 +203,7 @@
               </button>
             </noscript>
           {% elif step == confirmation_step %}
-            <h3 class="h5">
-              {% translate "Confirmation" %}
-            </h3>
-            <h4 class="h6 mt-4">
-              {% translate "Procedure information" %}
-            </h4>
-            <dl>
-              <dt>
-                {% translate "Regulation" %}
-              </dt>
-              <dd>
-                {{ procedure.regulation }}
-              </dd>
-              <dt>
-                {% translate "Procedure" %}
-              </dt>
-              <dd>
-                {{ procedure.name }} — {{ procedure.regulator }}
-              </dd>
-              <dt>
-                {% translate "Entity name" %}
-              </dt>
-              <dd>
-                {{ company.name }}
-              </dd>
-              <dt>
-                {% translate "Registered address" %}
-              </dt>
-              <dd>
-                {{ company.address|default_if_none:"" }}
-              </dd>
-            </dl>
-            {% for title, answers in summary %}
-              <h4 class="h6 mt-4">
-                {{ title }}
-              </h4>
-              <dl>
-                {% for label, answer in answers %}
-                  <dt>
-                    {{ label }}
-                  </dt>
-                  <dd>
-                    {{ answer|linebreaksbr }}
-                  </dd>
-                {% empty %}
-                  <dd>
-                    {% translate "No answers provided." %}
-                  </dd>
-                {% endfor %}
-              </dl>
-            {% endfor %}
+            {% include "selfregistration/confirmation.html" %}
           {% else %}
             <h3 class="h5">
               {% translate "Signature" %}
