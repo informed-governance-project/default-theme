@@ -1,37 +1,12 @@
 {% extends "registration/base.html" %}
 {% load django_bootstrap5 %}
 {% load i18n %}
-{% load static %}
 {% block login_card %}
   <div id="login_card"
-       class="card shadow p-3 mb-5 rounded-1 col-12 col-xl-5 m-auto">
+       class="card bg-transparent border-0 p-3 mb-5 rounded-1 col-12 col-xl-5 m-auto">
     <div class="card-body p-3">
       {% block login_content %}
-        <div id="notify-options">
-          <div>
-            <img src="{% static 'images/icons/ico-incidents.svg' %}"
-                 alt="incident notification icon"
-                 class="w-15 mb-3">
-            <h2 class="card-title fw-bolder lh-1 col-auto">
-              {% translate "Incident Notification"|upper %}
-            </h2>
-          </div>
-          <div class="hr-separator">
-          </div>
-          <p class="card-text">
-            {% translate "Report cybersecurity incidents to the competent authority" %}
-          </p>
-          <button id="with-account"
-                  type="button"
-                  class="d-block btn btn-primary w-100 mb-3 report-incident-button">
-            {% translate "Report an incident <strong>with</strong> account" %}
-          </button>
-          <a class="d-block btn btn-primary w-100 mb-2 report-incident-button"
-             href="{% url 'registration' %}">
-            {% translate "Report an incident <strong>without</strong> account" %}
-          </a>
-        </div>
-        <div id="login-content" class="d-none">
+        <div id="login-content">
           {% if wizard.steps.current == 'auth' %}
             <h2 class="card-title fw-bolder lh-1">
               {% translate "Sign in" %}

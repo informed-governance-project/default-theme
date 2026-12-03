@@ -617,3 +617,17 @@ th.sortable {
     white-space: pre-line;
 }
 ////////////////////////////////////////
+/* Homepage and login pages */
+.background-landing {
+    background-color: #FCFCFC;
+    background-image: url('/static/images/bg_login.svg') !important;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.create-account:hover {
+    color: var(--bs-primary) !important;
+    text-decoration: underline var(--bs-primary) !important;
+    text-underline-offset: 6px !important;
+    text-decoration-thickness: 3px !important;
+}

@@ -1,8 +1,19 @@
-.background {
-    background-color: #FCFCFC;
-    background-image: url('/static/images/bg_login.svg') !important;
-    background-repeat: no-repeat;
-    background-position: center center;
+/* One card per row on phones, two on tablets, up to four from xl. Centred flex wrapping, so a
+   leftover card sits in the middle rather than alone on the left. */
+#user-modules-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 1.5rem;
+}
+
+#user-modules-container .module-card {
+    flex: 0 1 22rem;
+}
+
+.modules-empty {
+    flex-basis: 100%;
 }
 
 .icon-module {
@@ -10,13 +21,33 @@
     height: 3rem;
 }
 
+#user-modules-container .card-title {
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+    #user-modules-container .module-card {
+        flex-basis: calc((100% - 1.5rem) / 2);
+        max-width: 22rem;
+    }
+
+    /* Two lines tall and bottom-aligned once cards sit side by side, so their separators line up. */
+    #user-modules-container .card-title {
+        display: flex;
+        align-items: flex-end;
+        min-height: 2lh;
+    }
+
+    /* In lines rather than pixels, so it follows the font size; a longer text still grows the card. */
+    #user-modules-container .card-text {
+        min-height: 5lh;
+    }
+}
+
 @media (min-width: 1200px) {
-    .description-container {
-        min-height: 150px;
+    #user-modules-container .module-card {
+        flex-basis: calc((100% - 3 * 1.5rem) / 4);
+        max-width: 20rem;
     }
-
-    .title-container {
-        min-height: 3rem;
-    }
-
 }

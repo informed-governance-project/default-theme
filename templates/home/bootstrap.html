@@ -44,7 +44,7 @@
     {% block bootstrap5_extra_head %}
     {% endblock %}
   </head>
-  <body class="d-flex flex-column h-100 background">
+  <body class="d-flex flex-column h-100 {% block body_class %}{% endblock %}">
     {{ cookiebanner_version|default:''|json_script:"cookiebanner_version" }}
     <a class="visually-hidden-focusable bg-transparent d-inline text-center"
        href="#main_content">{% translate "Skip to main content" %}</a>
