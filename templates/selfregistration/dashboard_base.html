@@ -147,15 +147,27 @@
                 {% url 'selfregistration_procedure' answer.public_id as procedure_url %}
                 <div class="d-flex align-items-center gap-2">
                   {% if is_regulator %}
-                    <button class="btn p-1 border-0"
-                            type="button"
-                            disabled
-                            aria-label="{% translate 'Open procedure (unavailable)' %}">
-                      <img src="{% static 'images/self-registration/ico-edit.svg' %}"
-                           width="20"
-                           height="20"
-                           alt="">
-                    </button>
+                    {% if answer.status == "UNDER_REVIEW" %}
+                      <a class="btn p-1 border-0"
+                         href="{{ procedure_url }}"
+                         title="{% translate 'Review procedure' %}"
+                         aria-label="{% translate 'Review procedure' %}">
+                        <img src="{% static 'images/self-registration/ico-edit.svg' %}"
+                             width="20"
+                             height="20"
+                             alt="">
+                      </a>
+                    {% else %}
+                      <button class="btn p-1 border-0"
+                              type="button"
+                              disabled
+                              aria-label="{% translate 'Open procedure (unavailable)' %}">
+                        <img src="{% static 'images/self-registration/ico-edit.svg' %}"
+                             width="20"
+                             height="20"
+                             alt="">
+                      </button>
+                    {% endif %}
                   {% else %}
                     <a class="btn p-1 border-0"
                        href="{{ procedure_url }}"

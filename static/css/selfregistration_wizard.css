@@ -74,6 +74,37 @@ button.sr-stepper__label:focus-visible {
   outline-offset: 3px;
 }
 
+a.sr-stepper__label {
+  color: var(--bs-emphasis-color);
+  text-decoration: none;
+}
+
+a.sr-stepper__label:not([aria-current="step"]) .sr-stepper__number {
+  color: var(--bs-body-bg);
+  border-color: var(--bs-emphasis-color);
+  background-color: var(--bs-emphasis-color);
+}
+
+a.sr-stepper__label:hover {
+  text-decoration: underline;
+}
+
+a.sr-stepper__label:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 3px;
+}
+
+.sr-review-metadata > div:not(.vr) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.75rem;
+}
+
+.sr-review-metadata dt {
+  font-weight: 700;
+}
+
 .sr-confirmation-section summary {
   cursor: pointer;
   list-style: none;
