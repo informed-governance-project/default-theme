@@ -6,7 +6,7 @@
        class="card bg-transparent border-0 p-3 mb-5 rounded-1 col-12 col-xl-5 m-auto">
     <div class="card-body p-3">
       {% block login_content %}
-        <div id="login-content">
+        <div>
           {% if wizard.steps.current == 'auth' %}
             <h2 class="card-title fw-bolder lh-1">
               {% translate "Sign in" %}
