@@ -1,0 +1,84 @@
+{% load i18n static %}
+{% if version_rows %}
+  <table class="table table-sm align-middle mb-0">
+    <caption class="visually-hidden">{% translate "Version control" %}</caption>
+    <thead class="small">
+      <tr>
+        <th scope="col" class="text-nowrap">
+          {% translate "Submission date" %}
+        </th>
+        <th scope="col">
+          {% translate "Status" %}
+        </th>
+        <th scope="col">
+          {% translate "Action" %}
+        </th>
+      </tr>
+    </thead>
+    <tbody class="small">
+      {% for version, tone, icon in version_rows %}
+        {% url 'selfregistration_snapshot' version.public_id as version_url %}
+        <tr>
+          <td class="text-nowrap">
+            {% if version.submission_date %}
+              {{ version.submission_date|date:"d/m/y" }}
+              <span class="ms-1">
+                <i class="bi bi-clock text-body-secondary" aria-hidden="true"></i>
+                {{ version.submission_date|time:"H:i" }}
+              </span>
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>
+            <span class="d-inline-flex align-items-center gap-1 sr-version-status sr-status--{{ tone }}">
+              {% if version.status == "REVISION_REQUIRED" %}
+                <i class="custom-icon-failed" aria-hidden="true"></i>
+              {% elif icon %}
+                {% with "images/self-registration/"|add:icon|add:".svg" as icon_path %}
+                  <img src="{% static icon_path %}" width="16" height="16" alt="">
+                {% endwith %}
+              {% endif %}
+              {{ version.get_status_display }}
+            </span>
+          </td>
+          <td>
+            <div class="d-inline-flex align-items-center gap-1">
+              {% if version.review_comment %}
+                <a class="btn p-0 border-0"
+                   href="{{ version_url }}?step=confirmation"
+                   title="{% translate 'View comment' %}"
+                   aria-label="{% translate 'View comment' %}">
+                  <i class="custom-icon-comments" aria-hidden="true"></i>
+                </a>
+              {% else %}
+                <button class="btn p-0 border-0"
+                        type="button"
+                        disabled
+                        aria-label="{% translate 'No regulator feedback.' %}">
+                  <i class="custom-icon-comments-disabled" aria-hidden="true"></i>
+                </button>
+              {% endif %}
+              <a class="btn p-0 border-0"
+                 href="{{ version_url }}"
+                 title="{% translate 'View' %}"
+                 aria-label="{% translate 'View' %}">
+                <i class="custom-icon-view" aria-hidden="true"></i>
+              </a>
+              <button class="btn p-0 border-0"
+                      type="button"
+                      disabled
+                      aria-label="{% translate 'Download PDF report (unavailable)' %}">
+                <i class="custom-icon-pdf-small" aria-hidden="true"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="mb-0">
+    {% translate "No submitted versions." %}
+  </p>
+{% endif %}

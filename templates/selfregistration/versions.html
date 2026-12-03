@@ -1,46 +1,21 @@
 {% extends "selfregistration/base.html" %}
 {% load i18n %}
+{% load static %}
+{% block bootstrap5_extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet"
+        href="{% static 'css/selfregistration_dashboard.css' %}">
+{% endblock %}
 {% block title %}
-  {% translate "Versions" %}
+  {% translate "Version control" %}
 {% endblock %}
 {% block content %}
   <h2 class="h3 fw-bolder">
-    {% translate "Versions" %}
+    {% translate "Version control" %}
   </h2>
   <p>
     {{ answer.reference }}
   </p>
-  {% if versions %}
-    <table class="table">
-      <thead>
-        <tr>
-          <th scope="col">
-            {% translate "Submit date" %}
-          </th>
-          <th scope="col">
-            {% translate "Status" %}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for version in versions %}
-          <tr>
-            <th scope="row">
-              <a href="{% url 'selfregistration_snapshot' version.public_id %}">
-                {{ version.submission_date|date:"SHORT_DATETIME_FORMAT"|default:"—" }}
-              </a>
-            </th>
-            <td>
-              {{ version.get_status_display }}
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p>
-      {% translate "No submitted versions." %}
-    </p>
-  {% endif %}
-  <a class="btn btn-secondary" href="{% url dashboard_url_name %}">{% translate "Close" %}</a>
+  {% include "selfregistration/version_rows.html" %}
+  <a class="btn btn-secondary mt-3" href="{% url dashboard_url_name %}">{% translate "Close" %}</a>
 {% endblock %}

@@ -5,6 +5,10 @@
   <link rel="stylesheet"
         href="{% static 'css/selfregistration_dashboard.css' %}">
 {% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
+  <script src="{% static 'js/selfregistration/dashboard_actions.js' %}" defer></script>
+{% endblock %}
 {% block content %}
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
@@ -213,57 +217,18 @@
                            alt="">
                     </button>
                   {% endif %}
-                  <div class="dropdown">
-                    <button class="btn p-1 border-0"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            data-bs-config='{"popperConfig":{"strategy":"fixed"}}'
-                            aria-expanded="false"
-                            title="{% translate 'More options' %}"
-                            aria-label="{% translate 'More options' %}">
-                      <img src="{% static 'images/self-registration/ico-more-options.svg' %}"
-                           width="20"
-                           height="20"
-                           alt="">
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                      {% if not is_regulator %}
-                        <li>
-                          <a class="dropdown-item"
-                             href="{% if answer.status == 'UNSUBMITTED' %}{{ procedure_url }}{% else %}{{ snapshot_url }}{% endif %}">{% translate "Open procedure" %}</a>
-                        </li>
-                        {% if answer.status != "UNSUBMITTED" %}
-                          <li>
-                            <form method="post" action="{{ new_version_url }}">
-                              {% csrf_token %}
-                              <button class="dropdown-item" type="submit">
-                                {% translate "New version" %}
-                              </button>
-                            </form>
-                          </li>
-                        {% endif %}
-                      {% endif %}
-                      <li>
-                        <button class="dropdown-item" type="button" disabled>
-                          <img src="{% static 'images/self-registration/ico-log.svg' %}"
-                               width="20"
-                               height="20"
-                               alt="">
-                          {% translate "Access Log" %}
-                        </button>
-                      </li>
-                      <li>
-                        <a class="dropdown-item"
-                           href="{% url 'selfregistration_versions' answer.public_id %}">
-                          <img src="{% static 'images/self-registration/ico-versioning.svg' %}"
-                               width="20"
-                               height="20"
-                               alt="">
-                          {% translate "Versions" %}
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
+                  <button class="btn p-1 border-0"
+                          type="button"
+                          data-sr-actions="sr-actions-{{ answer.public_id }}"
+                          aria-haspopup="dialog"
+                          aria-controls="sr-actions-{{ answer.public_id }}"
+                          title="{% translate 'More actions' %}"
+                          aria-label="{% translate 'More actions' %}">
+                    <img src="{% static 'images/self-registration/ico-more-options.svg' %}"
+                         width="20"
+                         height="20"
+                         alt="">
+                  </button>
                 </div>
               </td>
             </tr>
@@ -284,4 +249,24 @@
 {% block app_modals %}
   {% include "selfregistration/dashboard_filters.html" %}
   {% include "selfregistration/status_legend.html" %}
+  {% for answer, tone, icon in answer_rows %}
+    {% include "selfregistration/dashboard_actions.html" %}
+  {% endfor %}
+  <dialog class="sr-dashboard-dialog sr-dashboard-dialog--versions"
+          id="sr-version-control"
+          aria-labelledby="sr-version-control-title">
+    <div class="modal-header bg-primary text-white px-4">
+      <h2 class="modal-title fs-5 fw-bold" id="sr-version-control-title">
+        {% translate "Version control" %}
+      </h2>
+      <button class="sr-dialog-close"
+              type="button"
+              data-sr-close
+              aria-label="{% translate 'Close' %}">
+        <i class="bi bi-x-circle" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="modal-body px-4 px-sm-5" data-sr-version-body>
+    </div>
+  </dialog>
 {% endblock %}
