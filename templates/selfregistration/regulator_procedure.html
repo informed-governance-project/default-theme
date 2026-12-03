@@ -1,7 +1,11 @@
 {% extends "selfregistration/base.html" %}
 {% load django_bootstrap5 i18n static %}
 {% block title %}
-  {% translate "Procedure review" %}
+  {% if decision %}
+    {% translate "Procedure review" %}
+  {% else %}
+    {% translate "Procedure version" %}
+  {% endif %}
 {% endblock %}
 {% block bootstrap5_extra_head %}
   {{ block.super }}
@@ -9,19 +13,27 @@
         href="{% static 'css/selfregistration_dashboard.css' %}">
   <link rel="stylesheet"
         href="{% static 'css/selfregistration_wizard.css' %}">
-  <link rel="stylesheet"
-        href="{% static 'npm_components/summernote/dist/summernote-bs5.min.css' %}">
+  {% if decision %}
+    <link rel="stylesheet"
+          href="{% static 'npm_components/summernote/dist/summernote-bs5.min.css' %}">
+  {% endif %}
 {% endblock %}
 {% block bootstrap5_extra_script %}
   {{ block.super }}
-  <script src="{% static 'npm_components/summernote/dist/summernote-bs5.min.js' %}"></script>
-  <script src="{% static 'js/selfregistration/regulator_procedure.js' %}" defer></script>
+  {% if decision %}
+    <script src="{% static 'npm_components/summernote/dist/summernote-bs5.min.js' %}"></script>
+    <script src="{% static 'js/selfregistration/regulator_procedure.js' %}" defer></script>
+  {% endif %}
 {% endblock %}
 {% block content %}
   <div class="d-flex flex-wrap justify-content-between align-items-start gap-4 mb-4">
     <div>
       <h2 class="h3 fw-bolder">
-        {% translate "Procedure review" %}
+        {% if decision %}
+          {% translate "Procedure review" %}
+        {% else %}
+          {% translate "Procedure version" %}
+        {% endif %}
       </h2>
       <div class="hr-separator">
       </div>
@@ -142,7 +154,7 @@
         <fieldset disabled>
           {% include "selfregistration/submission_sections.html" with read_only=True show_form_errors=False %}
         </fieldset>
-      {% else %}
+      {% elif decision %}
         <h4 class="h5 mb-4">
           {% translate "Regulator decision & feedback" %}
         </h4>
@@ -165,12 +177,30 @@
             {% bootstrap_field decision.review_comment label_class="fw-bold" %}
           </div>
         </form>
+      {% else %}
+        <h4 class="h5 mb-4">
+          {% translate "Regulator decision & feedback" %}
+        </h4>
+        {% if answer.revision_deadline %}
+          <p>
+            {% translate "Revision deadline" %} {{ answer.revision_deadline|date:"SHORT_DATE_FORMAT" }}
+          </p>
+        {% endif %}
+        {% if answer.review_comment %}
+          <div>
+            {{ answer.review_comment|striptags|linebreaksbr }}
+          </div>
+        {% else %}
+          <p>
+            {% translate "No regulator feedback." %}
+          </p>
+        {% endif %}
       {% endif %}
     </div>
   </section>
   <div class="d-flex justify-content-between gap-3 mb-4">
     <a class="btn btn-secondary d-inline-flex"
-       href="{% url 'selfregistration_regulator_dashboard' %}">
+       href="{% if decision %}{% url dashboard_url_name %}{% else %}{% url 'selfregistration_versions' answer.public_id %}{% endif %}">
       {% translate "Close" %}
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </a>
@@ -187,7 +217,7 @@
           {% translate "Next" %}
           <i class="bi bi-chevron-right" aria-hidden="true"></i>
         </a>
-      {% elif review_step == "confirmation" %}
+      {% elif review_step == "confirmation" and decision %}
         <button type="submit" form="sr-review-decision" class="btn btn-dark bg-black">
           {% translate "Submit review" %}
         </button>

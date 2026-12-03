@@ -145,6 +145,8 @@
               </td>
               <td class="border-left-dashed">
                 {% url 'selfregistration_procedure' answer.public_id as procedure_url %}
+                {% url 'selfregistration_snapshot' answer.public_id as snapshot_url %}
+                {% url 'selfregistration_new_version' answer.public_id as new_version_url %}
                 <div class="d-flex align-items-center gap-2">
                   {% if is_regulator %}
                     {% if answer.status == "UNDER_REVIEW" %}
@@ -158,19 +160,31 @@
                              alt="">
                       </a>
                     {% else %}
+                      <a class="btn p-1 border-0"
+                         href="{{ snapshot_url }}"
+                         aria-label="{% translate 'Open procedure' %}">
+                        <img src="{% static 'images/self-registration/ico-edit.svg' %}"
+                             width="20"
+                             height="20"
+                             alt="">
+                      </a>
+                    {% endif %}
+                  {% elif answer.status == "UNDER_REVIEW" %}
+                    <form method="post" action="{{ new_version_url }}">
+                      {% csrf_token %}
                       <button class="btn p-1 border-0"
-                              type="button"
-                              disabled
-                              aria-label="{% translate 'Open procedure (unavailable)' %}">
+                              type="submit"
+                              title="{% translate 'Edit procedure' %}"
+                              aria-label="{% translate 'Edit procedure' %}">
                         <img src="{% static 'images/self-registration/ico-edit.svg' %}"
                              width="20"
                              height="20"
                              alt="">
                       </button>
-                    {% endif %}
+                    </form>
                   {% else %}
                     <a class="btn p-1 border-0"
-                       href="{{ procedure_url }}"
+                       href="{% if answer.status == 'UNSUBMITTED' %}{{ procedure_url }}{% else %}{{ snapshot_url }}{% endif %}"
                        title="{% translate 'Open procedure' %}"
                        aria-label="{% translate 'Open procedure' %}">
                       <img src="{% static 'images/self-registration/ico-edit.svg' %}"
@@ -215,8 +229,19 @@
                     <ul class="dropdown-menu dropdown-menu-end">
                       {% if not is_regulator %}
                         <li>
-                          <a class="dropdown-item" href="{{ procedure_url }}">{% translate "Open procedure" %}</a>
+                          <a class="dropdown-item"
+                             href="{% if answer.status == 'UNSUBMITTED' %}{{ procedure_url }}{% else %}{{ snapshot_url }}{% endif %}">{% translate "Open procedure" %}</a>
                         </li>
+                        {% if answer.status != "UNSUBMITTED" %}
+                          <li>
+                            <form method="post" action="{{ new_version_url }}">
+                              {% csrf_token %}
+                              <button class="dropdown-item" type="submit">
+                                {% translate "New version" %}
+                              </button>
+                            </form>
+                          </li>
+                        {% endif %}
                       {% endif %}
                       <li>
                         <button class="dropdown-item" type="button" disabled>
@@ -228,13 +253,14 @@
                         </button>
                       </li>
                       <li>
-                        <button class="dropdown-item" type="button" disabled>
+                        <a class="dropdown-item"
+                           href="{% url 'selfregistration_versions' answer.public_id %}">
                           <img src="{% static 'images/self-registration/ico-versioning.svg' %}"
                                width="20"
                                height="20"
                                alt="">
                           {% translate "Versions" %}
-                        </button>
+                        </a>
                       </li>
                     </ul>
                   </div>
