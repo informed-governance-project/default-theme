@@ -200,7 +200,7 @@
   </section>
   <div class="d-flex justify-content-between gap-3 mb-4">
     <a class="btn btn-secondary d-inline-flex"
-       href="{% if decision %}{% url dashboard_url_name %}{% else %}{% url 'selfregistration_versions' answer.public_id %}{% endif %}">
+       href="{% url dashboard_url_name %}">
       {% translate "Close" %}
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </a>

@@ -11,26 +11,32 @@ document.addEventListener("click", async (event) => {
     return;
   }
 
-  const link = event.target.closest("[data-sr-versions]");
-  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (link.getAttribute("aria-busy") === "true") return;
+  const versions = event.target.closest("[data-sr-versions]");
+  if (!versions || versions.getAttribute("aria-busy") === "true") return;
 
   const dialog = document.getElementById("sr-version-control");
-  const url = new URL(link.href);
-  url.searchParams.set("dialog", "1");
-  link.setAttribute("aria-busy", "true");
+  const body = dialog.querySelector("[data-sr-version-body]");
+  const actions = versions.closest("dialog");
+  versions.setAttribute("aria-busy", "true");
   try {
-    const response = await fetch(url);
+    const response = await fetch(versions.dataset.srVersions);
     if (!response.ok || response.redirected) throw new Error("Cannot load procedure versions");
     const html = await response.text();
-    if (link.closest("dialog").open) {
-      dialog.querySelector("[data-sr-version-body]").innerHTML = html;
-      dialog.showModal();
-    }
+    if (actions.open) body.innerHTML = html;
   } catch {
-    if (link.closest("dialog").open) window.location.assign(link.href);
+    if (actions.open) body.textContent = body.dataset.loadError;
   } finally {
-    link.removeAttribute("aria-busy");
+    versions.removeAttribute("aria-busy");
   }
+  if (actions.open && !dialog.open) dialog.showModal();
+});
+
+const deleteProcedureModal = document.getElementById("sr-delete-procedure");
+deleteProcedureModal?.addEventListener("show.bs.modal", (event) => {
+  const url = event.relatedTarget?.dataset.deleteUrl;
+  if (!url) {
+    event.preventDefault();
+    return;
+  }
+  document.getElementById("sr-delete-procedure-form").action = url;
 });

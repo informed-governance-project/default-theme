@@ -1,32 +1,11 @@
 {% extends "selfregistration/dashboard_base.html" %}
-{% load i18n static %}
+{% load static %}
 {% block bootstrap5_extra_script %}
   {{ block.super }}
   <script src="{% static 'js/selfregistration/new_procedure.js' %}" defer></script>
 {% endblock %}
 {% block app_modals %}
   {{ block.super }}
-  <div class="modal fade"
-       id="sr-new-procedure"
-       tabindex="-1"
-       aria-labelledby="sr-new-procedure-title"
-       aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content overflow-hidden">
-        <div class="modal-header bg-primary text-white px-4">
-          <h2 class="modal-title fs-5 fw-bold" id="sr-new-procedure-title">
-            {% translate "New procedure" %}
-          </h2>
-          <button type="button"
-                  class="btn-close btn-close-white"
-                  data-bs-dismiss="modal"
-                  aria-label="{% translate 'Close' %}">
-          </button>
-        </div>
-        <div class="modal-body px-4 py-4">
-          {% include "selfregistration/procedure_selection.html" with in_modal=True %}
-        </div>
-      </div>
-    </div>
-  </div>
+  {% include "modals/sr_delete_procedure.html" %}
+  {% include "modals/sr_new_procedure.html" %}
 {% endblock %}

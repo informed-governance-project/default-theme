@@ -1,0 +1,31 @@
+{% load i18n %}
+<div class="modal-content">
+  <div class="modal-header bg-primary text-white px-4 small">
+    <h5 class="modal-title" id="{{ label_id }}">
+      {{ title }}
+    </h5>
+    <button type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="{% translate 'Close' %}">
+    </button>
+  </div>
+  <form id="{{ form_id }}" method="post" action="#">
+    {% csrf_token %}
+    <div class="modal-body py-4 px-5">
+      <div>
+        {{ prompt }}
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button"
+              class="btn btn-sm btn-secondary"
+              data-bs-dismiss="modal">
+        {% translate "Cancel" %}
+      </button>
+      <button type="submit" class="btn btn-sm btn-primary">
+        {% translate "Delete" %}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,20 @@
+{% load i18n %}
+<dialog class="sr-dashboard-dialog sr-dashboard-dialog--versions"
+        id="sr-version-control"
+        aria-labelledby="sr-version-control-title">
+  <div class="modal-header bg-primary text-white px-4">
+    <h2 class="modal-title fs-5 fw-bold" id="sr-version-control-title">
+      {% translate "Version control" %}
+    </h2>
+    <button class="sr-dialog-close"
+            type="button"
+            data-sr-close
+            aria-label="{% translate 'Close' %}">
+      <i class="bi bi-x-circle" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="modal-body px-4 px-sm-5"
+       data-sr-version-body
+       data-load-error="{% translate 'Unable to load procedure versions. Please try again.' %}">
+  </div>
+</dialog>

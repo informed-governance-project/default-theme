@@ -151,6 +151,7 @@
                 {% url 'selfregistration_procedure' answer.public_id as procedure_url %}
                 {% url 'selfregistration_snapshot' answer.public_id as snapshot_url %}
                 {% url 'selfregistration_new_version' answer.public_id as new_version_url %}
+                {% url 'selfregistration_delete_procedure' answer.public_id as delete_url %}
                 <div class="d-flex align-items-center gap-2">
                   {% if is_regulator %}
                     {% if answer.status == "UNDER_REVIEW" %}
@@ -207,15 +208,30 @@
                          alt="">
                   </button>
                   {% if not is_regulator %}
-                    <button class="btn p-1 border-0"
-                            type="button"
-                            disabled
-                            aria-label="{% translate 'Delete procedure (unavailable)' %}">
-                      <img src="{% static 'images/icons/ico-trash.svg' %}"
-                           width="20"
-                           height="20"
-                           alt="">
-                    </button>
+                    {% if answer.status == "UNSUBMITTED" and not answer.has_responses and not answer.has_other_versions %}
+                      <button class="btn p-1 border-0"
+                              type="button"
+                              data-delete-url="{{ delete_url }}"
+                              data-bs-toggle="modal"
+                              data-bs-target="#sr-delete-procedure"
+                              title="{% translate 'Delete procedure' %}"
+                              aria-label="{% translate 'Delete procedure' %}">
+                        <img src="{% static 'images/icons/ico-trash.svg' %}"
+                             width="20"
+                             height="20"
+                             alt="">
+                      </button>
+                    {% else %}
+                      <button class="btn p-1 border-0"
+                              type="button"
+                              disabled
+                              aria-label="{% translate 'Delete procedure (unavailable)' %}">
+                        <img src="{% static 'images/icons/ico-trash.svg' %}"
+                             width="20"
+                             height="20"
+                             alt="">
+                      </button>
+                    {% endif %}
                   {% endif %}
                   <button class="btn p-1 border-0"
                           type="button"
@@ -247,26 +263,10 @@
   {% endif %}
 {% endblock %}
 {% block app_modals %}
-  {% include "selfregistration/dashboard_filters.html" %}
-  {% include "selfregistration/status_legend.html" %}
+  {% include "modals/sr_dashboard_filters.html" %}
+  {% include "modals/sr_status_legend.html" %}
   {% for answer, tone, icon in answer_rows %}
-    {% include "selfregistration/dashboard_actions.html" %}
+    {% include "modals/sr_dashboard_actions.html" %}
   {% endfor %}
-  <dialog class="sr-dashboard-dialog sr-dashboard-dialog--versions"
-          id="sr-version-control"
-          aria-labelledby="sr-version-control-title">
-    <div class="modal-header bg-primary text-white px-4">
-      <h2 class="modal-title fs-5 fw-bold" id="sr-version-control-title">
-        {% translate "Version control" %}
-      </h2>
-      <button class="sr-dialog-close"
-              type="button"
-              data-sr-close
-              aria-label="{% translate 'Close' %}">
-        <i class="bi bi-x-circle" aria-hidden="true"></i>
-      </button>
-    </div>
-    <div class="modal-body px-4 px-sm-5" data-sr-version-body>
-    </div>
-  </dialog>
+  {% include "modals/sr_version_control.html" %}
 {% endblock %}

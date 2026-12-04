@@ -61,16 +61,17 @@
            height="20"
            alt="">
     </button>
-    <a class="btn btn-outline-dark sr-dialog-action"
-       href="{% url 'selfregistration_versions' answer.public_id %}"
-       data-sr-versions
-       aria-haspopup="dialog">
+    <button class="btn btn-outline-dark sr-dialog-action"
+            type="button"
+            data-sr-versions="{% url 'selfregistration_versions' answer.public_id %}?dialog=1"
+            aria-haspopup="dialog"
+            aria-controls="sr-version-control">
       {% translate "Version control" %}
       <img src="{% static 'images/icons/ico-versioning.svg' %}"
            width="20"
            height="20"
            alt="">
-    </a>
+    </button>
     {% if not is_regulator %}
       <button class="btn btn-outline-primary sr-dialog-action"
               type="button"

@@ -1,0 +1,13 @@
+{% load i18n %}
+<div class="modal fade modal-sm"
+     id="sr-delete-procedure"
+     data-bs-backdrop="static"
+     tabindex="-1"
+     aria-labelledby="sr-delete-procedure-title"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    {% translate "Delete procedure" as delete_title %}
+    {% translate "Are you sure you want to delete this procedure?" as delete_prompt %}
+    {% include "modals/delete_confirmation.html" with title=delete_title prompt=delete_prompt label_id="sr-delete-procedure-title" form_id="sr-delete-procedure-form" %}
+  </div>
+</div>
