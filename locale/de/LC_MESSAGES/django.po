@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 11:44+0100\n"
-"PO-Revision-Date: 2026-11-25 07:28+0000\n"
+"PO-Revision-Date: 2026-12-07 13:59+0000\n"
 "Last-Translator: Pascal Bertrand <Pascal.bertrand+RegAdmin@ilr.lu>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -61,8 +61,7 @@ msgstr "Kontoverwaltung"
 #: theme/templates/incidents/declaration.html:136
 #: theme/templates/registration/signup.html:18
 msgid "Fields marked with an asterisk (*) are mandatory."
-msgstr ""
-"Die mit einem Sternchen (*) gekennzeichneten Felder sind Pflichtfelder."
+msgstr "Die mit einem Sternchen (*) gekennzeichneten Felder sind Pflichtfelder."
 
 #: theme/templates/account/edit.html:21
 msgid "Save changes"
@@ -416,8 +415,8 @@ msgid ""
 "We have noticed that the user account %(new_user_name)s (%(new_user_email)s) "
 "has been created on SERIMA and it may be part of your organization."
 msgstr ""
-"Wir haben festgestellt, dass das Benutzerkonto %(new_user_name)s "
-"(%(new_user_email)s) auf SERIMA erstellt wurde und möglicherweise Teil Ihrer "
+"Wir haben festgestellt, dass das Benutzerkonto %(new_user_name)s (%"
+"(new_user_email)s) auf SERIMA erstellt wurde und möglicherweise Teil Ihrer "
 "Organisation ist."
 
 #: theme/templates/emails/suggestion_link_user_account.html:19
@@ -436,8 +435,8 @@ msgid ""
 "organization."
 msgstr ""
 "Im Rahmen unserer Bemühungen, die Datenqualität zu verbessern und das "
-"Kontomanagement zu optimieren, schlagen wir (%(regulator)s) vor, "
-"%(new_user_name)s mit Ihrer Organisation zu verknüpfen."
+"Kontomanagement zu optimieren, schlagen wir (%(regulator)s) vor, %"
+"(new_user_name)s mit Ihrer Organisation zu verknüpfen."
 
 #: theme/templates/emails/suggestion_link_user_account.html:30
 msgid ""
@@ -553,9 +552,9 @@ msgid ""
 "a></sup> browser and stored on the hard drive of their device (e.g. PC, "
 "laptop or mobile phone) when they visit a website or online platform."
 msgstr ""
-"A client cookie is a text file sent to the User's <sup><a href=\"#fn1\">1</"
-"a></sup> browser and stored on the hard drive of their device (e.g. PC, "
-"laptop or mobile phone) when they visit a website or online platform."
+"A client cookie is a text file sent to the User's <sup><a href=\"#fn1\">1</a>"
+"</sup> browser and stored on the hard drive of their device (e.g. PC, laptop "
+"or mobile phone) when they visit a website or online platform."
 
 #: theme/templates/home/cookies_policy.html:31
 msgid ""
