@@ -1,0 +1,4 @@
+.sr-company-option:has(input:checked) {
+  border-color: var(--bs-primary) !important;
+  background-color: var(--bs-primary-bg-subtle);
+}

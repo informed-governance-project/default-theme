@@ -1,0 +1,74 @@
+{% load i18n %}
+<div class="modal fade"
+     id="sr-confirm-company"
+     tabindex="-1"
+     {% if open %}
+       data-sr-open
+     {% endif %}
+     aria-labelledby="sr-confirm-company-title"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered sr-confirm-company">
+    <div class="modal-content border-0">
+      <form method="post"
+            action="{% url 'selfregistration_confirm_company' %}"
+            novalidate>
+        {% csrf_token %}
+        <div class="modal-body p-4 p-md-5">
+          <div class="d-flex justify-content-between align-items-start">
+            <h2 class="modal-title h3 fw-bolder mb-1" id="sr-confirm-company-title">
+              {% translate "Confirm company" %}
+            </h2>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="{% translate 'Close' %}">
+            </button>
+          </div>
+          <div class="hr-separator mb-4">
+          </div>
+          <fieldset>
+            <legend class="fs-6 mb-1">
+              {% translate "You are accessing this module for:" %}
+              <strong class="d-block text-center fs-5 my-2">{{ company.name }}</strong>
+            </legend>
+            <p class="small text-body-secondary mb-3">
+              {% translate "Do you want to continue for this company?" %}
+            </p>
+            <label class="sr-company-option d-flex gap-3 p-3 border rounded align-items-start mb-3">
+              <input class="form-check-input mt-1 flex-shrink-0"
+                     type="radio"
+                     name="{{ form.company_choice.html_name }}"
+                     value="{{ form.CURRENT }}"
+                     {% if form.company_choice.value == form.CURRENT %}
+                       checked
+                     {% endif %}>
+              <span>
+                {% blocktranslate with name=company.name %}Yes, continue for <strong>{{ name }}</strong>{% endblocktranslate %}
+              </span>
+            </label>
+            <label class="sr-company-option d-flex gap-3 p-3 border rounded align-items-start mb-4">
+              <input class="form-check-input mt-1 flex-shrink-0"
+                     type="radio"
+                     name="{{ form.company_choice.html_name }}"
+                     value="{{ form.OTHER }}"
+                     {% if form.company_choice.value == form.OTHER %}
+                       checked
+                     {% endif %}>
+              <span>
+                {% translate "No, I want to access the module for another company" %}
+                <span class="d-block small text-body-secondary">
+                  {% translate "New subsidiary or external company" %}
+                </span>
+              </span>
+            </label>
+          </fieldset>
+          <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary fw-bold px-4">
+              {% translate "Next" %}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

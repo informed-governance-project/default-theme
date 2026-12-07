@@ -5,6 +5,11 @@
 {% block bootstrap5_extra_script %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+  {% if sr_confirm_form %}
+    <link rel="stylesheet"
+          href="{% static 'css/selfregistration_confirm_company.css' %}">
+    <script src="{% static 'js/selfregistration/confirm_company.js' %}" defer></script>
+  {% endif %}
 {% endblock %}
 {% block body_class %}
   background-landing
@@ -32,7 +37,14 @@
               {{ user_module.description }}
             </p>
             <div class="d-flex mt-auto">
-              {% if user.is_authenticated %}
+              {% if user_module.type == "selfregistration" and sr_confirm_form %}
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#sr-confirm-company">
+                  {% translate "Go to dashboard" %}<span class="visually-hidden">: {{ user_module.name }}</span>
+                </button>
+              {% elif user.is_authenticated %}
                 <a class="btn btn-primary spinner-trigger"
                    href="{% url user_module.type %}">{% translate "Go to dashboard" %}<span class="visually-hidden">: {{ user_module.name }}</span></a>
               {% else %}
@@ -52,4 +64,10 @@
       </p>
     {% endfor %}
   </div>
+{% endblock %}
+{% block app_modals %}
+  {{ block.super }}
+  {% if sr_confirm_form %}
+    {% include "modals/sr_confirm_company.html" with form=sr_confirm_form company=sr_active_company open=sr_confirm_open %}
+  {% endif %}
 {% endblock %}
