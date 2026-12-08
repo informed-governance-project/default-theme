@@ -289,7 +289,7 @@
                   </span>
                   <!-- Delete -->
                   {% if not is_regulator %}
-                    {% if answer.status == "UNSUBMITTED" and not answer.has_responses and not answer.has_other_versions %}
+                    {% if answer.status == "UNSUBMITTED" and not answer.has_responses %}
                       <button class="btn p-0 border-0"
                               type="button"
                               data-delete-url="{% url 'selfregistration_delete_procedure' answer.public_id %}"

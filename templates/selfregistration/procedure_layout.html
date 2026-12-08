@@ -47,13 +47,13 @@
       <div class="mx-0 mx-sm-4 notification-buttons">
         <div class="row row-cols-1 row-cols-sm-2">
           <div class="order-1 order-sm-0 col d-flex justify-content-center justify-content-sm-start pt-2 pt-sm-0">
-            <a class="btn btn-secondary d-inline-flex spinner-trigger"
-               href="{% url 'selfregistration' %}">
-              {% block close_label %}
+            {% block close_button %}
+              <a class="btn btn-secondary d-inline-flex spinner-trigger"
+                 href="{% url 'selfregistration' %}">
                 {% translate "Close" %}
-              {% endblock %}
-              <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </a>
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </a>
+            {% endblock %}
           </div>
           <div class="order-0 order-sm-2 col d-flex justify-content-around justify-content-sm-end">
             {% block actions %}

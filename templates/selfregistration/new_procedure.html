@@ -69,8 +69,14 @@
     </p>
   {% endif %}
 {% endblock %}
-{% block close_label %}
-  {% translate "Cancel" %}
+{% block close_button %}
+  <button class="btn btn-secondary d-inline-flex spinner-trigger"
+          type="submit"
+          formaction="{% url 'selfregistration_delete_procedure' answer.public_id %}"
+          formnovalidate>
+    {% translate "Cancel" %}
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
 {% endblock %}
 {% block actions %}
   {% if step > 0 %}
