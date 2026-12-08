@@ -5,9 +5,12 @@
 {% load django_bootstrap5 %}
 {% load static %}
 {% load i18n %}
-{% block bootstrap5_extra_script %}
+{% block bootstrap5_extra_head %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'css/so_declaration.css' %}" />
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
   <script src='{% static "js/so_declaration.js" %}'></script>
   <script src='{% static "js/so_navigation.js" %}'></script>
 {% endblock %}

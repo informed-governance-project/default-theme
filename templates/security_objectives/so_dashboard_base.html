@@ -4,9 +4,12 @@
 {% load static %}
 {% load SO_custom_filters %}
 {% load django_bootstrap5 %}
-{% block bootstrap5_extra_script %}
+{% block bootstrap5_extra_head %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'css/so_dashboard.css' %}" />
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
   <script src='{% static "js/so_dashboard.js" %}'></script>
   <script src='{% static "js/async_pdf_download.js" %}'></script>
 {% endblock %}

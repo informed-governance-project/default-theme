@@ -2,7 +2,7 @@
 {% load i18n %}
 {% load static %}
 {% load django_bootstrap5 %}
-{% block bootstrap5_extra_script %}
+{% block bootstrap5_extra_head %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'css/contact.css' %}" />
 {% endblock %}

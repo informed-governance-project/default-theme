@@ -1,14 +1,17 @@
 {% extends "home/base.html" %}
 {% load i18n %}
 {% load static %}
-{% block bootstrap5_extra_script %}
+{% block bootstrap5_extra_head %}
   {{ block.super }}
   <link rel="stylesheet"
         type="text/css"
         href="{% static 'npm_components/summernote/dist/summernote-bs5.min.css' %}" />
-  <script src='{% static "npm_components/summernote/dist/summernote-bs5.min.js" %}'></script>
   <link rel="stylesheet"
         href="{% static 'npm_components/@eonasdan/tempus-dominus/dist/css/tempus-dominus.min.css' %}">
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
+  <script src='{% static "npm_components/summernote/dist/summernote-bs5.min.js" %}'></script>
   <script src="{% static 'npm_components/@eonasdan/tempus-dominus/dist/js/tempus-dominus.min.js' %}"></script>
 {% endblock %}
 {% block subheader %}

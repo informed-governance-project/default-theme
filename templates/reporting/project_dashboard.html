@@ -2,9 +2,12 @@
 {% load i18n %}
 {% load django_bootstrap5 %}
 {% load static %}
-{% block bootstrap5_extra_script %}
+{% block bootstrap5_extra_head %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'css/project_dashboard.css' %}" />
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
   <script src='{% static "js/project_dashboard.js" %}'></script>
 {% endblock %}
 {% block content %}

@@ -2,12 +2,17 @@
 {% load i18n %}
 {% load static %}
 {% load django_bootstrap5 %}
-{% block bootstrap5_extra_script %}
+{% block bootstrap5_extra_head %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'css/index.css' %}" />
   {% if sr_confirm_form %}
     <link rel="stylesheet"
           href="{% static 'css/selfregistration_confirm_company.css' %}">
+  {% endif %}
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
+  {% if sr_confirm_form %}
     <script src="{% static 'js/selfregistration/confirm_company.js' %}" defer></script>
   {% endif %}
 {% endblock %}
