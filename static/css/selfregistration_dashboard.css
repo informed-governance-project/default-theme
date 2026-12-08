@@ -76,15 +76,6 @@
   width: min(400px, 100%);
 }
 
-.sr-dashboard-table th,
-.sr-dashboard-table td {
-  padding: 0.75rem;
-}
-
-.sr-dashboard-table thead th {
-  border-bottom: 2px solid var(--bs-emphasis-color);
-}
-
 .sr-dashboard-dialog {
   width: min(22.5rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
@@ -111,15 +102,6 @@ html:has(.sr-dashboard-dialog[open]) {
   overflow: hidden;
 }
 
-.sr-dashboard-dialog--actions .modal-header {
-  background-color: var(--bs-gray-700);
-}
-
-.sr-dashboard-dialog--actions .modal-body {
-  row-gap: 1.25rem;
-  padding-block: 1.875rem;
-}
-
 .sr-dashboard-dialog--versions {
   width: min(27rem, calc(100% - 2rem));
 }
@@ -139,18 +121,6 @@ html:has(.sr-dashboard-dialog[open]) {
   line-height: 1;
 }
 
-.sr-dialog-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 1.15rem;
-  text-align: start;
-}
-
-.sr-dialog-action img {
-  flex-shrink: 0;
-}
-
 .sr-version-status {
   color: var(--sr-status-color, var(--bs-body-color));
 }
@@ -163,4 +133,8 @@ html:has(.sr-dashboard-dialog[open]) {
   .sr-legend-entry {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.custom-icon-deregistration {
+  background-image: url("/static/images/icons/ico-deregistration.svg");
 }

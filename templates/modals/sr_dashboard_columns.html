@@ -1,0 +1,27 @@
+{% load i18n %}
+<div class="modal-content">
+  <div class="modal-header bg-primary text-white px-4 small">
+    <h5 class="modal-title" id="sr-dashboard-columns-title">
+      {% translate "Choice of columns" %}
+    </h5>
+    <button type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="{% translate 'Close' %}">
+    </button>
+  </div>
+  <div class="modal-body row row-cols-2 mx-4 my-3"
+       data-preference-url="{% url 'save_list_preference' 'selfregistration' 'columns' %}">
+    {% include "parts/column_toggle.html" with column="status" label=_("Status") visible=visible_columns.status %}
+    {% include "parts/column_toggle.html" with column="creation_date" label=_("Creation date") visible=visible_columns.creation_date %}
+    {% if is_regulator %}
+      {% include "parts/column_toggle.html" with column="company" label=_("Operator") visible=visible_columns.company %}
+    {% else %}
+      {% include "parts/column_toggle.html" with column="company" label=_("Procedure") visible=visible_columns.company %}
+      {% include "parts/column_toggle.html" with column="regulator" label=_("Regulator") visible=visible_columns.regulator %}
+    {% endif %}
+    {% include "parts/column_toggle.html" with column="regulation" label=_("Regulation") visible=visible_columns.regulation %}
+    {% include "parts/column_toggle.html" with column="reference" label=_("Reference") visible=visible_columns.reference %}
+    {% include "parts/column_toggle.html" with column="sectors" label=_("Sectors") visible=visible_columns.sectors %}
+  </div>
+</div>

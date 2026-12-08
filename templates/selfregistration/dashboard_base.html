@@ -44,8 +44,6 @@
         {% endif %}
         <i class="bi bi-filter" aria-hidden="true"></i>
       </button>
-      {% block dashboard_toolbar_actions %}
-      {% endblock %}
       <button id="sr_status_legend_btn"
               type="button"
               class="btn btn-primary bg-body border-0 p-0"
@@ -64,56 +62,131 @@
   {% block dashboard_status_groups %}
   {% endblock %}
   {% if answer_rows %}
-    <div class="table-responsive sr-dashboard-table-wrap">
-      <table class="table table-striped align-middle sr-dashboard-table"
+    <div class="table-responsive">
+      <table id="sr-procedures-table"
+             class="table align-middle table-sm small"
              data-default-sort-field="{{ default_sort_field }}">
         <caption class="visually-hidden">{% translate "Procedures" %}</caption>
         <thead>
           <tr>
-            <th scope="col" class="sortable" data-sort-field="status">
+            <th scope="col"
+                class="col-1 sortable align-middle
+                       {% if not visible_columns.status %}
+                         d-none
+                       {% endif %}"
+                data-column="status"
+                data-sort-field="status">
               {% translate "Status" %}
             </th>
-            <th scope="col" class="sortable" data-sort-field="creation_date">
+            <th scope="col"
+                class="col-1 sortable align-middle
+                       {% if not visible_columns.creation_date %}
+                         d-none
+                       {% endif %}"
+                data-column="creation_date"
+                data-sort-field="creation_date">
               {% translate "Creation date" %}
             </th>
             {% if is_regulator %}
-              <th scope="col" class="sortable" data-sort-field="operator">
+              <th scope="col"
+                  class="col-1 sortable align-middle
+                         {% if not visible_columns.company %}
+                           d-none
+                         {% endif %}"
+                  data-column="company"
+                  data-sort-field="operator">
                 {% translate "Operator" %}
               </th>
             {% else %}
-              <th scope="col" class="sortable" data-sort-field="procedure">
+              <th scope="col"
+                  class="col-1 sortable align-middle
+                         {% if not visible_columns.company %}
+                           d-none
+                         {% endif %}"
+                  data-column="company"
+                  data-sort-field="procedure">
                 {% translate "Procedure" %}
               </th>
             {% endif %}
-            <th scope="col" class="sortable" data-sort-field="regulator">
-              {% translate "Regulator" %}
-            </th>
-            <th scope="col" class="sortable" data-sort-field="regulation">
+            {% if not is_regulator %}
+              <th scope="col"
+                  class="col-1 sortable align-middle
+                         {% if not visible_columns.regulator %}
+                           d-none
+                         {% endif %}"
+                  data-column="regulator"
+                  data-sort-field="regulator">
+                {% translate "Regulator" %}
+              </th>
+            {% endif %}
+            <th scope="col"
+                class="col-1 sortable align-middle
+                       {% if not visible_columns.regulation %}
+                         d-none
+                       {% endif %}"
+                data-column="regulation"
+                data-sort-field="regulation">
               {% translate "Regulation" %}
             </th>
-            <th scope="col" class="sortable" data-sort-field="reference">
+            <th scope="col"
+                class="col-1 sortable align-middle
+                       {% if not visible_columns.reference %}
+                         d-none
+                       {% endif %}"
+                data-column="reference"
+                data-sort-field="reference">
               {% translate "Reference" %}
             </th>
-            <th scope="col">
+            <th scope="col"
+                class="col-1 align-middle
+                       {% if not visible_columns.sectors %}
+                         d-none
+                       {% endif %}"
+                data-column="sectors">
               {% translate "Sectors" %}
             </th>
-            <th scope="col">
-              {% translate "Actions" %}
+            <th scope="col" class="col-1 align-middle">
+              <div class="d-flex align-items-center gap-1">
+                <span>{% translate "Actions" %}</span>
+                <button class="btn btn-sm btn-primary ms-auto"
+                        type="button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#sr-dashboard-columns"
+                        aria-haspopup="dialog"
+                        aria-label="{% translate 'Choice of columns' %}">
+                  <i class="bi bi-gear h5 m-0" aria-hidden="true"></i>
+                </button>
+              </div>
             </th>
           </tr>
         </thead>
         <tbody>
           {% for answer, tone, icon in answer_rows %}
+            {% url 'selfregistration_procedure' answer.public_id as procedure_url %}
+            {% url 'selfregistration_snapshot' answer.public_id as snapshot_url %}
             <tr>
-              <td>
+              <td class="table-group-divider py-3
+                         {% if not visible_columns.status %}
+                           d-none
+                         {% endif %}"
+                  data-column="status">
                 {% include "selfregistration/status_badge.html" with tone=tone icon=icon label=answer.get_status_display only %}
               </td>
-              <td class="text-nowrap">
-                {{ answer.creation_date|date:"SHORT_DATE_FORMAT" }}
-                <br>
-                <span class="small text-body-secondary"><i class="bi bi-clock" aria-hidden="true"></i> {{ answer.creation_date|time:"H:i" }}</span>
+              <td class="table-group-divider py-3 text-nowrap
+                         {% if not visible_columns.creation_date %}
+                           d-none
+                         {% endif %}"
+                  data-column="creation_date">
+                {{ answer.creation_date|date:"d/m/y" }}
+                <br />
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                {{ answer.creation_date|date:"H:i" }}
               </td>
-              <td>
+              <td class="table-group-divider py-3
+                         {% if not visible_columns.company %}
+                           d-none
+                         {% endif %}"
+                  data-column="company">
                 {% if is_regulator %}
                   {% if answer.company_name %}
                     {{ answer.company_name }}
@@ -126,115 +199,165 @@
                   {{ answer.procedure_template.name }}
                 {% endif %}
               </td>
-              <td>
-                {{ answer.procedure_template.regulator }}
-              </td>
-              <td>
+              {% if not is_regulator %}
+                <td class="table-group-divider py-3
+                           {% if not visible_columns.regulator %}
+                             d-none
+                           {% endif %}"
+                    data-column="regulator">
+                  {{ answer.procedure_template.regulator }}
+                </td>
+              {% endif %}
+              <td class="table-group-divider py-3
+                         {% if not visible_columns.regulation %}
+                           d-none
+                         {% endif %}"
+                  data-column="regulation">
                 {{ answer.procedure_template.regulation }}
               </td>
-              <th scope="row" class="text-break fw-normal">
+              <th scope="row"
+                  class="table-group-divider py-3 text-break fw-normal
+                         {% if not visible_columns.reference %}
+                           d-none
+                         {% endif %}"
+                  data-column="reference">
                 {{ answer.reference }}
               </th>
-              <td>
+              <td class="table-group-divider py-3
+                         {% if not visible_columns.sectors %}
+                           d-none
+                         {% endif %}"
+                  data-column="sectors">
               </td>
-              <td class="border-left-dashed">
-                {% url 'selfregistration_procedure' answer.public_id as procedure_url %}
-                {% url 'selfregistration_snapshot' answer.public_id as snapshot_url %}
-                {% url 'selfregistration_new_version' answer.public_id as new_version_url %}
-                {% url 'selfregistration_delete_procedure' answer.public_id as delete_url %}
-                <div class="d-flex align-items-center gap-2">
+              <td class="col-1 table-group-divider py-3 border-left-dashed">
+                <div class="d-flex align-items-center ps-2 gap-2">
+                  <!-- Open -->
                   {% if is_regulator %}
                     {% if answer.status == "UNDER_REVIEW" %}
-                      <a class="btn p-1 border-0"
+                      <a class="btn p-0 border-0 spinner-trigger"
                          href="{{ procedure_url }}"
-                         title="{% translate 'Review procedure' %}"
-                         aria-label="{% translate 'Review procedure' %}">
-                        <img src="{% static 'images/icons/ico-edit.svg' %}"
-                             width="20"
-                             height="20"
-                             alt="">
+                         data-bs-placement="top"
+                         data-bs-toggle="tooltip"
+                         title="{% translate 'Review procedure' %}">
+                        <i class="custom-icon-edit h4" aria-hidden="true"></i>
+                        <span class="visually-hidden">{% translate "Review procedure" %}</span>
                       </a>
                     {% else %}
-                      <a class="btn p-1 border-0"
+                      <a class="btn p-0 border-0 spinner-trigger"
                          href="{{ snapshot_url }}"
-                         aria-label="{% translate 'Open procedure' %}">
-                        <img src="{% static 'images/icons/ico-edit.svg' %}"
-                             width="20"
-                             height="20"
-                             alt="">
+                         data-bs-placement="top"
+                         data-bs-toggle="tooltip"
+                         title="{% translate 'Open procedure' %}">
+                        <i class="custom-icon-edit h4" aria-hidden="true"></i>
+                        <span class="visually-hidden">{% translate "Open procedure" %}</span>
                       </a>
                     {% endif %}
-                  {% elif answer.status == "UNDER_REVIEW" %}
-                    <form method="post" action="{{ new_version_url }}">
+                  {% elif answer.status == "UNSUBMITTED" %}
+                    <a class="btn p-0 border-0 spinner-trigger"
+                       href="{{ procedure_url }}"
+                       data-bs-placement="top"
+                       data-bs-toggle="tooltip"
+                       title="{% translate 'Edit procedure' %}">
+                      <i class="custom-icon-edit h4" aria-hidden="true"></i>
+                      <span class="visually-hidden">{% translate "Edit procedure" %}</span>
+                    </a>
+                  {% else %}
+                    {# A submitted procedure is changed through a new version; reading it is in Version control. #}
+                    <form method="post"
+                          action="{% url 'selfregistration_new_version' answer.public_id %}">
                       {% csrf_token %}
-                      <button class="btn p-1 border-0"
+                      <button class="btn p-0 border-0"
                               type="submit"
-                              title="{% translate 'Edit procedure' %}"
-                              aria-label="{% translate 'Edit procedure' %}">
-                        <img src="{% static 'images/icons/ico-edit.svg' %}"
-                             width="20"
-                             height="20"
-                             alt="">
+                              data-bs-placement="top"
+                              data-bs-toggle="tooltip"
+                              title="{% translate 'Edit procedure' %}">
+                        <i class="custom-icon-edit h4" aria-hidden="true"></i>
+                        <span class="visually-hidden">{% translate "Edit procedure" %}</span>
                       </button>
                     </form>
-                  {% else %}
-                    <a class="btn p-1 border-0"
-                       href="{% if answer.status == 'UNSUBMITTED' %}{{ procedure_url }}{% else %}{{ snapshot_url }}{% endif %}"
-                       title="{% translate 'Open procedure' %}"
-                       aria-label="{% translate 'Open procedure' %}">
-                      <img src="{% static 'images/icons/ico-edit.svg' %}"
-                           width="20"
-                           height="20"
-                           alt="">
-                    </a>
                   {% endif %}
-                  <button class="btn p-1 border-0"
-                          type="button"
-                          disabled
-                          aria-label="{% translate 'Download PDF report (unavailable)' %}">
-                    <img src="{% static 'images/icons/ico-pdf.svg' %}"
-                         width="20"
-                         height="20"
-                         alt="">
-                  </button>
+                  <!-- PDF Download -->
+                  <span class="d-inline-block"
+                        tabindex="0"
+                        data-bs-placement="top"
+                        data-bs-toggle="tooltip"
+                        title="{% translate 'Download PDF report (unavailable)' %}">
+                    <button class="btn p-0 border-0" type="button" disabled>
+                      <i class="custom-icon-pdf h4" aria-hidden="true"></i>
+                      <span class="visually-hidden">{% translate "Download PDF report (unavailable)" %}</span>
+                    </button>
+                  </span>
+                  <!-- Delete -->
                   {% if not is_regulator %}
                     {% if answer.status == "UNSUBMITTED" and not answer.has_responses and not answer.has_other_versions %}
-                      <button class="btn p-1 border-0"
+                      <button class="btn p-0 border-0"
                               type="button"
-                              data-delete-url="{{ delete_url }}"
+                              data-delete-url="{% url 'selfregistration_delete_procedure' answer.public_id %}"
                               data-bs-toggle="modal"
-                              data-bs-target="#sr-delete-procedure"
-                              title="{% translate 'Delete procedure' %}"
-                              aria-label="{% translate 'Delete procedure' %}">
-                        <img src="{% static 'images/icons/ico-trash.svg' %}"
-                             width="20"
-                             height="20"
-                             alt="">
+                              data-bs-target="#sr-delete-procedure">
+                        <i class="custom-icon-trash h4"
+                           aria-hidden="true"
+                           data-bs-placement="top"
+                           data-bs-toggle="tooltip"
+                           title="{% translate 'Delete procedure' %}"></i>
+                        <span class="visually-hidden">{% translate "Delete procedure" %}</span>
                       </button>
                     {% else %}
-                      <button class="btn p-1 border-0"
-                              type="button"
-                              disabled
-                              aria-label="{% translate 'Delete procedure (unavailable)' %}">
-                        <img src="{% static 'images/icons/ico-trash.svg' %}"
-                             width="20"
-                             height="20"
-                             alt="">
-                      </button>
+                      <span class="d-inline-block"
+                            tabindex="0"
+                            data-bs-placement="top"
+                            data-bs-toggle="tooltip"
+                            title="{% translate 'Delete procedure (unavailable)' %}">
+                        <button class="btn p-0 border-0" type="button" disabled>
+                          <i class="custom-icon-trash h4" aria-hidden="true"></i>
+                          <span class="visually-hidden">{% translate "Delete procedure (unavailable)" %}</span>
+                        </button>
+                      </span>
                     {% endif %}
                   {% endif %}
-                  <button class="btn p-1 border-0"
-                          type="button"
-                          data-sr-actions="sr-actions-{{ answer.public_id }}"
-                          aria-haspopup="dialog"
-                          aria-controls="sr-actions-{{ answer.public_id }}"
-                          title="{% translate 'More actions' %}"
-                          aria-label="{% translate 'More actions' %}">
-                    <img src="{% static 'images/icons/ico-more-options.svg' %}"
-                         width="20"
-                         height="20"
-                         alt="">
-                  </button>
+                  <!-- More options -->
+                  <div class="dropdown"
+                       data-bs-placement="top"
+                       data-bs-toggle="tooltip"
+                       title="{% translate 'More options' %}">
+                    <button class="btn p-0 border-0"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                      <i class="custom-icon-more-options h4" aria-hidden="true"></i>
+                      <span class="visually-hidden">{% translate "More options" %}</span>
+                    </button>
+                    <ul class="dropdown-menu more-actions-dropdown">
+                      <li>
+                        <button class="dropdown-item d-flex align-items-center gap-2"
+                                type="button"
+                                disabled>
+                          <i class="custom-icon-log h4 m-0" aria-hidden="true"></i>
+                          {% translate "Access Log" %}
+                        </button>
+                      </li>
+                      <li>
+                        <button class="dropdown-item d-flex align-items-center gap-2"
+                                type="button"
+                                data-sr-versions="{% url 'selfregistration_versions' answer.public_id %}?dialog=1"
+                                aria-haspopup="dialog"
+                                aria-controls="sr-version-control">
+                          <i class="custom-icon-versioning h4 m-0" aria-hidden="true"></i>
+                          {% translate "Version control" %}
+                        </button>
+                      </li>
+                      {% if not is_regulator %}
+                        <li>
+                          <button class="dropdown-item d-flex align-items-center gap-2"
+                                  type="button"
+                                  disabled>
+                            <i class="custom-icon-deregistration h4 m-0" aria-hidden="true"></i>
+                            {% translate "Request deregistration" %}
+                          </button>
+                        </li>
+                      {% endif %}
+                    </ul>
+                  </div>
                 </div>
               </td>
             </tr>
@@ -258,8 +381,14 @@
 {% block app_modals %}
   {% include "modals/sr_dashboard_filters.html" %}
   {% include "modals/sr_status_legend.html" %}
-  {% for answer, tone, icon in answer_rows %}
-    {% include "modals/sr_dashboard_actions.html" %}
-  {% endfor %}
+  <div class="modal fade"
+       id="sr-dashboard-columns"
+       tabindex="-1"
+       aria-labelledby="sr-dashboard-columns-title"
+       aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      {% include "modals/sr_dashboard_columns.html" %}
+    </div>
+  </div>
   {% include "modals/sr_version_control.html" %}
 {% endblock %}

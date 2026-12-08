@@ -1,10 +1,5 @@
 {% extends "selfregistration/dashboard_base.html" %}
 {% load i18n %}
-{% block dashboard_toolbar_actions %}
-  <button type="button" class="btn btn-outline-dark btn-sm" disabled>
-    <i class="bi bi-download" aria-hidden="true"></i> {% translate "Export" %}
-  </button>
-{% endblock %}
 {% block dashboard_status_groups %}
   <nav class="d-flex flex-wrap gap-2 mb-4"
        aria-label="{% translate 'Status groups' %}">
