@@ -28,48 +28,133 @@
           </legend>
         {% endif %}
         {% for item in row %}
-          <div {% if item.conditions %}
+          <div {% if not read_only %}
+                 data-sr-question="{{ item.fields.0.name }}"
+                 {% if item.mandatory %}
+                   data-sr-required
+                 {% endif %}
+               {% endif %}
+               {% if item.conditions %}
                  data-sr-conditions="{{ item.conditions }}"
                {% endif %}
                {% if not item.visible %}
                  hidden
                {% endif %}>
             {% for input in item.fields %}
-              {% if forloop.first and item.mandatory %}
-                {% bootstrap_field input label_class="fw-bold" wrapper_class="mb-3 required-field" show_errors=show_form_errors %}
-              {% else %}
-                {% bootstrap_field input label_class="fw-bold" show_errors=show_form_errors %}
-              {% endif %}
-            {% endfor %}
-          </div>
-        {% endfor %}
-        {% if section.key %}
-        </fieldset>
-      {% endif %}
-    {% endfor %}
-    {% if not read_only and section.key and section.rows|length < section.maximum %}
-      <button type="submit"
-              class="btn btn-outline-secondary"
-              name="action"
-              value="add:{{ section.key }}">
-        {% translate "Add entry" %}
-      </button>
+              {% if forloop.first and item.suggestions %}
+                <div class="position-relative sr-autofill-field">
+                  {% if item.mandatory %}
+                    {% bootstrap_field input label_class="fw-bold" wrapper_class="mb-3 required-field" show_errors=show_form_errors %}
+                  {% else %}
+                    {% bootstrap_field input label_class="fw-bold" show_errors=show_form_errors %}
+                  {% endif %}
+                  <button type="button"
+                          class="btn sr-autofill-trigger"
+                          data-sr-open-suggestions
+                          aria-haspopup="dialog"
+                          aria-controls="{{ input.auto_id }}-suggestions"
+                          aria-label="{% blocktranslate with label=input.label %}
+                                        Known values for {{ label }}
+                                      {% endblocktranslate %}">
+                    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <input type="hidden"
+                       name="{{ input.name }}-source"
+                       value="{{ item.taken_from.reference|default:'' }}"
+                       data-sr-source>
+                <p class="small text-success mb-3"
+                   data-sr-provenance
+                   role="status"
+                   {% if not item.taken_from %}
+                     hidden
+                   {% endif %}>
+                  <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                  {% translate "Taken from" %} <span>{{ item.taken_from.regulation }}
+                  {% if item.taken_from %}
+                    · {{ item.taken_from.reference }}
+                  {% endif %}
+                </span>
+              </p>
+              <dialog id="{{ input.auto_id }}-suggestions"
+                      class="sr-autofill-dialog bg-body border-0 rounded-3 shadow p-0"
+                      aria-labelledby="{{ input.auto_id }}-suggestions-title">
+                <header class="sr-autofill-header d-flex align-items-center justify-content-between gap-3 px-3 py-2">
+                  <h4 id="{{ input.auto_id }}-suggestions-title" class="h6 fw-bold m-0">
+                    {{ input.label }}
+                  </h4>
+                  <button type="button"
+                          class="btn p-1"
+                          data-sr-close-suggestions
+                          aria-label="{% translate 'Close' %}">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                  </button>
+                </header>
+                <ul class="list-group list-group-flush m-3">
+                  {% for suggestion in item.suggestions %}
+                    <li class="list-group-item d-flex align-items-center justify-content-between gap-3">
+                      <div class="text-break">
+                        <div class="fw-semibold">
+                          {{ suggestion.label }}
+                        </div>
+                        <small class="text-body-secondary">{{ suggestion.regulation }} · {{ suggestion.reference }} · {{ suggestion.submitted_at|date:"SHORT_DATE_FORMAT" }}</small>
+                      </div>
+                      <button type="button"
+                              class="btn btn-link btn-sm"
+                              aria-label="{% blocktranslate with label=suggestion.label %}
+                                            Use {{ label }}
+                                          {% endblocktranslate %}"
+                              data-sr-suggestion="{{ suggestion.inputs }}"
+                              data-sr-reference="{{ suggestion.reference }}"
+                              data-sr-regulation="{{ suggestion.regulation }}">
+                        {% translate "Use" %}
+                      </button>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </dialog>
+            {% elif forloop.first and item.mandatory %}
+              {% bootstrap_field input label_class="fw-bold" wrapper_class="mb-3 required-field" show_errors=show_form_errors %}
+            {% else %}
+              {% bootstrap_field input label_class="fw-bold" show_errors=show_form_errors %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+      {% if section.key %}
+      </fieldset>
     {% endif %}
-    {% if not read_only and section.key and section.rows|length > section.minimum %}
-      <button type="submit"
-              class="btn btn-outline-secondary"
-              name="action"
-              value="remove:{{ section.key }}">
-        {% translate "Remove last entry" %}
-      </button>
-    {% endif %}
-  </div>
+  {% endfor %}
+  {% if not read_only and section.key and section.rows|length < section.maximum %}
+    <button type="submit"
+            class="btn btn-outline-secondary"
+            name="action"
+            value="add:{{ section.key }}">
+      {% translate "Add entry" %}
+    </button>
+  {% endif %}
+  {% if not read_only and section.key and section.rows|length > section.minimum %}
+    <button type="submit"
+            class="btn btn-outline-secondary"
+            name="action"
+            value="remove:{{ section.key }}">
+      {% translate "Remove last entry" %}
+    </button>
+  {% endif %}
+</div>
 {% empty %}
-  <p>
-    {% translate "There are no questions on this page." %}
-  </p>
+<p>
+  {% translate "There are no questions on this page." %}
+</p>
 {% endfor %}
 {% if not read_only %}
+  <div class="text-end">
+    <output class="sr-autofill-count small rounded-pill border px-3 py-1"
+            data-sr-missing-count
+            hidden>
+      <span data-sr-missing-number></span> {% translate "Required fields left to complete" %}
+    </output>
+  </div>
   <noscript>
     <button type="submit"
             class="btn btn-outline-secondary"

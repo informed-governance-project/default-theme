@@ -3675,3 +3675,21 @@ msgstr "%(full_result_count)s total"
 #: theme/templates/unfold/helpers/welcomemsg.html:33
 msgid "Show all"
 msgstr "Tout afficher"
+
+
+#, python-format
+msgid "Known values for %(label)s"
+msgstr "Valeurs connues pour %(label)s"
+
+msgid "Taken from"
+msgstr "Repris de"
+
+#, python-format
+msgid "Use %(label)s"
+msgstr "Utiliser %(label)s"
+
+msgid "Use"
+msgstr "Utiliser"
+
+msgid "Required fields left to complete"
+msgstr "Champs obligatoires restant à compléter"

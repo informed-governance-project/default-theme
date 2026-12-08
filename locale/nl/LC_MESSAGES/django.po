@@ -3620,3 +3620,21 @@ msgstr ""
 #: theme/templates/unfold/helpers/welcomemsg.html:33
 msgid "Show all"
 msgstr ""
+
+
+#, python-format
+msgid "Known values for %(label)s"
+msgstr "Bekende waarden voor %(label)s"
+
+msgid "Taken from"
+msgstr "Overgenomen uit"
+
+#, python-format
+msgid "Use %(label)s"
+msgstr "%(label)s gebruiken"
+
+msgid "Use"
+msgstr "Gebruiken"
+
+msgid "Required fields left to complete"
+msgstr "Nog in te vullen verplichte velden"
