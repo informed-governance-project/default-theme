@@ -16,8 +16,8 @@
            {% endif %}>
           {% translate "Register data" %}
         </a>
-        <a href="{% url 'selfregistration_regulator_dashboard' %}"
-           {% if request.resolver_match.url_name == "selfregistration_regulator_dashboard" %}
+        <a href="{% url 'selfregistration' %}"
+           {% if request.resolver_match.url_name == "selfregistration" %}
              class="fw-bold text-primary text-decoration-underline" aria-current="page"
            {% endif %}>
           {% translate "Dashboard" %}

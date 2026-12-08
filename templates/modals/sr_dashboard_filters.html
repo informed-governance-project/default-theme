@@ -1,13 +1,13 @@
 {% load i18n %}
 <div class="modal fade right-modal sr-filter-panel pt-sm-5 pe-sm-5"
-     id="sr-filters"
+     id="filterModal"
      tabindex="-1"
-     aria-labelledby="sr-filters-title"
+     aria-labelledby="filterModal-title"
      aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable">
     <form class="modal-content"
           method="get"
-          action="{% url dashboard_url_name %}">
+          action="{% url 'selfregistration' %}">
       {% if selected_group %}
         <input type="hidden" name="group" value="{{ selected_group }}">
       {% endif %}
@@ -15,9 +15,9 @@
         <input type="hidden" name="search" value="{{ search }}">
       {% endif %}
       <div class="modal-header">
-        <h2 class="modal-title h4 fw-bold" id="sr-filters-title">
-          {% translate "Filters" %}
-        </h2>
+        <h4 class="modal-title fw-bold" id="filterModal-title">
+          {% translate "Filter" %}
+        </h4>
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="modal"
@@ -70,27 +70,24 @@
                    aria-label="{% translate 'Last submission date' %}">
           </div>
         </fieldset>
-        <fieldset>
-          <legend class="form-label fw-bold fs-6 mb-1">
+        <div>
+          <label class="form-label fw-bold" for="sr-filter-status">
             {% translate "Status" %}
-          </legend>
-          <div class="d-flex flex-wrap gap-2">
+          </label>
+          <select class="multiselectcheckbox"
+                  id="sr-filter-status"
+                  name="status"
+                  multiple="multiple">
             {% for code, label in status_choices %}
-              <input type="checkbox"
-                     class="btn-check"
-                     id="sr-filter-status-{{ forloop.counter }}"
-                     name="status"
-                     value="{{ code }}"
-                     {% if code in selected_statuses %}
-                       checked
-                     {% endif %}>
-              <label class="btn btn-sm btn-outline-primary rounded-pill"
-                     for="sr-filter-status-{{ forloop.counter }}">
+              <option value="{{ code }}"
+                      {% if code in selected_statuses %}
+                        selected
+                      {% endif %}>
                 {{ label }}
-              </label>
+              </option>
             {% endfor %}
-          </div>
-        </fieldset>
+          </select>
+        </div>
         <div>
           <label class="form-label fw-bold" for="sr-filter-sector">
             {% translate "Sector" %}
@@ -133,15 +130,12 @@
         </div>
       </div>
       <div class="modal-footer">
-        <small class="text-body-secondary me-auto">
-          {% blocktranslate count count=answer_rows|length %}{{ count }} procedure{% plural %}{{ count }} procedures{% endblocktranslate %}
-        </small>
-        <a href="{% url dashboard_url_name %}{% if search %}?search={{ search|urlencode }}{% endif %}"
+        <a href="{% url 'selfregistration' %}{% if search %}?search={{ search|urlencode }}{% endif %}"
            class="btn btn-secondary btn-sm spinner-trigger">
-          {% translate "Reset all" %}
+          {% translate "Reset" %}
         </a>
         <button type="submit" class="btn btn-primary btn-sm spinner-trigger">
-          {% translate "Apply filters" %}
+          {% translate "Search" %}
         </button>
       </div>
     </form>

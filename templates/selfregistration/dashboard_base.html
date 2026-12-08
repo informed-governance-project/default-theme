@@ -18,59 +18,65 @@
       <div class="hr-separator">
       </div>
     </div>
-    <div class="d-flex flex-wrap align-items-center gap-2">
-      <form method="get" action="{% url dashboard_url_name %}" role="search">
-        <label class="visually-hidden" for="procedure-search">
-          {% translate "Search procedures" %}
-        </label>
+    <div class="d-inline-flex gap-4">
+      <form id="search_bar_form"
+            method="get"
+            action="{% url 'selfregistration' %}"
+            role="search">
         {% for name, values in filter_params.lists %}
           {% for value in values %}
             <input type="hidden" name="{{ name }}" value="{{ value }}">
           {% endfor %}
         {% endfor %}
-        <div class="input-group input-group-sm">
-          <button class="btn btn-outline-dark"
-                  type="submit"
-                  aria-label="{% translate 'Search' %}">
-            <img src="{% static 'images/icons/ico-search.svg' %}"
-                 width="16"
-                 height="16"
-                 alt="">
-          </button>
-          <input class="form-control border-dark"
-                 type="search"
-                 id="procedure-search"
+        <label class="visually-hidden" for="id_search">
+          {% translate "Search procedures" %}
+        </label>
+        <div class="input-group">
+          <span class="input-group-text search_icon"><i class="custom-icon-search h4" aria-hidden="true"></i></span>
+          <input class="form-control"
+                 type="text"
+                 id="id_search"
                  name="search"
                  value="{{ search }}"
-                 placeholder="{% translate 'Search procedures' %}">
+                 placeholder="{% translate 'Search' %}">
+          <span class="input-group-text close_icon">
+            <button id="clearSearch"
+                    type="button"
+                    class="btn-close d-none"
+                    aria-label="{% translate 'Clear search' %}">
+            </button>
+          </span>
         </div>
       </form>
-      <button type="button"
-              class="btn btn-filter-gray btn-sm d-inline-flex align-items-center gap-1"
-              data-bs-toggle="modal"
-              data-bs-target="#sr-filters"
-              aria-haspopup="dialog">
+      <button id="openFilter"
+              class="btn btn-filter-gray btn-sm px-3"
+              type="button"
+              aria-haspopup="dialog"
+              data-bs-placement="top"
+              data-bs-toggle="tooltip"
+              title="{% translate 'Filter by status, sector, etc.' %}">
         {% translate "Filter" %}
         {% if filter_params %}
-          <span>({% translate "Active" %})</span>
+          <span>
+            ({% translate "Active" %})
+          </span>
         {% endif %}
-        <img src="{% static 'images/icons/ico-filter.svg' %}"
-             width="18"
-             height="18"
-             alt="">
+        <i class="bi bi-filter" aria-hidden="true"></i>
       </button>
       {% block dashboard_toolbar_actions %}
       {% endblock %}
-      <button type="button"
-              class="btn p-1 border-0"
+      <button id="sr_status_legend_btn"
+              type="button"
+              class="btn btn-primary bg-body border-0 p-0"
               data-bs-toggle="modal"
               data-bs-target="#sr-status-legend"
-              title="{% translate 'Status legend' %}"
+              aria-haspopup="dialog"
               aria-label="{% translate 'Status legend' %}">
         <img src="{% static 'images/icons/ico-legend.svg' %}"
-             width="24"
-             height="24"
-             alt="">
+             alt=""
+             data-bs-placement="top"
+             data-bs-toggle="tooltip"
+             title="{% translate 'Status legend' %}">
       </button>
     </div>
   </div>

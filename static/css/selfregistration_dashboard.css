@@ -76,14 +76,6 @@
   width: min(400px, 100%);
 }
 
-.sr-filter-panel .btn-outline-primary:not(:hover) {
-  --bs-btn-color: var(--bs-body-color);
-  --bs-btn-border-color: var(--bs-border-color);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--bs-primary);
-  --bs-btn-active-border-color: var(--bs-primary);
-}
-
 .sr-dashboard-table th,
 .sr-dashboard-table td {
   padding: 0.75rem;

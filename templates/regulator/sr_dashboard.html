@@ -15,7 +15,7 @@
                 {% else %}
                   btn-outline-dark
                 {% endif %}"
-         href="{% url 'selfregistration_regulator_dashboard' %}{% if query %}?{{ query }}{% endif %}"
+         href="{% url 'selfregistration' %}{% if query %}?{{ query }}{% endif %}"
          {% if key == selected_group %}
            aria-current="true"
          {% endif %}>
