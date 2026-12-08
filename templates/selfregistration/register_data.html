@@ -1,12 +1,229 @@
 {% extends "selfregistration/base.html" %}
-{% load i18n %}
+{% load i18n static django_bootstrap5 %}
 {% block title %}
   {% translate "Register data" %}
+{% endblock %}
+{% block bootstrap5_extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet"
+        href="{% static 'css/selfregistration_dashboard.css' %}">
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
+  {% if template %}
+    <script src="{% static 'js/selfregistration/dashboard_sort.js' %}" defer></script>
+  {% endif %}
 {% endblock %}
 {% block content %}
   <h2 class="h3 fw-bolder">
     {% translate "Register data" %}
+    {% if template %}
+      <span class="fw-normal text-body-secondary">· {{ register_label }}</span>
+    {% endif %}
   </h2>
-  <div class="hr-separator">
+  <div class="hr-separator mb-4">
   </div>
+  {% if not template %}
+    <p class="text-body-secondary">
+      {% translate "No procedure has been published yet." %}
+    </p>
+  {% else %}
+    {{ sort_field|json_script:"sort_field_sr_table" }}
+    {{ sort_direction|json_script:"sort_direction_sr_table" }}
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+      <form method="get"
+            action="{% url 'selfregistration_register_data' %}"
+            class="d-flex align-items-end gap-2">
+        <div>
+          <label for="sr-register-template" class="form-label fw-bold">
+            {% translate "Register" %}
+          </label>
+          <select id="sr-register-template" name="template" class="form-select">
+            {% for group, editions in register_groups %}
+              <optgroup label="{{ group }}">
+                {% for reference, label in editions %}
+                  <option value="{{ reference }}"
+                          {% if reference == template.reference|stringformat:"s" %}
+                            selected
+                          {% endif %}>
+                    {{ group }} — {{ label }}
+                  </option>
+                {% endfor %}
+              </optgroup>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-outline-secondary">
+          {% translate "Show" %}
+        </button>
+      </form>
+      {% if columns %}
+        <div class="d-inline-flex gap-4">
+          <form id="search_bar_form"
+                method="get"
+                action="{% url 'selfregistration_register_data' %}"
+                role="search">
+            {% bootstrap_field filter.form.search label_class="fw-bold" addon_before="<i class='custom-icon-search h4' aria-hidden='true'></i>" addon_before_class="input-group-text search_icon" addon_after="<button id='clearSearch' type='button' class='btn-close d-none'></button>" addon_after_class="input-group-text close_icon" show_label=False wrapper_class="mb-0" %}
+          </form>
+          <button id="openFilter"
+                  class="btn btn-filter-gray btn-sm px-3"
+                  type="button"
+                  aria-haspopup="dialog"
+                  data-bs-placement="top"
+                  data-bs-toggle="tooltip"
+                  title="{% translate 'Filter by last update or creation date' %}">
+            {% translate "Filter" %}
+            {% if is_filtered %}
+              <span>
+                ({% translate "Active" %})
+              </span>
+            {% endif %}
+            <i class="bi bi-filter" aria-hidden="true"></i>
+          </button>
+        </div>
+      {% endif %}
+    </div>
+    {% if not columns %}
+      <p class="text-body-secondary">
+        {% translate "No register columns are configured for this form version." %}
+      </p>
+    {% elif rows %}
+      <div class="table-responsive">
+        <table id="sr-register-table"
+               class="table align-middle table-sm small"
+               data-default-sort-field="{{ default_sort_field }}">
+          <caption class="visually-hidden">{% translate "Register data" %}</caption>
+          <thead>
+            <tr>
+              <th scope="col"
+                  class="col-1 sortable align-middle
+                         {% if not visible_columns.registered_at %}
+                           d-none
+                         {% endif %}"
+                  data-column="registered_at"
+                  data-sort-field="registered_at">
+                {% translate "Last update" %}
+              </th>
+              <th scope="col"
+                  class="col-1 sortable align-middle
+                         {% if not visible_columns.first_registered_at %}
+                           d-none
+                         {% endif %}"
+                  data-column="first_registered_at"
+                  data-sort-field="first_registered_at">
+                {% translate "Creation date" %}
+              </th>
+              {% for key, label, shown in table_columns %}
+                <th scope="col"
+                    class="col-1 sortable align-middle
+                           {% if not shown %}
+                             d-none
+                           {% endif %}"
+                    data-column="{{ key }}"
+                    data-sort-field="{{ key }}">
+                  {{ label }}
+                </th>
+              {% endfor %}
+              <th scope="col" class="col-1 align-middle">
+                <div class="d-flex align-items-center gap-1">
+                  <span>{% translate "Actions" %}</span>
+                  <button class="btn btn-sm btn-primary ms-auto"
+                          type="button"
+                          data-bs-toggle="modal"
+                          data-bs-target="#sr-register-columns"
+                          aria-haspopup="dialog"
+                          aria-label="{% translate 'Choice of columns' %}">
+                    <i class="bi bi-gear h5 m-0" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry, cells in rows %}
+              <tr>
+                <td class="table-group-divider py-3 text-nowrap
+                           {% if not visible_columns.registered_at %}
+                             d-none
+                           {% endif %}"
+                    data-column="registered_at">
+                  {{ entry.registered_at|date:"d/m/y" }}
+                  <br />
+                  <i class="bi bi-clock" aria-hidden="true"></i>
+                  {{ entry.registered_at|date:"H:i" }}
+                </td>
+                <td class="table-group-divider py-3 text-nowrap
+                           {% if not visible_columns.first_registered_at %}
+                             d-none
+                           {% endif %}"
+                    data-column="first_registered_at">
+                  {{ entry.first_registered_at|date:"d/m/y" }}
+                  <br />
+                  <i class="bi bi-clock" aria-hidden="true"></i>
+                  {{ entry.first_registered_at|date:"H:i" }}
+                </td>
+                {% for key, shown, value in cells %}
+                  {% if forloop.first %}
+                    <th scope="row"
+                        class="table-group-divider py-3 text-break fw-normal
+                               {% if not shown %}
+                                 d-none
+                               {% endif %}"
+                        data-column="{{ key }}">
+                      {{ value|default:"—" }}
+                    </th>
+                  {% else %}
+                    <td class="table-group-divider py-3 text-break
+                               {% if not shown %}
+                                 d-none
+                               {% endif %}"
+                        data-column="{{ key }}">
+                      {{ value|default:"—" }}
+                    </td>
+                  {% endif %}
+                {% endfor %}
+                <td class="table-group-divider py-3 border-left-dashed">
+                  {% if is_regulator_admin %}
+                    {% with first=cells.0 %}
+                      <a class="btn btn-outline-dark btn-sm text-nowrap"
+                         href="{% url 'selfregistration_snapshot' entry.answer.public_id %}?step=confirmation">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                        {% translate "Details" %}
+                        <span class="visually-hidden">{{ first.2 }}</span>
+                      </a>
+                    {% endwith %}
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% with pagination_data=entries %}
+        {% include "parts/pagination.html" %}
+      {% endwith %}
+    {% elif is_filtered %}
+      <p class="text-body-secondary">
+        {% translate "No entity matches your search or filters." %}
+      </p>
+    {% else %}
+      <p class="text-body-secondary">
+        {% translate "No entity has been saved to the register for this form version yet." %}
+      </p>
+    {% endif %}
+  {% endif %}
+{% endblock %}
+{% block app_modals %}
+  {% if template and columns %}
+    {% include "modals/sr_register_filters.html" %}
+    <div class="modal fade"
+         id="sr-register-columns"
+         tabindex="-1"
+         aria-labelledby="sr-register-columns-title"
+         aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        {% include "modals/sr_register_columns.html" %}
+      </div>
+    </div>
+  {% endif %}
 {% endblock %}

@@ -195,6 +195,68 @@
             {% translate "No regulator feedback." %}
           </p>
         {% endif %}
+        {% if register %}
+          <section class="mt-5" aria-labelledby="sr-register-title">
+            <h4 id="sr-register-title" class="h5 mb-3">
+              {% translate "Register population" %} · {{ procedure.regulation }}
+            </h4>
+            <form id="sr-register-form"
+                  method="post"
+                  action="{% url 'selfregistration_save_register' answer.public_id %}">
+              {% csrf_token %}
+              <fieldset {% if register.saved %}disabled{% endif %}>
+                <legend class="visually-hidden">
+                  {% translate "Register values" %}
+                </legend>
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        {% translate "Field" %}
+                      </th>
+                      <th scope="col">
+                        {% translate "Submitted" %}
+                      </th>
+                      <th scope="col">
+                        {% translate "Register value" %}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row, field in register.rows %}
+                      <tr>
+                        <th scope="row">
+                          <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                          </label>
+                          {% if row.edit %}
+                            <br>
+                            <span class="small fw-normal text-body-secondary">
+                              {% blocktranslate with name=row.edit.edited_by_name date=row.edit.edited_at|date:"SHORT_DATETIME_FORMAT" trimmed %}
+                                Edited by {{ name }} · {{ date }}
+                              {% endblocktranslate %}
+                            </span>
+                          {% endif %}
+                        </th>
+                        <td class="text-body-secondary text-break">
+                          {{ row.submitted|default:"—" }}
+                        </td>
+                        <td>
+                          {% bootstrap_field field show_label="skip" set_placeholder=False wrapper_class="mb-0" %}
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </fieldset>
+            </form>
+            {% if register.saved %}
+              <p class="small text-body-secondary">
+                {% translate "This version is in the register. The next passed version can replace it." %}
+              </p>
+            {% endif %}
+          </section>
+        {% endif %}
       {% endif %}
     </div>
   </section>
@@ -220,6 +282,15 @@
       {% elif review_step == "confirmation" and decision %}
         <button type="submit" form="sr-review-decision" class="btn btn-dark bg-black">
           {% translate "Submit review" %}
+        </button>
+      {% elif register %}
+        <button type="submit"
+                form="sr-register-form"
+                class="btn btn-primary"
+                {% if register.saved %}
+                  disabled
+                {% endif %}>
+          {% translate "Save to register" %}
         </button>
       {% endif %}
     </div>

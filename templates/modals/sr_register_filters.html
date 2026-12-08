@@ -1,0 +1,56 @@
+{% load i18n %}
+{% load django_bootstrap5 %}
+<div class="modal fade right-modal sr-filter-panel pt-sm-5 pe-sm-5"
+     id="filterModal"
+     tabindex="-1"
+     aria-labelledby="filterModal-title"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content"
+          method="get"
+          action="{% url 'selfregistration_register_data' %}">
+      <div class="modal-header">
+        <h4 class="modal-title fw-bold" id="filterModal-title">
+          {% translate "Filter" %}
+        </h4>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="{% translate 'Close' %}">
+        </button>
+      </div>
+      <div class="modal-body small">
+        <fieldset class="mb-3">
+          <legend class="form-label fw-bold fs-6 mb-1">
+            {% translate "Last update" %}
+          </legend>
+          <div class="d-flex gap-2">
+            {% bootstrap_field filter.form.last_update_comparison show_label=False wrapper_class="mb-0" %}
+            {% bootstrap_field filter.form.last_update show_label=False wrapper_class="mb-0 flex-grow-1" %}
+          </div>
+        </fieldset>
+        <fieldset class="mb-3">
+          <legend class="form-label fw-bold fs-6 mb-1">
+            {% translate "Creation date" %}
+          </legend>
+          <div class="d-flex gap-2">
+            {% bootstrap_field filter.form.creation_comparison show_label=False wrapper_class="mb-0" %}
+            {% bootstrap_field filter.form.creation_date show_label=False wrapper_class="mb-0 flex-grow-1" %}
+          </div>
+        </fieldset>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm spinner-trigger"
+                type="submit"
+                name="reset"
+                value="true"
+                data-bs-dismiss="modal">
+          {% translate "Reset" %}
+        </button>
+        <button class="btn btn-primary btn-sm spinner-trigger" type="submit">
+          {% translate "Search" %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

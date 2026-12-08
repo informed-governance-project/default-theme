@@ -1,0 +1,21 @@
+{% load i18n %}
+<div class="modal-content">
+  <div class="modal-header bg-primary text-white px-4 small">
+    <h5 class="modal-title" id="sr-register-columns-title">
+      {% translate "Choice of columns" %}
+    </h5>
+    <button type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="{% translate 'Close' %}">
+    </button>
+  </div>
+  <div class="modal-body row row-cols-2 mx-4 my-3"
+       data-preference-url="{% url 'save_list_preference' 'selfregistration_register' 'columns' %}">
+    {% include "parts/column_toggle.html" with column="registered_at" label=_("Last update") visible=visible_columns.registered_at %}
+    {% include "parts/column_toggle.html" with column="first_registered_at" label=_("Creation date") visible=visible_columns.first_registered_at %}
+    {% for key, label, shown in table_columns %}
+      {% include "parts/column_toggle.html" with column=key label=label visible=shown %}
+    {% endfor %}
+  </div>
+</div>
