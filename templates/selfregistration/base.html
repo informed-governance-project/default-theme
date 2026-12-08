@@ -1,29 +1,55 @@
 {% extends "home/base.html" %}
 {% load i18n %}
+{% load static %}
 {% block title %}
   {% translate "Self-registration" %}
 {% endblock %}
 {% block subheader %}
   <div class="container-fluid d-flex flex-wrap gap-3 bg-light py-4 align-items-center mb-4">
-    <h1 class="h2 fw-bolder me-auto mb-0">
-      {{ current_module|upper }}
-    </h1>
-    <nav class="hstack gap-3" aria-label="{% translate 'Self-registration' %}">
+    <div class="hstack me-auto gap-2">
+      <img src="{% static 'images/icons/ico-selfregistration.svg' %}"
+           alt=""
+           class="w-7">
+      <h1 class="h2 fw-bolder mb-0">
+        {{ current_module|upper }}
+      </h1>
+    </div>
+    <nav class="hstack gap-4 pe-2"
+         aria-label="{% translate 'Self-registration' %}">
       {% if is_regulator %}
-        <a href="{% url 'selfregistration_register_data' %}"
+        {% if is_regulator_admin %}
+          <a class="fw-bold spinner-trigger"
+             href="{% url 'selfregistration' %}"
+             {% if request.resolver_match.url_name == "selfregistration" %}
+               aria-current="page"
+             {% endif %}>
+            {% translate "Dashboard" %}
+          </a>
+        {% endif %}
+        <a class="fw-bold spinner-trigger"
+           href="{% url 'selfregistration_register_data' %}"
            {% if request.resolver_match.url_name == "selfregistration_register_data" %}
-             class="fw-bold text-primary text-decoration-underline" aria-current="page"
+             aria-current="page"
            {% endif %}>
           {% translate "Register data" %}
         </a>
-        <a href="{% url 'selfregistration' %}"
-           {% if request.resolver_match.url_name == "selfregistration" %}
-             class="fw-bold text-primary text-decoration-underline" aria-current="page"
-           {% endif %}>
-          {% translate "Dashboard" %}
-        </a>
+        {% if request.resolver_match.url_name == "selfregistration" %}
+          <a class="fw-bold"
+             href="{% url 'selfregistration_export' %}"
+             data-sr-export
+             aria-haspopup="dialog">
+            {% translate "Export" %}
+          </a>
+        {% elif request.resolver_match.url_name == "selfregistration_register_data" %}
+          <a class="fw-bold"
+             href="{% url 'selfregistration_register_export' %}"
+             data-sr-export
+             aria-haspopup="dialog">
+            {% translate "Export" %}
+          </a>
+        {% endif %}
       {% else %}
-        <a class="fw-bold"
+        <a class="fw-bold spinner-trigger"
            href="{% url 'selfregistration' %}"
            {% if request.resolver_match.url_name == "selfregistration" %}
              aria-current="page"
@@ -41,4 +67,22 @@
       {% endif %}
     </nav>
   </div>
+  {% if is_regulator %}
+    <div class="modal fade"
+         id="sr-export"
+         data-bs-backdrop="static"
+         data-bs-keyboard="false"
+         tabindex="-1"
+         aria-labelledby="sr-export-label"
+         aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
+  {% if is_regulator %}
+    <script src="{% static 'js/selfregistration/export.js' %}" defer></script>
+  {% endif %}
 {% endblock %}
