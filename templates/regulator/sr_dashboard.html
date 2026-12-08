@@ -8,14 +8,14 @@
 {% block dashboard_status_groups %}
   <nav class="d-flex flex-wrap gap-2 mb-4"
        aria-label="{% translate 'Status groups' %}">
-    {% for key, label, count, query in status_groups %}
+    {% for key, label, count in status_groups %}
       <a class="btn btn-sm rounded-pill
                 {% if key == selected_group %}
                   btn-dark
                 {% else %}
                   btn-outline-dark
                 {% endif %}"
-         href="{% url 'selfregistration' %}{% if query %}?{{ query }}{% endif %}"
+         href="{% url 'selfregistration' %}?group={{ key }}"
          {% if key == selected_group %}
            aria-current="true"
          {% endif %}>

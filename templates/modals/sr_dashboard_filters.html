@@ -1,4 +1,5 @@
 {% load i18n %}
+{% load django_bootstrap5 %}
 <div class="modal fade right-modal sr-filter-panel pt-sm-5 pe-sm-5"
      id="filterModal"
      tabindex="-1"
@@ -8,12 +9,6 @@
     <form class="modal-content"
           method="get"
           action="{% url 'selfregistration' %}">
-      {% if selected_group %}
-        <input type="hidden" name="group" value="{{ selected_group }}">
-      {% endif %}
-      {% if search %}
-        <input type="hidden" name="search" value="{{ search }}">
-      {% endif %}
       <div class="modal-header">
         <h4 class="modal-title fw-bold" id="filterModal-title">
           {% translate "Filter" %}
@@ -24,117 +19,30 @@
                 aria-label="{% translate 'Close' %}">
         </button>
       </div>
-      <div class="modal-body small d-grid gap-3">
-        <div>
-          <label class="form-label fw-bold" for="sr-filter-regulation">
-            {% translate "Regulation" %}
-          </label>
-          <select class="form-select form-select-sm"
-                  id="sr-filter-regulation"
-                  name="regulation">
-            <option value="">
-              {% translate "All regulations" %}
-            </option>
-            {% for value, label in filter_choices.regulation %}
-              <option value="{{ value }}"
-                      {% if value == filter_params.regulation %}
-                        selected
-                      {% endif %}>
-                {{ label }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
-        <fieldset>
+      <div class="modal-body small">
+        {% bootstrap_field filter.form.regulation label_class="fw-bold" wrapper_class="mb-3" %}
+        <fieldset class="mb-3">
           <legend class="form-label fw-bold fs-6 mb-1">
             {% translate "Last submission for this regulation" %}
           </legend>
           <div class="d-flex gap-2">
-            <select class="form-select form-select-sm w-auto"
-                    name="submission_comparison"
-                    aria-label="{% translate 'Submission date comparison' %}">
-              <option value="before">
-                {% translate "Before" %}
-              </option>
-              <option value="after"
-                      {% if filter_params.submission_comparison == "after" %}
-                        selected
-                      {% endif %}>
-                {% translate "After" %}
-              </option>
-            </select>
-            <input type="date"
-                   class="form-control form-control-sm"
-                   name="submission_date"
-                   value="{{ filter_params.submission_date }}"
-                   aria-label="{% translate 'Last submission date' %}">
+            {% bootstrap_field filter.form.submission_comparison show_label=False wrapper_class="mb-0" %}
+            {% bootstrap_field filter.form.submission_date show_label=False wrapper_class="mb-0 flex-grow-1" %}
           </div>
         </fieldset>
-        <div>
-          <label class="form-label fw-bold" for="sr-filter-status">
-            {% translate "Status" %}
-          </label>
-          <select class="multiselectcheckbox"
-                  id="sr-filter-status"
-                  name="status"
-                  multiple="multiple">
-            {% for code, label in status_choices %}
-              <option value="{{ code }}"
-                      {% if code in selected_statuses %}
-                        selected
-                      {% endif %}>
-                {{ label }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <label class="form-label fw-bold" for="sr-filter-sector">
-            {% translate "Sector" %}
-          </label>
-          <select class="form-select form-select-sm"
-                  id="sr-filter-sector"
-                  name="sector">
-            <option value="">
-              {% translate "All sectors" %}
-            </option>
-            {% for value, label in filter_choices.sector %}
-              <option value="{{ value }}"
-                      {% if value == filter_params.sector %}
-                        selected
-                      {% endif %}>
-                {{ label }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <label class="form-label fw-bold" for="sr-filter-regulator">
-            {% translate "Regulator" %}
-          </label>
-          <select class="form-select form-select-sm"
-                  id="sr-filter-regulator"
-                  name="regulator">
-            <option value="">
-              {% translate "All regulators" %}
-            </option>
-            {% for value, label in filter_choices.regulator %}
-              <option value="{{ value }}"
-                      {% if value == filter_params.regulator %}
-                        selected
-                      {% endif %}>
-                {{ label }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
+        {% bootstrap_field filter.form.status label_class="fw-bold" wrapper_class="mb-3" %}
+        {% bootstrap_field filter.form.sector label_class="fw-bold" wrapper_class="mb-3" %}
+        {% bootstrap_field filter.form.regulator label_class="fw-bold" wrapper_class="mb-3" %}
       </div>
       <div class="modal-footer">
-        <a href="{% url 'selfregistration' %}{% if search %}?search={{ search|urlencode }}{% endif %}"
-           class="btn btn-secondary btn-sm spinner-trigger">
+        <button class="btn btn-secondary btn-sm spinner-trigger"
+                type="submit"
+                name="reset"
+                value="true"
+                data-bs-dismiss="modal">
           {% translate "Reset" %}
-        </a>
-        <button type="submit" class="btn btn-primary btn-sm spinner-trigger">
+        </button>
+        <button class="btn btn-primary btn-sm spinner-trigger" type="submit">
           {% translate "Search" %}
         </button>
       </div>
