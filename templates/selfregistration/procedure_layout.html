@@ -1,0 +1,66 @@
+{% extends "selfregistration/base.html" %}
+{% load i18n static %}
+{% block bootstrap5_extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet"
+        href="{% static 'css/selfregistration_dashboard.css' %}">
+  <link rel="stylesheet"
+        href="{% static 'css/selfregistration_wizard.css' %}">
+{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-4 py-3">
+    <div>
+      <h2 class="h3 fw-bolder">
+        {% block heading %}
+        {% endblock %}
+      </h2>
+      <div class="hr-separator">
+      </div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-3 small">
+      <dl class="sr-procedure-metadata d-flex flex-wrap align-items-center gap-3 mb-0">
+        {% block metadata %}
+        {% endblock %}
+      </dl>
+      <div class="vr d-none d-sm-block">
+      </div>
+      {% include "selfregistration/status_badge.html" with tone=status_tone icon=status_icon label=answer.get_status_display only %}
+    </div>
+  </div>
+  {% block intro %}
+  {% endblock %}
+  <div class="card shadow rounded-3 my-5">
+    {% include "selfregistration/procedure_steps.html" %}
+    {% block card_content %}
+      <div class="card-body pt-0 pb-4 px-4">
+        {% for procedure_step in procedure_steps %}
+          {% if procedure_step.state == "current" %}
+            <p class="h4 fw-bolder text-center text-primary text-decoration-underline d-block d-lg-none pb-3"
+               aria-hidden="true">
+              {{ procedure_step.label }}
+            </p>
+          {% endif %}
+        {% endfor %}
+        {% block body %}
+        {% endblock %}
+      </div>
+      <div class="mx-0 mx-sm-4 notification-buttons">
+        <div class="row row-cols-1 row-cols-sm-2">
+          <div class="order-1 order-sm-0 col d-flex justify-content-center justify-content-sm-start pt-2 pt-sm-0">
+            <a class="btn btn-secondary d-inline-flex spinner-trigger"
+               href="{% url 'selfregistration' %}">
+              {% block close_label %}
+                {% translate "Close" %}
+              {% endblock %}
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="order-0 order-sm-2 col d-flex justify-content-around justify-content-sm-end">
+            {% block actions %}
+            {% endblock %}
+          </div>
+        </div>
+      </div>
+    {% endblock %}
+  </div>
+{% endblock %}

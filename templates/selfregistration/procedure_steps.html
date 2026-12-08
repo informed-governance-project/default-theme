@@ -1,0 +1,44 @@
+{% load i18n %}
+<nav class="d-inline-flex align-self-start border rounded-pill mx-2 mx-lg-4 translate-middle-y bg-light"
+     aria-label="{% translate 'Procedure steps' %}">
+  <ul class="nav nav-pills m-2">
+    {% for procedure_step in procedure_steps %}
+      <li class="nav-item">
+        {% if procedure_step.state == "current" %}
+          <span class="d-flex align-items-center fw-bolder text-primary px-1 px-lg-3 py-2"
+                aria-current="step">
+            <span class="step-circle bg-primary text-white">{{ forloop.counter }}</span>
+            <span class="ps-2 d-none d-lg-block">{{ procedure_step.label }}</span>
+            <span class="visually-hidden d-lg-none">{{ procedure_step.label }}</span>
+          </span>
+        {% elif procedure_step.state == "locked" %}
+          <button type="button"
+                  class="d-flex align-items-center btn btn-link text-decoration-none px-1 px-lg-3"
+                  disabled>
+            <span class="step-circle bg-transparent border border-secondary force_disabled">{{ forloop.counter }}</span>
+            <span class="ps-2 d-none d-lg-block">{{ procedure_step.label }}</span>
+            <span class="visually-hidden d-lg-none">{{ procedure_step.label }}</span>
+          </button>
+        {% elif procedure_step.href %}
+          <a class="d-flex align-items-center btn btn-link text-decoration-none text-secondary px-1 px-lg-3"
+             href="{{ procedure_step.href }}">
+            <span class="step-circle bg-secondary text-white">{{ forloop.counter }}</span>
+            <span class="ps-2 d-none d-lg-block">{{ procedure_step.label }}</span>
+            <span class="visually-hidden d-lg-none">{{ procedure_step.label }}</span>
+          </a>
+        {% else %}
+          <button type="submit"
+                  form="sr-wizard"
+                  class="d-flex align-items-center btn btn-link text-decoration-none text-secondary px-1 px-lg-3"
+                  name="action"
+                  value="{{ procedure_step.action }}"
+                  formnovalidate>
+            <span class="step-circle bg-secondary text-white">{{ forloop.counter }}</span>
+            <span class="ps-2 d-none d-lg-block">{{ procedure_step.label }}</span>
+            <span class="visually-hidden d-lg-none">{{ procedure_step.label }}</span>
+          </button>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

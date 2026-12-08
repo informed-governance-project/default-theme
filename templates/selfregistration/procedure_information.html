@@ -1,0 +1,42 @@
+{% load i18n %}
+<h3 class="h5 mb-3">
+  {% translate "Procedure information" %}
+</h3>
+<div class="row g-3">
+  <div class="col-md-6">
+    <label for="sr-info-regulation" class="form-label fw-bold">
+      {% translate "Regulation" %}
+    </label>
+    <input id="sr-info-regulation"
+           class="form-control bg-body-tertiary"
+           value="{{ procedure.regulation }}"
+           readonly>
+  </div>
+  <div class="col-md-6">
+    <label for="sr-info-procedure" class="form-label fw-bold">
+      {% translate "Procedure" %}
+    </label>
+    <input id="sr-info-procedure"
+           class="form-control bg-body-tertiary"
+           value="{{ procedure.name }}"
+           readonly>
+  </div>
+  <div class="col-md-6">
+    <label for="sr-info-entity" class="form-label fw-bold">
+      {% translate "Entity name" %}
+    </label>
+    <input id="sr-info-entity"
+           class="form-control bg-body-tertiary"
+           value="{{ entity_name|default_if_none:'' }}"
+           readonly>
+  </div>
+  <div class="col-md-6">
+    <label for="sr-info-address" class="form-label fw-bold">
+      {% translate "Registered address" %}
+    </label>
+    <input id="sr-info-address"
+           class="form-control bg-body-tertiary"
+           value="{{ entity_address|default_if_none:'' }}"
+           readonly>
+  </div>
+</div>

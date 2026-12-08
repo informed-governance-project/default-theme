@@ -1,0 +1,219 @@
+{% extends "selfregistration/procedure_layout.html" %}
+{% load django_bootstrap5 i18n static %}
+{% block title %}
+  {% if decision %}
+    {% translate "Procedure review" %}
+  {% else %}
+    {% translate "Procedure version" %}
+  {% endif %}
+{% endblock %}
+{% block bootstrap5_extra_head %}
+  {{ block.super }}
+  {% if decision %}
+    <link rel="stylesheet"
+          href="{% static 'npm_components/summernote/dist/summernote-bs5.min.css' %}">
+  {% endif %}
+{% endblock %}
+{% block bootstrap5_extra_script %}
+  {{ block.super }}
+  {% if decision %}
+    <script src="{% static 'npm_components/summernote/dist/summernote-bs5.min.js' %}"></script>
+    <script src="{% static 'js/selfregistration/regulator_procedure.js' %}" defer></script>
+  {% endif %}
+{% endblock %}
+{% block heading %}
+  {% if decision %}
+    {% translate "Procedure review" %}
+  {% else %}
+    {% translate "Procedure version" %}
+  {% endif %}
+{% endblock %}
+{% block metadata %}
+  <div>
+    <dt>
+      {% translate "Submit date" %}
+    </dt>
+    <dd class="mb-0">
+      {{ answer.submission_date|date:"SHORT_DATE_FORMAT" }}
+      <i class="bi bi-clock ms-1" aria-hidden="true"></i>
+      {{ answer.submission_date|time:"H:i" }}
+    </dd>
+    <dt>
+      {% translate "Last update" %}
+    </dt>
+    <dd class="mb-0">
+      {{ answer.last_update|date:"SHORT_DATE_FORMAT" }}
+      <i class="bi bi-clock ms-1" aria-hidden="true"></i>
+      {{ answer.last_update|time:"H:i" }}
+    </dd>
+  </div>
+  <div class="vr d-none d-sm-block">
+  </div>
+  <div>
+    <dt>
+      {% translate "Operator" %}
+    </dt>
+    <dd class="mb-0">
+      {{ operator_name }}
+    </dd>
+    <dt>
+      {% translate "Regulation" %}
+    </dt>
+    <dd class="mb-0">
+      {{ procedure.regulation }}
+    </dd>
+  </div>
+  <div class="vr d-none d-sm-block">
+  </div>
+  <div>
+    <dt>
+      {% translate "Reference" %}
+    </dt>
+    <dd class="mb-0 text-break">
+      {{ answer.reference }}
+    </dd>
+  </div>
+{% endblock %}
+{% block body %}
+  {% if review_step == "information" %}
+    {% include "selfregistration/procedure_information.html" with entity_name=operator_name entity_address=answer.company.address %}
+  {% elif page %}
+    <fieldset disabled>
+      {% include "selfregistration/submission_sections.html" with read_only=True show_form_errors=False %}
+    </fieldset>
+  {% elif decision %}
+    <h3 class="h5 mb-4">
+      {% translate "Regulator decision & feedback" %}
+    </h3>
+    <form id="sr-review-decision"
+          method="post"
+          action="?step=confirmation"
+          class="row g-3">
+      {% csrf_token %}
+      <div class="col-md-6">
+        {% bootstrap_field decision.review_status label_class="fw-bold required-field" %}
+      </div>
+      <div class="col-md-6"
+           id="sr-revision-deadline-field"
+           {% if not decision.needs_revision %}
+             hidden
+           {% endif %}>
+        {% bootstrap_field decision.revision_deadline label_class="fw-bold required-field" %}
+      </div>
+      <div class="col-12">
+        {% bootstrap_field decision.review_comment label_class="fw-bold" %}
+      </div>
+    </form>
+  {% else %}
+    <h3 class="h5 mb-4">
+      {% translate "Regulator decision & feedback" %}
+    </h3>
+    {% if answer.revision_deadline %}
+      <p>
+        {% translate "Revision deadline" %} {{ answer.revision_deadline|date:"SHORT_DATE_FORMAT" }}
+      </p>
+    {% endif %}
+    {% if answer.review_comment %}
+      <div>
+        {{ answer.review_comment|striptags|linebreaksbr }}
+      </div>
+    {% else %}
+      <p>
+        {% translate "No regulator feedback." %}
+      </p>
+    {% endif %}
+    {% if register %}
+      <section class="mt-5" aria-labelledby="sr-register-title">
+        <h4 id="sr-register-title" class="h5 mb-3">
+          {% translate "Register population" %} · {{ procedure.regulation }}
+        </h4>
+        <form id="sr-register-form"
+              method="post"
+              action="{% url 'selfregistration_save_register' answer.public_id %}">
+          {% csrf_token %}
+          <fieldset {% if register.saved %}disabled{% endif %}>
+            <legend class="visually-hidden">
+              {% translate "Register values" %}
+            </legend>
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    {% translate "Field" %}
+                  </th>
+                  <th scope="col">
+                    {% translate "Submitted" %}
+                  </th>
+                  <th scope="col">
+                    {% translate "Register value" %}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row, field in register.rows %}
+                  <tr>
+                    <th scope="row">
+                      <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                      </label>
+                      {% if row.edit %}
+                        <br>
+                        <span class="small fw-normal text-body-secondary">
+                          {% blocktranslate with name=row.edit.edited_by_name date=row.edit.edited_at|date:"SHORT_DATETIME_FORMAT" trimmed %}
+                            Edited by {{ name }} · {{ date }}
+                          {% endblocktranslate %}
+                        </span>
+                      {% endif %}
+                    </th>
+                    <td class="text-body-secondary text-break">
+                      {{ row.submitted|default:"—" }}
+                    </td>
+                    <td>
+                      {% bootstrap_field field show_label="skip" set_placeholder=False wrapper_class="mb-0" %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </fieldset>
+        </form>
+        {% if register.saved %}
+          <p class="small text-body-secondary">
+            {% translate "This version is in the register. The next passed version can replace it." %}
+          </p>
+        {% endif %}
+      </section>
+    {% endif %}
+  {% endif %}
+{% endblock %}
+{% block actions %}
+  {% if previous_step %}
+    <a class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
+       href="?step={{ previous_step }}">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      {% translate "Previous" %}
+    </a>
+  {% endif %}
+  {% if next_step %}
+    <a class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
+       href="?step={{ next_step }}">
+      {% translate "Next" %}
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </a>
+  {% elif review_step == "confirmation" and decision %}
+    <button type="submit"
+            form="sr-review-decision"
+            class="btn btn-dark bg-black ms-0 ms-sm-3">
+      {% translate "Submit review" %}
+    </button>
+  {% elif register %}
+    <button type="submit"
+            form="sr-register-form"
+            class="btn btn-primary ms-0 ms-sm-3"
+            {% if register.saved %}
+              disabled
+            {% endif %}>
+      {% translate "Save to register" %}
+    </button>
+  {% endif %}
+{% endblock %}

@@ -1,178 +1,100 @@
-{% extends "selfregistration/base.html" %}
-{% load django_bootstrap5 i18n static %}
+{% extends "selfregistration/procedure_layout.html" %}
+{% load i18n static %}
 {% block title %}
   {% translate "New procedure" %}
-{% endblock %}
-{% block bootstrap5_extra_head %}
-  {{ block.super }}
-  <link rel="stylesheet"
-        href="{% static 'css/selfregistration_wizard.css' %}">
 {% endblock %}
 {% block bootstrap5_extra_script %}
   {{ block.super }}
   <script src="{% static 'js/selfregistration/new_procedure.js' %}" defer></script>
 {% endblock %}
-{% block content %}
-  <h2 class="h3 fw-bolder">
-    {% translate "New procedure" %}
-  </h2>
-  <div class="hr-separator">
+{% block heading %}
+  {% translate "New procedure" %}
+{% endblock %}
+{% block metadata %}
+  <div>
+    <dt>
+      {% translate "Reference" %}
+    </dt>
+    <dd class="mb-0 text-break">
+      {{ answer.reference }}
+    </dd>
+    <dt>
+      {% translate "Regulation" %}
+    </dt>
+    <dd class="mb-0">
+      {{ procedure.regulation }}
+    </dd>
   </div>
-  <div class="sr-wizard-panel my-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-      <nav aria-label="{% translate 'Procedure steps' %}">
-        <ol class="sr-stepper list-unstyled mb-0">
-          {% for label in navigation_steps %}
-            <li>
-              {% if forloop.counter0 == step %}
-                <span class="sr-stepper__label" aria-current="step">
-                  <span class="sr-stepper__number">{{ forloop.counter }}</span>{{ label }}
-                </span>
-              {% elif forloop.counter0 <= furthest_step %}
-                <button type="submit"
-                        form="sr-wizard"
-                        class="sr-stepper__label"
-                        name="action"
-                        value="go:{{ forloop.counter0 }}"
-                        formnovalidate>
-                  <span class="sr-stepper__number">{{ forloop.counter }}</span>{{ label }}
-                </button>
-              {% else %}
-                <span class="sr-stepper__label">
-                  <span class="sr-stepper__number">{{ forloop.counter }}</span>{{ label }}
-                </span>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      </nav>
-      <span class="badge rounded-pill d-inline-flex align-items-center gap-2 px-3 py-2
-                   {% if answer.status == 'UNSUBMITTED' %}
-                     sr-unsubmitted
-                   {% else %}
-                     text-bg-secondary
-                   {% endif %}">
-        {% if answer.status == 'UNSUBMITTED' %}
-          <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
-        {% endif %}
-        {{ answer.get_status_display }}
-      </span>
+{% endblock %}
+{% block intro %}
+  <p>
+    {% translate "Fields marked with an asterisk (*) are mandatory." %}
+  </p>
+{% endblock %}
+{% block card_content %}
+  <form method="post" id="sr-wizard" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="draft" value="{{ draft }}">
+    {% if step < confirmation_step %}
+      <button type="submit" name="action" value="next" hidden>
+      </button>
+    {% endif %}
+    {{ block.super }}
+  </form>
+{% endblock %}
+{% block body %}
+  {% if error %}
+    <div class="alert
+                {% if step == 0 %}
+                  alert-danger
+                {% else %}
+                  alert-info
+                {% endif %}"
+         role="alert">
+      {{ error }}
     </div>
-    <form method="post" id="sr-wizard" class="mt-4" novalidate>
-      {% csrf_token %}
-      <input type="hidden" name="draft" value="{{ draft }}">
-      {% if step < confirmation_step %}
-        <button type="submit" name="action" value="next" hidden>
-        </button>
+  {% endif %}
+  {% if step == 0 %}
+    {% include "selfregistration/procedure_information.html" with entity_name=company.name entity_address=company.address %}
+  {% elif page %}
+    {% include "selfregistration/submission_sections.html" %}
+  {% elif step == confirmation_step %}
+    {% include "selfregistration/confirmation.html" %}
+  {% else %}
+    <h3 class="h5">
+      {% translate "Signature" %}
+    </h3>
+    <p>
+      {% translate "Signing is not yet available." %}
+    </p>
+  {% endif %}
+{% endblock %}
+{% block close_label %}
+  {% translate "Cancel" %}
+{% endblock %}
+{% block actions %}
+  {% if step > 0 %}
+    <button class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
+            name="action"
+            type="submit"
+            value="go:{{ step|add:'-1' }}"
+            formnovalidate>
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      {% translate "Previous" %}
+    </button>
+  {% endif %}
+  {% if primary_action %}
+    <button id="sr-wizard-primary"
+            class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
+            name="action"
+            type="submit"
+            value="{{ primary_action }}">
+      {% if primary_action != "submit" %}
+        {% translate "Next" %}
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      {% else %}
+        {% translate "Submit procedure" %}
       {% endif %}
-      {% if error %}
-        <div class="alert
-                    {% if step == 0 %}
-                      alert-danger
-                    {% else %}
-                      alert-info
-                    {% endif %}"
-             role="alert">
-          {{ error }}
-        </div>
-      {% endif %}
-      <div class="card mb-4
-                  {% if page or step == confirmation_step %}
-                    bg-transparent border-0
-                  {% endif %}">
-        <div class="card-body">
-          {% if step == 0 %}
-            <h3 class="h5 mb-3">
-              {% translate "Procedure information" %}
-            </h3>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="sr-regulation" class="form-label fw-bold">
-                  {% translate "Regulation" %}
-                </label>
-                <input id="sr-regulation"
-                       class="form-control bg-body-tertiary"
-                       value="{{ procedure.regulation }}"
-                       readonly>
-              </div>
-              <div class="col-md-6">
-                <label for="sr-procedure" class="form-label fw-bold">
-                  {% translate "Procedure" %}
-                </label>
-                <input id="sr-procedure"
-                       class="form-control bg-body-tertiary"
-                       value="{{ procedure.name }}"
-                       readonly>
-              </div>
-              <div class="col-md-6">
-                <label for="sr-entity-name" class="form-label fw-bold">
-                  {% translate "Entity name" %}
-                </label>
-                <input id="sr-entity-name"
-                       class="form-control"
-                       value="{{ company.name }}"
-                       readonly>
-              </div>
-              <div class="col-md-6">
-                <label for="sr-registered-address" class="form-label fw-bold">
-                  {% translate "Registered address" %}
-                </label>
-                <input id="sr-registered-address"
-                       class="form-control"
-                       value="{{ company.address|default_if_none:'' }}"
-                       readonly>
-              </div>
-            </div>
-          {% elif page %}
-            {% include "selfregistration/submission_sections.html" %}
-          {% elif step == confirmation_step %}
-            {% include "selfregistration/confirmation.html" %}
-          {% else %}
-            <h3 class="h5">
-              {% translate "Signature" %}
-            </h3>
-            <p>
-              {% translate "Signing is not yet available." %}
-            </p>
-          {% endif %}
-        </div>
-      </div>
-      <div class="row row-cols-1 row-cols-sm-2">
-        <div class="order-1 order-sm-0 col d-flex justify-content-center justify-content-sm-start pt-2 pt-sm-0">
-          <a role="button"
-             class="btn btn-secondary d-inline-flex spinner-trigger"
-             href="{% url 'selfregistration' %}">
-            {% translate "Cancel" %}
-            <i class="bi bi-x-lg" aria-hidden="true"></i>
-          </a>
-        </div>
-        <div class="order-0 order-sm-2 col d-flex justify-content-around justify-content-sm-end">
-          {% if step > 0 %}
-            <button class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
-                    name="action"
-                    type="submit"
-                    value="go:{{ step|add:'-1' }}"
-                    formnovalidate>
-              <i class="bi bi-chevron-left" aria-hidden="true"></i>
-              {% translate "Previous" %}
-            </button>
-          {% endif %}
-          {% if primary_action %}
-            <button id="sr-wizard-primary"
-                    class="btn btn-primary ms-0 ms-sm-3 d-inline-flex"
-                    name="action"
-                    type="submit"
-                    value="{{ primary_action }}">
-              {% if primary_action != "submit" %}
-                {% translate "Next" %}
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              {% else %}
-                {% translate "Submit procedure" %}
-              {% endif %}
-            </button>
-          {% endif %}
-        </div>
-      </div>
-    </form>
-  </div>
+    </button>
+  {% endif %}
 {% endblock %}
