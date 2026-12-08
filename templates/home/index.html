@@ -53,7 +53,9 @@
                 <a class="btn btn-primary spinner-trigger"
                    href="{% url user_module.type %}">{% translate "Go to dashboard" %}<span class="visually-hidden">: {{ user_module.name }}</span></a>
               {% else %}
-                <a class="btn btn-primary spinner-trigger" href="{% url 'login' %}">{% translate "Access module" %}<span class="visually-hidden">: {{ user_module.name }}</span></a>
+                {% url 'index' as index_url %}
+                <a class="btn btn-primary spinner-trigger"
+                   href="{% url 'login' %}?next={{ index_url|add:'?'|add:open_module_parameter|add:'='|add:user_module.type|urlencode:'' }}">{% translate "Access module" %}<span class="visually-hidden">: {{ user_module.name }}</span></a>
               {% endif %}
             </div>
           </div>
