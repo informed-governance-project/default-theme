@@ -329,31 +329,37 @@
                     </button>
                     <ul class="dropdown-menu more-actions-dropdown">
                       <li>
-                        <button class="dropdown-item d-flex align-items-center gap-2"
-                                type="button"
-                                disabled>
-                          <i class="custom-icon-log h4 m-0" aria-hidden="true"></i>
-                          {% translate "Access Log" %}
-                        </button>
+                        <div class="dropdown-item">
+                          <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                  type="button"
+                                  disabled>
+                            <i class="custom-icon-log h4" aria-hidden="true"></i>
+                            {% translate "Access Log" %}
+                          </button>
+                        </div>
                       </li>
                       <li>
-                        <button class="dropdown-item d-flex align-items-center gap-2"
-                                type="button"
-                                data-sr-versions="{% url 'selfregistration_versions' answer.public_id %}?dialog=1"
-                                aria-haspopup="dialog"
-                                aria-controls="sr-version-control">
-                          <i class="custom-icon-versioning h4 m-0" aria-hidden="true"></i>
-                          {% translate "Version control" %}
-                        </button>
+                        <div class="dropdown-item">
+                          <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                  type="button"
+                                  data-sr-versions="{% url 'selfregistration_versions' answer.public_id %}?dialog=1"
+                                  aria-haspopup="dialog"
+                                  aria-controls="sr-version-control">
+                            <i class="custom-icon-versioning h4" aria-hidden="true"></i>
+                            {% translate "Version control" %}
+                          </button>
+                        </div>
                       </li>
                       {% if not is_regulator %}
                         <li>
-                          <button class="dropdown-item d-flex align-items-center gap-2"
-                                  type="button"
-                                  disabled>
-                            <i class="custom-icon-deregistration h4 m-0" aria-hidden="true"></i>
-                            {% translate "Request deregistration" %}
-                          </button>
+                          <div class="dropdown-item">
+                            <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                    type="button"
+                                    disabled>
+                              <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
+                              {% translate "Request deregistration" %}
+                            </button>
+                          </div>
                         </li>
                       {% endif %}
                     </ul>
