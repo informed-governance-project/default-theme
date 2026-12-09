@@ -82,9 +82,6 @@
       {% include "selfregistration/submission_sections.html" with read_only=True show_form_errors=False %}
     </fieldset>
   {% elif decision %}
-    <h3 class="h5 mb-4">
-      {% translate "Regulator decision & feedback" %}
-    </h3>
     <form id="sr-review-decision"
           method="post"
           action="?step=confirmation"
@@ -105,9 +102,6 @@
       </div>
     </form>
   {% else %}
-    <h3 class="h5 mb-4">
-      {% translate "Regulator decision & feedback" %}
-    </h3>
     {% if answer.revision_deadline %}
       <p>
         {% translate "Revision deadline" %} {{ answer.revision_deadline|date:"SHORT_DATE_FORMAT" }}
