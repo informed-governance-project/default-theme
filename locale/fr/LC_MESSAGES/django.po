@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 11:44+0100\n"
-"PO-Revision-Date: 2026-12-07 13:59+0000\n"
+"PO-Revision-Date: 2026-12-09 13:01+0000\n"
 "Last-Translator: Edgar Dugourd <Edd@ilr.lu>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -727,12 +727,12 @@ msgstr ""
 #: theme/templates/home/privacy_policy.html:78
 msgid "Processing of personal data and categories of processed data"
 msgstr ""
-"Traitement de données à caractère personnel et catégories de donnes traitées"
+"Traitement de données à caractère personnel et catégories de données traitées"
 
 #: theme/templates/home/privacy_policy.html:81
 msgid "When using SERIMA, Personal data is processed."
 msgstr ""
-"Dans le cadre de l’utilisation de SERIMA, il est procédé au Traitement de "
+"Dans le cadre de l’utilisation de SERIMA, il est procédé au traitement de "
 "données à caractère personnel."
 
 #: theme/templates/home/privacy_policy.html:86
