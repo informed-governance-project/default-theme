@@ -194,18 +194,11 @@
                          border-top-dashed
                        {% endifchanged %}
                        py-3 text-center">
-              <a class="btn btn-sm import_so_declaration"
-                 data-bs-toggle="modal"
-                 data-bs-target="#import_so_declaration"
-                 data-year="{{ item.year }}"
-                 data-company-id="{{ item.company.id }}"
-                 data-standard-id="{{ project.standard.id }}">
-                {% if item.has_security_objectives %}
-                  <i class="bi bi-check-circle text-passed h5"></i>
-                {% else %}
-                  <i class="bi bi-x-circle text-failed h5"></i>
-                {% endif %}
-              </a>
+              {% if item.has_security_objectives %}
+                <i class="bi bi-check-circle text-passed h5"></i>
+              {% else %}
+                <i class="bi bi-x-circle text-failed h5"></i>
+              {% endif %}
             </td>
             <td class="col-2
                        {% ifchanged item.company %}
@@ -382,16 +375,6 @@
           </div>
         </form>
       </div>
-    </div>
-  </div>
-  <div class="modal fade"
-       id="import_so_declaration"
-       data-bs-backdrop="static"
-       data-bs-keyboard="false"
-       tabindex="-1"
-       aria-labelledby="import_so_declaration_label"
-       aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
     </div>
   </div>
   <div class="modal fade"
