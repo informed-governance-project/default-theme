@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 12:58+0100\n"
-"PO-Revision-Date: 2026-11-25 07:37+0000\n"
+"PO-Revision-Date: 2026-12-07 13:59+0000\n"
 "Last-Translator: Pascal Bertrand <Pascal.bertrand+RegAdmin@ilr.lu>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -27,8 +27,7 @@ msgstr "Fermer"
 
 #: theme/static/js/async_pdf_download.js:39
 msgid "The report is taking longer than expected. Please try again later."
-msgstr ""
-"Le rapport prend plus de temps que prévu. Veuillez réessayer plus tard."
+msgstr "Le rapport prend plus de temps que prévu. Veuillez réessayer plus tard."
 
 #: theme/static/js/async_pdf_download.js:57
 #: theme/static/js/async_pdf_download.js:82

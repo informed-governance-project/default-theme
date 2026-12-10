@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 11:44+0100\n"
-"PO-Revision-Date: 2026-11-25 07:28+0000\n"
+"PO-Revision-Date: 2026-12-09 13:01+0000\n"
 "Last-Translator: Edgar Dugourd <Edd@ilr.lu>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -307,8 +307,8 @@ msgid ""
 "To try a request below, click <strong>Authorize</strong> and paste your key: "
 "it is kept only until you leave this page."
 msgstr ""
-"Envoyez votre clé dans <code> autorisation: en-tête du détenteur &lt;key&gt;"
-"</code>. Pour tester l'une des requêtes ci-dessous, cliquez sur "
+"Envoyez votre clé dans <code> autorisation: en-tête du détenteur "
+"&lt;key&gt;</code>. Pour tester l'une des requêtes ci-dessous, cliquez sur "
 "<strong>Autoriser</strong> et insérez votre clé : celle-ci n'est conservée "
 "que jusqu'à ce que vous quittiez cette page."
 
@@ -409,8 +409,8 @@ msgid ""
 "We have noticed that the user account %(new_user_name)s (%(new_user_email)s) "
 "has been created on SERIMA and it may be part of your organization."
 msgstr ""
-"Nous avons constaté que le compte utilisateur %(new_user_name)s "
-"(%(new_user_email)s) a été créé sur SERIMA et il pourrait faire partie de "
+"Nous avons constaté que le compte utilisateur %(new_user_name)s (%"
+"(new_user_email)s) a été créé sur SERIMA et il pourrait faire partie de "
 "votre organisation."
 
 #: theme/templates/emails/suggestion_link_user_account.html:19
@@ -429,8 +429,8 @@ msgid ""
 "organization."
 msgstr ""
 "Dans le cadre de nos efforts pour améliorer la qualité des données et "
-"rationaliser la gestion des comptes, nous (%(regulator)s) suggérons de lier "
-"%(new_user_name)s à votre organisation."
+"rationaliser la gestion des comptes, nous (%(regulator)s) suggérons de lier %"
+"(new_user_name)s à votre organisation."
 
 #: theme/templates/emails/suggestion_link_user_account.html:30
 msgid ""
@@ -710,8 +710,7 @@ msgstr "ILR : 17, rue du Fossé, L-1536 Luxembourg ; Tél. : (+352) 28 228 228"
 
 #: theme/templates/home/privacy_policy.html:60
 msgid "CSSF: 283 Rte d'Arlon, 2991 Belair Luxembourg; Tel.: (+352) 26 25 11"
-msgstr ""
-"CSSF : 283 Rte d'Arlon, 2991 Belair Luxembourg ; Tél. : (+352) 26 25 11"
+msgstr "CSSF : 283 Rte d'Arlon, 2991 Belair Luxembourg ; Tél. : (+352) 26 25 11"
 
 #: theme/templates/home/privacy_policy.html:65
 msgid ""
@@ -728,12 +727,12 @@ msgstr ""
 #: theme/templates/home/privacy_policy.html:78
 msgid "Processing of personal data and categories of processed data"
 msgstr ""
-"Traitement de données à caractère personnel et catégories de donnes traitées"
+"Traitement de données à caractère personnel et catégories de données traitées"
 
 #: theme/templates/home/privacy_policy.html:81
 msgid "When using SERIMA, Personal data is processed."
 msgstr ""
-"Dans le cadre de l’utilisation de SERIMA, il est procédé au Traitement de "
+"Dans le cadre de l’utilisation de SERIMA, il est procédé au traitement de "
 "données à caractère personnel."
 
 #: theme/templates/home/privacy_policy.html:86
@@ -771,8 +770,8 @@ msgid ""
 "measures to the Regulators."
 msgstr ""
 "Les données à caractère personnel sont traitées en conformité avec le <a "
-"href=\"https://eur-lex.europa.eu/legal-content/FR/TXT/?"
-"uri=CELEX:32016R0679\" target=\"_blank\" rel=\"noopener noreferrer\">RGPD</"
+"href=\"https://eur-lex.europa.eu/legal-content/FR/TXT/"
+"?uri=CELEX:32016R0679\" target=\"_blank\" rel=\"noopener noreferrer\">RGPD</"
 "a>. Les données de l’Utilisateur ne sont enregistrées et traitées par le "
 "Régulateur concerné qu'aux seules fins de la gestion des procédures qui "
 "relèvent de ce dernier. Le traitement de données est effectué dans le cadre "
@@ -1016,8 +1015,8 @@ msgid ""
 "href=\"mailto:dpo@cssf.lu\">dpo@cssf.lu</a>."
 msgstr ""
 "En ce qui concerne la CSSF, les personnes concernées peuvent faire valoir "
-"leurs droits en contactant le délégué à la protection des données de la "
-"CSSF : <a href=\"mailto:dpo@cssf.lu\">dpo@cssf.lu</a>."
+"leurs droits en contactant le délégué à la protection des données de la CSSF "
+": <a href=\"mailto:dpo@cssf.lu\">dpo@cssf.lu</a>."
 
 #: theme/templates/home/privacy_policy.html:265
 msgid ""
@@ -1026,8 +1025,8 @@ msgid ""
 "href=\"mailto:info@cgpd.etat.lu\">info@cgpd.etat.lu</a>."
 msgstr ""
 "En ce qui concerne l’HCPN, les personnes concernées peuvent faire valoir "
-"leurs droits en contactant le délégué à la protection des données de "
-"l’HCPN : <a href=\"mailto:info@cgpd.etat.lu\">info@cgpd.etat.lu</a>."
+"leurs droits en contactant le délégué à la protection des données de l’HCPN "
+": <a href=\"mailto:info@cgpd.etat.lu\">info@cgpd.etat.lu</a>."
 
 #: theme/templates/home/privacy_policy.html:271
 msgid ""
@@ -1036,8 +1035,8 @@ msgid ""
 "href=\"mailto:dpo@cnpd.lu\">dpo@cnpd.lu</a>."
 msgstr ""
 "En ce qui concerne la CNPD, les personnes concernées peuvent faire valoir "
-"leurs droits en contactant le délégué à la protection des données de la "
-"CNPD : <a href=\"mailto:dpo@cnpd.lu\">dpo@cnpd.lu</a>."
+"leurs droits en contactant le délégué à la protection des données de la CNPD "
+": <a href=\"mailto:dpo@cnpd.lu\">dpo@cnpd.lu</a>."
 
 #: theme/templates/home/privacy_policy.html:279
 msgid "Complaints"
@@ -1292,8 +1291,7 @@ msgstr "« ILR » : signifie l’Institut Luxembourgeois de Régulation."
 
 #: theme/templates/home/terms.html:175
 msgid "\"CSSF\": means the Commission de Surveillance du Secteur Financier."
-msgstr ""
-"« CSSF » : signifie la Commission de Surveillance du Secteur Financier."
+msgstr "« CSSF » : signifie la Commission de Surveillance du Secteur Financier."
 
 #: theme/templates/home/terms.html:180
 msgid ""
@@ -1844,10 +1842,10 @@ msgid ""
 msgstr ""
 "En cas d’indisponibilité de SERIMA ou de tout dysfonctionnement, "
 "l’Utilisateur peut s’adresser à l’ILR par le biais des adresses "
-"électroniques dédiées : <a "
-"href=\"mailto:incident_notification@ilr.lu\">incident_notification@ilr.lu</"
-"a> pour tout élément en lien avec le Module de notification d’incidents et "
-"<a href=\"mailto:serima@ilr.lu\">serima@ilr.lu</a> pour tout autre Module."
+"électroniques dédiées : <a href=\"mailto:incident_notification@ilr.lu\">"
+"incident_notification@ilr.lu</a> pour tout élément en lien avec le Module de "
+"notification d’incidents et <a href=\"mailto:serima@ilr.lu\">serima@ilr.lu</"
+"a> pour tout autre Module."
 
 #: theme/templates/home/terms.html:574
 msgid ""
@@ -1945,8 +1943,8 @@ msgid ""
 "rel=\"noopener noreferrer\">GDPR</a>."
 msgstr ""
 "Les données à caractère personnel sont traitées en conformité avec le <a "
-"href=\"https://eur-lex.europa.eu/legal-content/FR/TXT/?"
-"uri=CELEX:32016R0679\" target=\"_blank\" rel=\"noopener noreferrer\">RGPD</"
+"href=\"https://eur-lex.europa.eu/legal-content/FR/TXT/"
+"?uri=CELEX:32016R0679\" target=\"_blank\" rel=\"noopener noreferrer\">RGPD</"
 "a>."
 
 #: theme/templates/home/terms.html:651
@@ -2659,8 +2657,7 @@ msgstr "Clé API créée"
 
 #: theme/templates/modals/create_api_key.html:21
 msgid "Copy this key now. It will not be shown again."
-msgstr ""
-"Copiez cette clé dès maintenant. Elle ne s'affichera plus par la suite."
+msgstr "Copiez cette clé dès maintenant. Elle ne s'affichera plus par la suite."
 
 #: theme/templates/modals/create_api_key.html:24
 msgid "API key"
@@ -3177,8 +3174,7 @@ msgstr "Réinitialisation du mot de passe terminée"
 
 #: theme/templates/registration/password_reset_complete.html:15
 msgid "Your password has been set. You may log in now."
-msgstr ""
-"Votre mot de passe a été défini. Vous pouvez maintenant vous connecter."
+msgstr "Votre mot de passe a été défini. Vous pouvez maintenant vous connecter."
 
 #: theme/templates/registration/password_reset_complete.html:18
 msgid "Log in"
@@ -3525,8 +3521,8 @@ msgid ""
 "The operator submitted a newer version of this declaration on "
 "%(submit_date)s. This version can no longer be reviewed."
 msgstr ""
-"L'opérateur a soumis une version plus récente de cette déclaration le "
-"%(submit_date)s. Cette version ne peut plus faire l'objet d'une revue."
+"L'opérateur a soumis une version plus récente de cette déclaration le %"
+"(submit_date)s. Cette version ne peut plus faire l'objet d'une revue."
 
 #: theme/templates/security_objectives/declaration.html:23
 msgid "Open the newer version"

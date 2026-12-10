@@ -54,6 +54,16 @@
          title="{% translate 'Edit' %}">
       </i>
     </a>
+  {% elif not standard.is_review_sent %}
+    <!-- Under review: read-only until the regulator sends the review (#932) -->
+    <a class="btn border-0 p-0 text-dark spinner-trigger view_so_declaration"
+       href="{% url 'so_declaration' %}?id={{ standard.public_id }}">
+      <i class="custom-icon-edit h4"
+         data-bs-placement="top"
+         data-bs-toggle="tooltip"
+         title="{% translate 'View' %}">
+      </i>
+    </a>
   {% else %}
     <button class="btn border-0 p-0 update_so_declaration"
             data-declaration-url="{% url 'so_declaration' %}?id={{ standard.public_id }}"
