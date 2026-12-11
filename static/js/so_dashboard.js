@@ -96,6 +96,12 @@ $(document).ready(function () {
     let $this = $(this);
     let modalDeleteForm = $("#modal-delete-declaration-form");
     modalDeleteForm.attr('action', $this.data('delete-url'));
+    let hasPreviousVersion = $this.data('has-previous-version') === true;
+    let hasOperatorDraft = $this.data('has-operator-draft') === true;
+    $("#delete-declaration-latest-version").toggleClass("d-none", !hasPreviousVersion);
+    $("#delete-declaration-only-version").toggleClass("d-none", hasPreviousVersion || hasOperatorDraft);
+    $("#delete-declaration-only-submitted-version").toggleClass("d-none", hasPreviousVersion || !hasOperatorDraft);
+    $("#delete-declaration-operator-draft").toggleClass("d-none", !hasOperatorDraft);
   });
 
   $(document).on("click", ".update_so_declaration", function () {

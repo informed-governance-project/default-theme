@@ -15,9 +15,23 @@
     <form id="modal-delete-declaration-form" method="post" action="#">
       {% csrf_token %}
       <div class="modal-body">
-        <div>
-          {% translate "Are you sure you want to delete the security objectives statement?" %}
+        <p id="delete-declaration-latest-version" class="d-none">
+          {% translate "Only the latest version of this declaration will be deleted. The previous version will become the current one again and will be listed instead." %}
+        </p>
+        <p id="delete-declaration-only-version">
+          {% translate "This declaration has no other version: it will be deleted permanently, for the operator and the regulator." %}
+        </p>
+        <p id="delete-declaration-only-submitted-version" class="d-none">
+          {% translate "This is the only submitted version of this declaration: it will no longer be listed until the operator submits their update." %}
+        </p>
+        <div id="delete-declaration-operator-draft"
+             class="alert alert-warning d-none"
+             role="alert">
+          {% translate "The operator is preparing an update of this declaration, based on this version. Their update will be kept, with the answers of the deleted version, and they can still submit it." %}
         </div>
+        <p class="mb-0">
+          {% translate "Are you sure you want to delete the security objectives statement?" %}
+        </p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">

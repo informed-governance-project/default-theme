@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:44+0100\n"
+"POT-Creation-Date: 2026-12-11 12:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,7 +109,7 @@ msgstr ""
 #: theme/templates/admin/import_export_extensions/celery_import_results.html:53
 #: theme/templates/incidents/declaration.html:314
 #: theme/templates/operator/so_dashboard.html:21
-#: theme/templates/security_objectives/declaration.html:196
+#: theme/templates/security_objectives/declaration.html:185
 msgid "Submit"
 msgstr ""
 
@@ -148,12 +148,12 @@ msgstr ""
 #: theme/templates/modals/delete_incident.html:26
 #: theme/templates/modals/delete_report_project.html:24
 #: theme/templates/modals/delete_report_recommendation.html:22
-#: theme/templates/modals/delete_so_declaration.html:24
+#: theme/templates/modals/delete_so_declaration.html:38
 #: theme/templates/modals/export_incidents.html:51
 #: theme/templates/modals/export_security_objectives.html:37
 #: theme/templates/modals/revoke_api_key.html:28
 #: theme/templates/reporting/add_recommendations.html:34
-#: theme/templates/reporting/project_dashboard.html:334
+#: theme/templates/reporting/project_dashboard.html:327
 msgid "Cancel"
 msgstr ""
 
@@ -202,7 +202,6 @@ msgstr ""
 #: theme/templates/modals/delete_so_declaration.html:12
 #: theme/templates/modals/export_incidents.html:22
 #: theme/templates/modals/export_security_objectives.html:17
-#: theme/templates/modals/import_so_declaration.html:16
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:11
 #: theme/templates/modals/previous_answer.html:11
 #: theme/templates/modals/report_versions.html:12
@@ -224,9 +223,9 @@ msgstr ""
 #: theme/templates/parts/messages.html:17
 #: theme/templates/reporting/add_recommendations.html:65
 #: theme/templates/reporting/dashboard.html:327
-#: theme/templates/reporting/project_dashboard.html:360
-#: theme/templates/security_objectives/declaration.html:204
-#: theme/templates/security_objectives/declaration.html:630
+#: theme/templates/reporting/project_dashboard.html:353
+#: theme/templates/security_objectives/declaration.html:193
+#: theme/templates/security_objectives/declaration.html:619
 #: theme/templates/security_objectives/so_dashboard_base.html:436
 msgid "Close"
 msgstr ""
@@ -469,7 +468,7 @@ msgstr ""
 #: theme/templates/modals/review_comment_report.html:31
 #: theme/templates/modals/review_comment_so_declaration.html:42
 #: theme/templates/regulator/so_dashboard.html:19
-#: theme/templates/security_objectives/declaration.html:182
+#: theme/templates/security_objectives/declaration.html:171
 msgid "Send"
 msgstr ""
 
@@ -1578,7 +1577,7 @@ msgstr ""
 #: theme/templates/modals/create_report_project.html:80
 #: theme/templates/modals/export_incidents.html:54
 #: theme/templates/modals/export_security_objectives.html:40
-#: theme/templates/security_objectives/base.html:40
+#: theme/templates/security_objectives/base.html:34
 msgid "Export"
 msgstr ""
 
@@ -1658,7 +1657,7 @@ msgstr ""
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:17
 #: theme/templates/modals/so_dashboard_hide_columns.html:17
 #: theme/templates/report/security_objectives/cover.html:53
-#: theme/templates/security_objectives/declaration.html:40
+#: theme/templates/security_objectives/declaration.html:29
 #: theme/templates/security_objectives/so_dashboard_base.html:102
 msgid "Last update"
 msgstr ""
@@ -1678,7 +1677,7 @@ msgstr ""
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:30
 #: theme/templates/report/incidents/cover.html:19
 #: theme/templates/report/incidents/details.html:11
-#: theme/templates/security_objectives/declaration.html:62
+#: theme/templates/security_objectives/declaration.html:51
 msgid "Reference"
 msgstr ""
 
@@ -1686,7 +1685,7 @@ msgstr ""
 #: theme/templates/modals/so_dashboard_hide_columns.html:22
 #: theme/templates/parts/api_keys_table.html:17
 #: theme/templates/reporting/project_dashboard.html:98
-#: theme/templates/security_objectives/declaration.html:67
+#: theme/templates/security_objectives/declaration.html:56
 #: theme/templates/security_objectives/so_dashboard_base.html:144
 msgid "Company"
 msgstr ""
@@ -1712,8 +1711,8 @@ msgid "Next"
 msgstr ""
 
 #: theme/templates/incidents/declaration.html:337
-#: theme/templates/security_objectives/declaration.html:522
-#: theme/templates/security_objectives/declaration.html:592
+#: theme/templates/security_objectives/declaration.html:511
+#: theme/templates/security_objectives/declaration.html:581
 msgid "View previous version"
 msgstr ""
 
@@ -1741,7 +1740,7 @@ msgstr ""
 #: theme/templates/reporting/dashboard.html:35
 #: theme/templates/reporting/dashboard.html:322
 #: theme/templates/reporting/project_dashboard.html:65
-#: theme/templates/reporting/project_dashboard.html:355
+#: theme/templates/reporting/project_dashboard.html:348
 #: theme/templates/security_objectives/so_dashboard_base.html:37
 #: theme/templates/security_objectives/so_dashboard_base.html:431
 msgid "Filter"
@@ -1759,13 +1758,13 @@ msgstr ""
 #: theme/templates/incidents/incidents_base.html:63
 #: theme/templates/reporting/dashboard.html:54
 #: theme/templates/reporting/project_dashboard.html:84
-#: theme/templates/security_objectives/declaration.html:330
+#: theme/templates/security_objectives/declaration.html:319
 #: theme/templates/security_objectives/so_dashboard_base.html:60
 msgid "Icon Guide"
 msgstr ""
 
 #: theme/templates/incidents/incidents_base.html:76
-#: theme/templates/security_objectives/declaration.html:343
+#: theme/templates/security_objectives/declaration.html:332
 #: theme/templates/security_objectives/so_dashboard_base.html:74
 msgid "Legend"
 msgstr ""
@@ -1787,13 +1786,13 @@ msgid "Closed"
 msgstr ""
 
 #: theme/templates/incidents/incidents_base.html:96
-#: theme/templates/operator/so_dashboard.html:150
+#: theme/templates/operator/so_dashboard.html:161
 msgid "Unsubmitted"
 msgstr ""
 
 #: theme/templates/incidents/incidents_base.html:100
-#: theme/templates/operator/so_dashboard.html:138
-#: theme/templates/regulator/so_dashboard.html:128
+#: theme/templates/operator/so_dashboard.html:149
+#: theme/templates/regulator/so_dashboard.html:132
 msgid "Under review"
 msgstr ""
 
@@ -1806,15 +1805,15 @@ msgid "Late submission"
 msgstr ""
 
 #: theme/templates/incidents/incidents_base.html:112
-#: theme/templates/operator/so_dashboard.html:144
-#: theme/templates/regulator/so_dashboard.html:134
-#: theme/templates/security_objectives/declaration.html:381
+#: theme/templates/operator/so_dashboard.html:155
+#: theme/templates/regulator/so_dashboard.html:138
+#: theme/templates/security_objectives/declaration.html:370
 msgid "Revision required"
 msgstr ""
 
 #: theme/templates/incidents/incidents_base.html:116
-#: theme/templates/operator/so_dashboard.html:132
-#: theme/templates/regulator/so_dashboard.html:116
+#: theme/templates/operator/so_dashboard.html:143
+#: theme/templates/regulator/so_dashboard.html:120
 msgid "Passed"
 msgstr ""
 
@@ -2002,7 +2001,7 @@ msgstr ""
 #: theme/templates/incidents/incidents_base.html:734
 #: theme/templates/reporting/add_recommendations.html:80
 #: theme/templates/reporting/dashboard.html:344
-#: theme/templates/reporting/project_dashboard.html:374
+#: theme/templates/reporting/project_dashboard.html:367
 #: theme/templates/security_objectives/so_dashboard_base.html:456
 msgid "Reset"
 msgstr ""
@@ -2010,7 +2009,7 @@ msgstr ""
 #: theme/templates/incidents/incidents_base.html:737
 #: theme/templates/reporting/add_recommendations.html:83
 #: theme/templates/reporting/dashboard.html:347
-#: theme/templates/reporting/project_dashboard.html:377
+#: theme/templates/reporting/project_dashboard.html:370
 #: theme/templates/security_objectives/so_dashboard_base.html:459
 msgid "Search"
 msgstr ""
@@ -2156,8 +2155,8 @@ msgstr ""
 
 #: theme/templates/modals/copy_so_declaration.html:34
 #: theme/templates/modals/create_report_project.html:98
-#: theme/templates/operator/so_dashboard.html:98
-#: theme/templates/operator/so_dashboard.html:170
+#: theme/templates/operator/so_dashboard.html:108
+#: theme/templates/operator/so_dashboard.html:181
 #: theme/templates/reporting/dashboard.html:269
 msgid "Duplicate"
 msgstr ""
@@ -2210,12 +2209,12 @@ msgid "Duplicate project"
 msgstr ""
 
 #: theme/templates/modals/create_report_project.html:14
-#: theme/templates/reporting/project_dashboard.html:327
+#: theme/templates/reporting/project_dashboard.html:320
 msgid "Edit project"
 msgstr ""
 
 #: theme/templates/modals/create_report_project.html:16
-#: theme/templates/reporting/base.html:34
+#: theme/templates/reporting/base.html:28
 msgid "New project"
 msgstr ""
 
@@ -2239,13 +2238,13 @@ msgstr ""
 #: theme/templates/modals/delete_incident.html:29
 #: theme/templates/modals/delete_report_project.html:27
 #: theme/templates/modals/delete_report_recommendation.html:28
-#: theme/templates/modals/delete_so_declaration.html:27
+#: theme/templates/modals/delete_so_declaration.html:41
 #: theme/templates/operator/incidents.html:117
 #: theme/templates/operator/incidents.html:120
-#: theme/templates/operator/so_dashboard.html:121
-#: theme/templates/operator/so_dashboard.html:176
-#: theme/templates/regulator/so_dashboard.html:105
-#: theme/templates/regulator/so_dashboard.html:160
+#: theme/templates/operator/so_dashboard.html:132
+#: theme/templates/operator/so_dashboard.html:187
+#: theme/templates/regulator/so_dashboard.html:108
+#: theme/templates/regulator/so_dashboard.html:164
 #: theme/templates/reporting/dashboard.html:290
 #: theme/templates/reporting/recommendations.html:78
 msgid "Delete"
@@ -2272,6 +2271,31 @@ msgid "Confirm Deletion of Security Objectives Statement"
 msgstr ""
 
 #: theme/templates/modals/delete_so_declaration.html:19
+msgid ""
+"Only the latest version of this declaration will be deleted. The previous "
+"version will become the current one again and will be listed instead."
+msgstr ""
+
+#: theme/templates/modals/delete_so_declaration.html:22
+msgid ""
+"This declaration has no other version: it will be deleted permanently, for "
+"the operator and the regulator."
+msgstr ""
+
+#: theme/templates/modals/delete_so_declaration.html:25
+msgid ""
+"This is the only submitted version of this declaration: it will no longer be "
+"listed until the operator submits their update."
+msgstr ""
+
+#: theme/templates/modals/delete_so_declaration.html:30
+msgid ""
+"The operator is preparing an update of this declaration, based on this "
+"version. Their update will be kept, with the answers of the deleted version, "
+"and they can still submit it."
+msgstr ""
+
+#: theme/templates/modals/delete_so_declaration.html:33
 msgid "Are you sure you want to delete the security objectives statement?"
 msgstr ""
 
@@ -2281,16 +2305,6 @@ msgstr ""
 
 #: theme/templates/modals/export_security_objectives.html:12
 msgid "Export security objectives"
-msgstr ""
-
-#: theme/templates/modals/import_so_declaration.html:11
-msgid "Import Security Objectives Statement"
-msgstr ""
-
-#: theme/templates/modals/import_so_declaration.html:39
-#: theme/templates/modals/risk_analysis_import.html:38
-#: theme/templates/security_objectives/base.html:33
-msgid "Import"
 msgstr ""
 
 #: theme/templates/modals/incidents_dashboard_hide_columns.html:6
@@ -2339,16 +2353,16 @@ msgstr ""
 #: theme/templates/operator/incidents.html:61
 #: theme/templates/operator/incidents.html:64
 #: theme/templates/operator/incidents.html:70
-#: theme/templates/operator/so_dashboard.html:78
+#: theme/templates/operator/so_dashboard.html:88
 #: theme/templates/regulator/so_dashboard.html:68
 #: theme/templates/regulator/so_dashboard.html:79
-#: theme/templates/security_objectives/declaration.html:130
+#: theme/templates/security_objectives/declaration.html:119
 msgid "Review comment"
 msgstr ""
 
 #: theme/templates/modals/review_comment_so_declaration.html:8
 #: theme/templates/modals/workflow_comment.html:14
-#: theme/templates/operator/so_dashboard.html:65
+#: theme/templates/operator/so_dashboard.html:75
 #: theme/templates/regulator/so_dashboard.html:56
 msgid "Review"
 msgstr ""
@@ -2375,15 +2389,19 @@ msgstr ""
 msgid "Import risk analysis"
 msgstr ""
 
+#: theme/templates/modals/risk_analysis_import.html:38
+msgid "Import"
+msgstr ""
+
 #: theme/templates/modals/so_contacts.html:8
-#: theme/templates/security_objectives/declaration.html:58
+#: theme/templates/security_objectives/declaration.html:47
 msgid "Profile"
 msgstr ""
 
 #: theme/templates/modals/so_dashboard_hide_columns.html:18
 #: theme/templates/modals/so_versions.html:21
 #: theme/templates/report/security_objectives/cover.html:59
-#: theme/templates/security_objectives/declaration.html:32
+#: theme/templates/security_objectives/declaration.html:21
 #: theme/templates/security_objectives/so_dashboard_base.html:110
 msgid "Submission date"
 msgstr ""
@@ -2396,7 +2414,7 @@ msgstr ""
 
 #: theme/templates/modals/so_dashboard_hide_columns.html:20
 #: theme/templates/report/security_objectives/cover.html:35
-#: theme/templates/security_objectives/declaration.html:72
+#: theme/templates/security_objectives/declaration.html:61
 #: theme/templates/security_objectives/so_dashboard_base.html:126
 msgid "Evaluation Framework"
 msgstr ""
@@ -2422,6 +2440,7 @@ msgid "What do you want to do ?"
 msgstr ""
 
 #: theme/templates/modals/update_so_declaration.html:25
+#: theme/templates/operator/so_dashboard.html:64
 msgid "View"
 msgstr ""
 
@@ -2438,19 +2457,19 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: theme/templates/operator/so_dashboard.html:107
+#: theme/templates/operator/so_dashboard.html:117
 #: theme/templates/regulator/so_dashboard.html:94
 #: theme/templates/reporting/dashboard.html:248
 msgid "Download"
 msgstr ""
 
-#: theme/templates/operator/so_dashboard.html:158
-#: theme/templates/regulator/so_dashboard.html:148
+#: theme/templates/operator/so_dashboard.html:169
+#: theme/templates/regulator/so_dashboard.html:152
 msgid "Versioning"
 msgstr ""
 
-#: theme/templates/operator/so_dashboard.html:164
-#: theme/templates/regulator/so_dashboard.html:154
+#: theme/templates/operator/so_dashboard.html:175
+#: theme/templates/regulator/so_dashboard.html:158
 msgid "Editing"
 msgstr ""
 
@@ -2765,19 +2784,19 @@ msgstr ""
 msgid "Email address"
 msgstr ""
 
-#: theme/templates/regulator/so_dashboard.html:122
+#: theme/templates/regulator/so_dashboard.html:126
 msgid "Passed and sent"
 msgstr ""
 
-#: theme/templates/regulator/so_dashboard.html:140
+#: theme/templates/regulator/so_dashboard.html:144
 msgid "Revision required and sent"
 msgstr ""
 
 #: theme/templates/report/base/toc.html:3
 #: theme/templates/report/security_objectives/toc.html:3
-#: theme/templates/security_objectives/declaration.html:312
-#: theme/templates/security_objectives/declaration.html:316
-#: theme/templates/security_objectives/declaration.html:619
+#: theme/templates/security_objectives/declaration.html:301
+#: theme/templates/security_objectives/declaration.html:305
+#: theme/templates/security_objectives/declaration.html:608
 msgid "Table of contents"
 msgstr ""
 
@@ -2869,28 +2888,28 @@ msgid "Review status"
 msgstr ""
 
 #: theme/templates/report/security_objectives/declaration.html:19
-#: theme/templates/security_objectives/declaration.html:426
+#: theme/templates/security_objectives/declaration.html:415
 #, python-format
 msgid "Objective %(position)s of %(total)s in this domain"
 msgstr ""
 
 #: theme/templates/report/security_objectives/declaration.html:44
-#: theme/templates/security_objectives/declaration.html:365
+#: theme/templates/security_objectives/declaration.html:354
 msgid "Not reviewed"
 msgstr ""
 
 #: theme/templates/report/security_objectives/declaration.html:68
-#: theme/templates/security_objectives/declaration.html:462
+#: theme/templates/security_objectives/declaration.html:451
 msgid "Table of"
 msgstr ""
 
 #: theme/templates/report/security_objectives/declaration.html:159
-#: theme/templates/security_objectives/declaration.html:573
+#: theme/templates/security_objectives/declaration.html:562
 msgid "No security measures data available."
 msgstr ""
 
 #: theme/templates/report/security_objectives/declaration.html:184
-#: theme/templates/security_objectives/declaration.html:604
+#: theme/templates/security_objectives/declaration.html:593
 msgid "No security objectives data available."
 msgstr ""
 
@@ -2918,10 +2937,6 @@ msgstr ""
 #: theme/templates/security_objectives/base.html:26
 #: theme/templates/security_objectives/so_dashboard_base.html:21
 msgid "Dashboard"
-msgstr ""
-
-#: theme/templates/reporting/base.html:28
-msgid "Import security objectives"
 msgstr ""
 
 #: theme/templates/reporting/dashboard.html:34
@@ -2954,19 +2969,19 @@ msgstr ""
 msgid "Governance report"
 msgstr ""
 
-#: theme/templates/reporting/project_dashboard.html:257
-#: theme/templates/reporting/project_dashboard.html:285
-#: theme/templates/reporting/project_dashboard.html:305
+#: theme/templates/reporting/project_dashboard.html:250
+#: theme/templates/reporting/project_dashboard.html:278
+#: theme/templates/reporting/project_dashboard.html:298
 msgid "Deselect all"
 msgstr ""
 
-#: theme/templates/reporting/project_dashboard.html:259
-#: theme/templates/reporting/project_dashboard.html:287
-#: theme/templates/reporting/project_dashboard.html:307
+#: theme/templates/reporting/project_dashboard.html:252
+#: theme/templates/reporting/project_dashboard.html:280
+#: theme/templates/reporting/project_dashboard.html:300
 msgid "Select all"
 msgstr ""
 
-#: theme/templates/reporting/project_dashboard.html:340
+#: theme/templates/reporting/project_dashboard.html:333
 msgid "Generate report(s)"
 msgstr ""
 
@@ -2986,76 +3001,65 @@ msgstr ""
 msgid "Copy from last year"
 msgstr ""
 
-#: theme/templates/security_objectives/base.html:48
+#: theme/templates/security_objectives/base.html:42
 msgid "New assessment"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:21
-#, python-format
-msgid ""
-"The operator submitted a newer version of this declaration on "
-"%(submit_date)s. This version can no longer be reviewed."
-msgstr ""
-
-#: theme/templates/security_objectives/declaration.html:23
-msgid "Open the newer version"
-msgstr ""
-
-#: theme/templates/security_objectives/declaration.html:242
+#: theme/templates/security_objectives/declaration.html:231
 msgid "Security objectives"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:251
+#: theme/templates/security_objectives/declaration.html:240
 #, python-format
 msgid "%(total)s Objective · %(first)s to %(last)s"
 msgid_plural "%(total)s Objectives · %(first)s to %(last)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: theme/templates/security_objectives/declaration.html:268
+#: theme/templates/security_objectives/declaration.html:257
 msgid "Previous objectives"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:276
+#: theme/templates/security_objectives/declaration.html:265
 msgid "Next objectives"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:351
+#: theme/templates/security_objectives/declaration.html:340
 msgid "Not filled"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:358
+#: theme/templates/security_objectives/declaration.html:347
 msgid "Partially filled"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:372
+#: theme/templates/security_objectives/declaration.html:361
 msgid "Fully filled"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:374
+#: theme/templates/security_objectives/declaration.html:363
 msgid "Review passed"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:623
+#: theme/templates/security_objectives/declaration.html:612
 #, python-format
 msgid "%(counter)s objective"
 msgid_plural "%(counter)s objectives"
 msgstr[0] ""
 msgstr[1] ""
 
-#: theme/templates/security_objectives/declaration.html:624
+#: theme/templates/security_objectives/declaration.html:613
 #, python-format
 msgid "%(counter)s domain"
 msgid_plural "%(counter)s domains"
 msgstr[0] ""
 msgstr[1] ""
 
-#: theme/templates/security_objectives/declaration.html:641
-#: theme/templates/security_objectives/declaration.html:643
+#: theme/templates/security_objectives/declaration.html:630
+#: theme/templates/security_objectives/declaration.html:632
 msgid "Expand all"
 msgstr ""
 
-#: theme/templates/security_objectives/declaration.html:642
+#: theme/templates/security_objectives/declaration.html:631
 msgid "Collapse all"
 msgstr ""
 
