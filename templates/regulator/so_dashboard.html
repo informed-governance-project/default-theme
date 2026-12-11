@@ -94,17 +94,21 @@
        title="{% translate 'Download' %}">
     </i>
   </a>
-  <!-- Delete -->
-  <button class="btn border-0 p-0 delete_so_declaration"
-          data-delete-url="{% url 'delete_so_declaration' standard.public_id %}"
-          data-bs-toggle="modal"
-          data-bs-target="#delete_so_declaration">
-    <i class="custom-icon-trash h4"
-       data-bs-placement="top"
-       data-bs-toggle="tooltip"
-       title="{% translate 'Delete' %}">
-    </i>
-  </button>
+  {% if can_delete_declarations %}
+    <!-- Delete -->
+    <button class="btn border-0 p-0 delete_so_declaration"
+            data-delete-url="{% url 'delete_so_declaration' standard.public_id %}"
+            data-has-previous-version="{{ standard.has_previous_version|yesno:'true,false' }}"
+            data-has-operator-draft="{{ standard.has_operator_draft|yesno:'true,false' }}"
+            data-bs-toggle="modal"
+            data-bs-target="#delete_so_declaration">
+      <i class="custom-icon-trash h4"
+         data-bs-placement="top"
+         data-bs-toggle="tooltip"
+         title="{% translate 'Delete' %}">
+      </i>
+    </button>
+  {% endif %}
 {% endblock %}
 {% block content_table_legend %}
   <div class="vstack gap-xl-3">
