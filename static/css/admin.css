@@ -557,6 +557,28 @@ div:has(> #header-inner) {
     margin-top: 1.5rem;
 }
 
+/* Terms acceptance asked of PlatformAdmin users (templates/modals/accept_terms.html). */
+.accept-terms-dialog {
+    width: 100%;
+}
+
+.accept-terms-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.accept-terms-check input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-primary-600);
+}
+
+.accept-terms-check a {
+    color: var(--color-primary-600);
+    text-decoration: underline;
+}
+
 
 /* Buttons that post through the confirmation dialog (custom_change_user_list.html), in the list
    toolbar beside its Filters button. */
@@ -1145,4 +1167,40 @@ table:is(.import-preview-table, .import-preview) > thead th {
 .admin-user-menu-identity span {
     color: var(--color-base-500);
     font-size: 0.75rem;
+}
+
+/* Cookie notice of the admin console (templates/cookiebanner/admin.html), as wide as the public
+   site's modal-lg. */
+.cookiebanner-dialog {
+    width: 100%;
+    max-width: 50rem;
+}
+
+.cookiebanner-dialog p + details {
+    margin-top: 0.5rem;
+}
+
+.cookiebanner-dialog summary {
+    width: fit-content;
+    color: var(--color-primary-600);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cookiebanner-dialog table {
+    margin-top: 0.5rem;
+    color: var(--color-base-500);
+    font-size: 0.8125rem;
+    font-style: italic;
+}
+
+.cookiebanner-dialog th {
+    font-style: normal;
+    text-align: left;
+}
+
+.cookiebanner-dialog th,
+.cookiebanner-dialog td {
+    padding: 3px 4px;
+    vertical-align: top;
 }
