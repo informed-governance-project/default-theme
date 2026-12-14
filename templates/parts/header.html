@@ -16,10 +16,13 @@
            class="d-inline-block align-text-top">
     </a>
     {% if user.is_authenticated %}
-      <div class="vr {% if request.path == '/' %}d-none{% endif %}">
+      <div class="vr
+                  {% if request.path == '/' or is_only_admin %}
+                    d-none
+                  {% endif %}">
       </div>
       <ul class="navbar-nav">
-        {% if request.path != '/' %}
+        {% if request.path != '/' and not is_only_admin %}
           {% if user_modules|length > 1 %}
             <div class="dropdown">
               <button id="module_selector"
@@ -53,7 +56,10 @@
           {% endif %}
         {% endif %}
       </ul>
-      <div class="vr {% if request.path == '/' %}d-none{% endif %}">
+      <div class="vr
+                  {% if request.path == '/' or is_only_admin %}
+                    d-none
+                  {% endif %}">
       </div>
     {% endif %}
     <!-- Responsive Menu Button -->

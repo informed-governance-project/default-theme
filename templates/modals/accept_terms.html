@@ -1,7 +1,15 @@
 {% extends template_header|default:"home/base.html" %}
-{% load django_bootstrap5 %}
 {% load i18n %}
 {% load static %}
+{% comment %}
+  PlatformAdmin users get the Unfold admin layout, which loads neither Bootstrap's CSS nor its
+  JavaScript: they see the console's native .admin-dialog instead of the Bootstrap modal.
+  Each layout loads the script through its own block; the other block is ignored.
+{% endcomment %}
+{% block extrahead %}
+  {{ block.super }}
+  <script src='{% static "js/accept_terms.js" %}'></script>
+{% endblock %}
 {% block bootstrap5_extra_script %}
   <script src='{% static "js/accept_terms.js" %}'></script>
 {% endblock %}
@@ -9,66 +17,78 @@
   {% translate "Terms of Service" %}
 {% endblock %}
 {% block content %}
-  <div class="modal"
-       id="termsModal"
-       data-bs-backdrop="static"
-       data-bs-keyboard="false"
-       tabindex="-1"
-       aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header bg-primary text-white px-4 small">
-          {% if is_only_admin %}
-            <h1>
-              {% translate "Terms of Service" %}
-            </h1>
-          {% else %}
-            <h5 class="modal-title">
-              {% translate "Terms of Service" %}
-            </h5>
-          {% endif %}
-          <button type="button"
-                  class="btn-close
-                         {% if is_only_admin %}
-                           hidden
-                         {% endif %}
-                         btn-close-white"
-                  data-bs-dismiss="modal"
-                  aria-label="{% translate 'Close' %}">
+  {% if is_only_admin %}
+    <dialog id="termsModal"
+            class="admin-dialog accept-terms-dialog"
+            aria-labelledby="termsModalTitle">
+      <form action="" method="post">
+        {% csrf_token %}
+        <h2 id="termsModalTitle">
+          {% translate "Terms of Service" %}
+        </h2>
+        <div class="accept-terms-check">
+          <input class="accept-tos-input"
+                 type="checkbox"
+                 id="{{ form.accept.id_for_label }}"
+                 name="{{ form.accept.name }}">
+          <label for="{{ form.accept.id_for_label }}">
+            {{ form.accept.label }}
+            <a href="{% url 'terms' %}">{% translate "Terms of Service" %}</a>
+          </label>
+        </div>
+        <div class="admin-dialog-buttons">
+          <button type="submit" class="admin-button admin-button--primary">
+            {% translate "Continue" %}
           </button>
         </div>
-        <form action="" method="post">
-          <div class="modal-body py-4 px-5">
-            {% csrf_token %}
-            <div class="form-check">
-              <input class="accept-tos-input form-check-input
-                            {% if is_only_admin %}
-                              input
-                            {% endif %}"
-                     type="checkbox"
-                     id="{{ form.accept.id_for_label }}"
-                     name="{{ form.accept.name }}">
-              <label class="form-check-label" for="{{ form.accept.id_for_label }}">
-                {{ form.accept.label|safe }}
-                <a href="{% if regulator.tos_url %} {{ regulator.tos_url }} {% else %} {% url 'terms' %} {% endif %}"
-                   rel="noopener noreferrer"
-                   target="{% if regulator.tos_url %}
-                             _blank
-                           {% endif %}">{% translate "Terms of Service" %}</a>
-              </label>
-            </div>
-          </div>
-          <div class="modal-footer {% if is_only_admin %}double-padding{% endif %}">
-            <button type="submit"
-                    class="btn btn-primary
-                           {% if is_only_admin %}
-                             button
-                           {% endif %}">
-              {% translate "Continue" %}
+      </form>
+    </dialog>
+  {% else %}
+    <div class="modal"
+         id="termsModal"
+         data-bs-backdrop="static"
+         data-bs-keyboard="false"
+         tabindex="-1"
+         aria-labelledby="termsModalTitle"
+         aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white px-4 small">
+            <h5 class="modal-title" id="termsModalTitle">
+              {% translate "Terms of Service" %}
+            </h5>
+            <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="{% translate 'Close' %}">
             </button>
           </div>
-        </form>
+          <form action="" method="post">
+            <div class="modal-body py-4 px-5">
+              {% csrf_token %}
+              <div class="form-check">
+                <input class="accept-tos-input form-check-input"
+                       type="checkbox"
+                       id="{{ form.accept.id_for_label }}"
+                       name="{{ form.accept.name }}">
+                <label class="form-check-label" for="{{ form.accept.id_for_label }}">
+                  {{ form.accept.label }}
+                  <a href="{% if regulator.tos_url %} {{ regulator.tos_url }} {% else %} {% url 'terms' %} {% endif %}"
+                     rel="noopener noreferrer"
+                     target="{% if regulator.tos_url %}
+                               _blank
+                             {% endif %}">{% translate "Terms of Service" %}</a>
+                </label>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary">
+                {% translate "Continue" %}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
-  </div>
+  {% endif %}
 {% endblock %}

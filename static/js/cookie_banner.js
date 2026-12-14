@@ -1,59 +1,47 @@
+// Shows the cookie notice until it is accepted for the current version, which a platform
+// administrator renews to ask everyone again. The notice is a Bootstrap modal on the public site
+// and a native <dialog> in the admin console, which loads neither Bootstrap nor jQuery.
 document.addEventListener("DOMContentLoaded", function () {
-  let keyValue = document.cookie.match('(^|;) ?cookiebanner=([^;]*)(;|$)');
-  let cookiebannerCookie = keyValue ? decodeURIComponent(keyValue[2]) : null;
-  const cookiebanner_version = JSON.parse($('#cookiebanner_version').text());
+  const banner = document.getElementById("cookiebannerModal");
+  const versionData = document.getElementById("cookiebanner_version");
+  if (!banner || !versionData) return;
+  const version = JSON.parse(versionData.textContent);
 
-  if (cookiebannerCookie && !cookiebanner_version) return;
-  if (cookiebannerCookie && cookiebanner_version){
-    if (cookiebanner_version == 0) return;
-    if (typeof cookiebannerCookie =="string" &&cookiebanner_version == 0) return
-    if (isJson(cookiebannerCookie)) {
-      parsed_cookie = JSON.parse(cookiebannerCookie)
-      if (parsed_cookie.version && parsed_cookie.version == cookiebanner_version) return;
-    }
+  if (isAccepted(version)) return;
+
+  if (banner instanceof HTMLDialogElement) {
+    banner.addEventListener("cancel", function (event) {
+      event.preventDefault();
+    });
+    banner.showModal();
+  } else {
+    new bootstrap.Modal(banner).show();
   }
 
-  $('#cookiebannerModal').modal("show");
-
-  $(".cookiebannerSubmit").click(function (e) {
-    const cookiegroups = JSON.parse(
-      $("#cookiegroups-data").text()
-    );
-
-    let enable_cookies;
-    if (this.name === 'enable_all') {
-      enable_cookies = cookiegroups.map((x) => x.id);
-    } else {
-      let serialized_form = $("#cookiebannerForm").serializeArray();
-      let checked_cookiegroups = serialized_form.map((x) => x.name);
-      enable_cookies = cookiegroups
-        .filter((x) => {
-          return checked_cookiegroups.includes(x.id) ? x : !x.optional;
-        })
-        .map((x) => x.id);
-    }
-
-    let cookieData = {
-      accepted: true,
-      groups: enable_cookies,
-      version: cookiebanner_version ? cookiebanner_version : 0
-    };
-
-    let value = encodeURIComponent(JSON.stringify(cookieData));
-
-        // set the temporal cookie.
-    let max_age = (365 * 24 * 60 * 60);
-    let secure = window.location.hostname === 'localhost' ? "" : "secure";
-    document.cookie = `cookiebanner=${value}; path=/; max-age=${max_age}; ${secure}`;
-    location.reload();
-  })
+  banner.querySelectorAll(".cookiebannerSubmit").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const cookiegroups = JSON.parse(document.getElementById("cookiegroups-data").textContent);
+      const cookieData = {
+        accepted: true,
+        groups: cookiegroups.map((group) => group.id),
+        version: version ? version : 0,
+      };
+      const value = encodeURIComponent(JSON.stringify(cookieData));
+      const maxAge = 365 * 24 * 60 * 60;
+      const secure = window.location.hostname === "localhost" ? "" : "secure";
+      document.cookie = `cookiebanner=${value}; path=/; max-age=${maxAge}; ${secure}`;
+      location.reload();
+    });
+  });
 });
 
-function isJson(str) {
+function isAccepted(version) {
+  const match = document.cookie.match("(^|;) ?cookiebanner=([^;]*)(;|$)");
+  if (!match) return false;
+  if (!version) return true;
   try {
-    JSON.parse(str);
+    return JSON.parse(decodeURIComponent(match[2])).version == version;
   } catch (e) {
     return false;
   }
-  return true;
 }

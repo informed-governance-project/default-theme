@@ -557,6 +557,28 @@ div:has(> #header-inner) {
     margin-top: 1.5rem;
 }
 
+/* Terms acceptance asked of PlatformAdmin users (templates/modals/accept_terms.html). */
+.accept-terms-dialog {
+    width: 100%;
+}
+
+.accept-terms-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.accept-terms-check input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-primary-600);
+}
+
+.accept-terms-check a {
+    color: var(--color-primary-600);
+    text-decoration: underline;
+}
+
 
 /* Buttons that post through the confirmation dialog (custom_change_user_list.html), in the list
    toolbar beside its Filters button. */
@@ -585,15 +607,27 @@ div:has(> #header-inner) {
     display: none;
 }
 
-/* get_fieldsets pairs each of those buttons with the field it acts on in one row, which Unfold
-   stacks: keep the button on the field's line, after it. */
+/* get_fieldsets pairs each of those buttons with the field it acts on in one line, which Unfold
+   stacks: keep the button on the field's line, after it. Unfold 0.112 dropped the wrapper of a
+   line's fields (.field-row), so every field is a sibling in .form-rows: a two-column grid puts
+   each field and the button that follows it on one row, and every other field across both. */
 @media (min-width: 1024px) {
-    .field-row:has(> .field-line .account-actions) {
-        display: flex;
+    .form-rows:has(> .field-line .account-actions) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .field-row > .field-line:has(.account-actions) {
-        flex: 0 0 auto;
+    /* :where() leaves this default below the two rules of the pair. */
+    :where(.form-rows:has(> .field-line .account-actions)) > .field-line {
+        grid-column: 1 / -1;
+    }
+
+    .form-rows > .field-line:has(+ .field-line .account-actions) {
+        grid-column: 1;
+    }
+
+    .form-rows > .field-line:has(.account-actions) {
+        grid-column: 2;
     }
 }
 
@@ -629,28 +663,34 @@ div:has(> #header-inner) {
 }
 
 
-/* Security objectives column settings (fieldset class so-columns): each row holds a column's
-   label and the toggles that govern it. Unfold stacks the fields of a row, which strands Show
+/* Security objectives column settings (fieldset class so-columns): each line holds a column's
+   label and the toggles that govern it. Unfold stacks the fields of a line, which strands Show
    and Mandatory far from their label; three tracks keep each toggle beside it and in one
-   column down the fieldset. A one-field row keeps the full width. */
+   column down the fieldset. Unfold 0.112 dropped the wrapper of a line's fields (.field-row),
+   so the grid is the fieldset's .form-rows, and a label (an editable field-<name>_label, never
+   read-only) starts each line: alone, it keeps the full width. */
 @media (min-width: 1024px) {
-    .so-columns .field-row {
+    .so-columns .form-rows {
         display: grid;
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .so-columns .field-row > .field-line:only-child {
+    .so-columns .form-rows > .field-line[class*="_label"] {
+        grid-column: 1;
+    }
+
+    .so-columns .form-rows > .field-line[class*="_label"]:is(:last-child, :has(+ .field-line[class*="_label"])) {
         grid-column: 1 / -1;
     }
 
-    /* A row with one toggle lets it take both remaining tracks, so the line under the row
+    /* A line with one toggle lets it take both remaining tracks, so the border under the line
        runs the full width. */
-    .so-columns .field-row > .field-line:nth-child(2):last-child {
+    .so-columns .form-rows > .field-line[class*="_label"] + .field-line:is(:last-child, :has(+ .field-line[class*="_label"])) {
         grid-column: 2 / -1;
     }
 
-    /* Unfold gives every label a 14rem box, meant for a field alone on its row. */
-    .so-columns .field-row > .field-line:not(:first-child) [class*="lg:w-56"] {
+    /* Unfold gives every label a 14rem box, meant for a field alone on its line. */
+    .so-columns .form-rows > .field-line:not([class*="_label"]) [class*="lg:w-56"] {
         width: auto;
         min-width: 0;
         margin-inline-end: 12px;
@@ -658,7 +698,7 @@ div:has(> #header-inner) {
 
     /* A frozen toggle (a standard in use) shows a read-only yes/no circle, centred on the line,
        while its label box is a 38px block at the top: centre the label too, so they sit side by side. */
-    .so-columns .field-row > .field-line:not(:first-child):has(.readonly) > div:first-child {
+    .so-columns .form-rows > .field-line:not([class*="_label"]):has(.readonly) > div:first-child {
         align-self: center;
         height: auto;
         /* 20px to the value, as Unfold spaces an editable checkbox from its label. */
@@ -1145,4 +1185,51 @@ table:is(.import-preview-table, .import-preview) > thead th {
 .admin-user-menu-identity span {
     color: var(--color-base-500);
     font-size: 0.75rem;
+}
+
+/* Cookie notice of the admin console (templates/cookiebanner/admin.html), as wide as the public
+   site's modal-lg. */
+.cookiebanner-dialog {
+    width: 100%;
+    max-width: 50rem;
+}
+
+.cookiebanner-dialog p + details {
+    margin-top: 0.5rem;
+}
+
+.cookiebanner-dialog summary {
+    width: fit-content;
+    color: var(--color-primary-600);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cookiebanner-dialog table {
+    margin-top: 0.5rem;
+    color: var(--color-base-500);
+    font-size: 0.8125rem;
+    font-style: italic;
+}
+
+.cookiebanner-dialog th {
+    font-style: normal;
+    text-align: left;
+}
+
+.cookiebanner-dialog th,
+.cookiebanner-dialog td {
+    padding: 3px 4px;
+    vertical-align: top;
+}
+
+/* Sidebar toggle of the header (templates/unfold/helpers/welcomemsg.html), a button since it
+   must be reachable by keyboard: Unfold's preflight leaves it no visible focus. */
+.admin-sidebar-toggle {
+    border-radius: var(--border-radius, 6px);
+}
+
+.admin-sidebar-toggle:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
 }

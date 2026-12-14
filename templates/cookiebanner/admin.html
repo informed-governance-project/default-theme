@@ -1,0 +1,76 @@
+{% load i18n %}
+{{ cb_settings.groups|json_script:"cookiegroups-data" }}
+<dialog id="cookiebannerModal"
+        class="admin-dialog cookiebanner-dialog"
+        aria-labelledby="cookiebannerModalLabel">
+  <h2 id="cookiebannerModalLabel">
+    {{ cb_settings.title }}
+  </h2>
+  {% if cb_settings.header_text %}
+    <p>
+      {{ cb_settings.header_text|safe }}
+    </p>
+  {% endif %}
+  {% for cookiegroup in cb_settings.groups %}
+    <p>
+      {{ cookiegroup.description }}
+    </p>
+    <details>
+      <summary>
+        {% translate "Details" %}
+      </summary>
+      <table>
+        <caption class="sr-only">
+          {% translate "Cookies description" %}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              {% translate "Name" %}
+            </th>
+            <th scope="col">
+              {% translate "Description" %}
+            </th>
+            <th scope="col">
+              {% translate "Content" %}
+            </th>
+            <th scope="col">
+              {% translate "Maximum duration" %}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cookie in cookiegroup.cookies %}
+            <tr>
+              <td>
+                {{ cookie.pattern }}
+              </td>
+              <td>
+                {{ cookie.description }}
+              </td>
+              <td>
+                {{ cookie.content }}
+              </td>
+              <td>
+                {{ cookie.max_age }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+  {% endfor %}
+  {% if cb_settings.footer_text %}
+    <p>
+      {{ cb_settings.footer_text|safe }}
+    </p>
+  {% endif %}
+  <div class="admin-dialog-buttons">
+    <button type="button"
+            name="enable_all"
+            autofocus
+            class="cookiebannerSubmit admin-button admin-button--primary">
+      {% translate "Accept" %}
+    </button>
+  </div>
+</dialog>
