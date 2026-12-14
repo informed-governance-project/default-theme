@@ -43,7 +43,13 @@
       input: wizard.elements.namedItem(element.dataset.srQuestion),
     }));
     const counter = wizard.querySelector("[data-sr-missing-count]");
-    const updateMissing = () => {
+    const repeatGroups = Array.from(wizard.querySelectorAll("[data-sr-repeat-group]"), group => ({
+      counter: group.querySelector("[data-sr-repeat-count]"),
+      entries: Array.from(group.querySelectorAll(":scope > [data-sr-repeat-entry]"), entry =>
+        Array.from(entry.querySelectorAll("[data-sr-question]"))
+      ),
+    }));
+    const updateIndicators = () => {
       let missing = 0;
       questions.forEach(({ element, input }) => {
         const incomplete = element.hasAttribute("data-sr-required")
@@ -54,6 +60,18 @@
       if (counter) {
         counter.hidden = missing === 0;
         counter.querySelector("[data-sr-missing-number]").textContent = missing;
+      }
+      if (repeatGroups.length) {
+        const answers = new FormData(wizard);
+        const answered = element => {
+          const name = element.dataset.srQuestion;
+          return !element.closest("[hidden]") && [...answers.getAll(name), ...answers.getAll(`${name}-comment`)]
+            .some(value => value.trim());
+        };
+        repeatGroups.forEach(({ counter, entries }) => {
+          const count = String(entries.filter(entry => entry.some(answered)).length);
+          if (counter.textContent !== count) counter.textContent = count;
+        });
       }
     };
     questions.forEach(({ element, input }) => {
@@ -90,8 +108,8 @@
         });
       });
     });
-    wizard.addEventListener("input", updateMissing);
-    wizard.addEventListener("change", updateMissing);
-    updateMissing();
+    wizard.addEventListener("input", updateIndicators);
+    wizard.addEventListener("change", updateIndicators);
+    updateIndicators();
   }
 }
