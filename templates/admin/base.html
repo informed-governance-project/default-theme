@@ -1,6 +1,7 @@
 {% extends "admin/base.html" %}
 {% load static %}
 {% load i18n %}
+{% load cookiebanner %}
 {% comment %}
   Set here rather than in admin/base_site.html: Unfold's dashboard and app index pages
   extend admin/base.html directly and never pass through base_site.html.
@@ -11,6 +12,7 @@
         type="image/x-icon"
         href="{% static 'images/favicon.svg' %}" />
   <script src='{% static "js/admin_base.js" %}'></script>
+  <script src='{% static "js/cookie_banner.js" %}' defer></script>
 {% endblock %}
 {% block nav-global %}
   {% include "admin/includes/header_links.html" %}
@@ -28,5 +30,9 @@
   {{ block.super }}
   {% if not is_popup %}
     {% include "parts/footer_admin.html" %}
+    {% if cookiebanner %}
+      {{ cookiebanner_version|default:''|json_script:"cookiebanner_version" }}
+      {% cookiebanner_modal 'admin' %}
+    {% endif %}
   {% endif %}
 {% endblock %}

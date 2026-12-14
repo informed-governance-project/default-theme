@@ -2,6 +2,7 @@
 {% load django_bootstrap5 %}
 {% load static %}
 {% load i18n %}
+{% load cookiebanner %}
 {% block bootstrap5_extra_head %}
   {{ block.super }}
   <link rel="stylesheet" type="text/css" href="{% static 'css/login.css' %}" />
@@ -68,6 +69,11 @@
         class="flex-grow-1 d-flex align-items-center justify-content-center">
     <div class="container-lg" data-bs-theme="light">
       {% include "parts/messages.html" %}
+      {% block cookiebanner %}
+        {% if cookiebanner %}
+          {% cookiebanner_modal 'bootstrap5' %}
+        {% endif %}
+      {% endblock %}
       {% block login_card %}
       {% endblock login_card %}
     </div>
