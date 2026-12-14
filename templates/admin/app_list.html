@@ -3,7 +3,8 @@
   Unfold's sidebar app list (unfold/helpers/navigation.html), with each category folding. Its
   heading is a button rather than a link to the app page, which the breadcrumbs still reach.
   The category of the current page is always open; the others keep the reader's last choice in
-  the browser (Alpine $persist, loaded by Unfold), and start open.
+  the browser's localStorage, and start open. Unfold 0.112 no longer loads Alpine's $persist; the
+  key and the values are the ones it wrote, so a choice made before still applies.
 {% endcomment %}
 {% if app_list %}
   <div id="nav-sidebar-apps"
@@ -13,11 +14,8 @@
                   {% if app.app_url in request.path %}
                     current-app
                   {% endif %}"
-           {% if app.app_url in request.path %}
-             x-data="{ open: true }"
-           {% else %}
-             x-data="{ open: $persist(true).as('admin-nav-{{ app.app_label }}') }"
-           {% endif %}>
+           x-data="{ open: $el.classList.contains('current-app') || localStorage.getItem('admin-nav-{{ app.app_label }}') !== 'false' }"
+           x-init="$el.classList.contains('current-app') || $watch('open', value => localStorage.setItem('admin-nav-{{ app.app_label }}', value))">
         <ol class="px-6">
           {% if app.models and not app.hidden %}
             <li>

@@ -1204,3 +1204,14 @@ table:is(.import-preview-table, .import-preview) > thead th {
     padding: 3px 4px;
     vertical-align: top;
 }
+
+/* Sidebar toggle of the header (templates/unfold/helpers/welcomemsg.html), a button since it
+   must be reachable by keyboard: Unfold's preflight leaves it no visible focus. */
+.admin-sidebar-toggle {
+    border-radius: var(--border-radius, 6px);
+}
+
+.admin-sidebar-toggle:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+}
