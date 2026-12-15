@@ -1,0 +1,38 @@
+{% load django_bootstrap5 %}
+{% if input.use_fieldset %}
+  <fieldset class="{% if forloop.last %}
+                     mb-0
+                   {% else %}
+                     {{ field_wrapper }}
+                   {% endif %}"
+            {% if input.aria_describedby %}
+              aria-describedby="{{ input.aria_describedby }}"
+            {% endif %}>
+    <legend class="fw-bold fs-6 float-none d-flex align-items-center mb-0 {{ section.key|yesno:'pb-2,pb-4' }}">
+      <span class="me-2">
+        {{ input.label }}
+        {% if item.mandatory %}
+          <span class="text-danger" aria-hidden="true">*</span>
+        {% endif %}
+      </span>
+      {% if not section.key %}
+        <span class="flex-grow-1 border-top border-secondary my-3"
+              aria-hidden="true"></span>
+      {% endif %}
+    </legend>
+    {% bootstrap_field input show_label="skip" wrapper_class="mb-0" show_errors=show_form_errors %}
+  </fieldset>
+{% elif forloop.first and not section.key %}
+  <div class="d-flex align-items-center pb-4
+              {% if item.mandatory %}
+                required-field
+              {% endif %}">
+    {% bootstrap_label input.label label_class="fw-bold me-2" label_for=input.id_for_label %}
+    <hr class="flex-grow-1 border-secondary no-opacity" aria-hidden="true">
+  </div>
+  {% bootstrap_field input show_label="skip" wrapper_class="mb-0" show_errors=show_form_errors %}
+{% elif forloop.first and item.mandatory %}
+  {% bootstrap_field input label_class="fw-bold" wrapper_class=required_wrapper show_errors=show_form_errors %}
+{% else %}
+  {% bootstrap_field input label_class="fw-bold" wrapper_class=field_wrapper show_errors=show_form_errors %}
+{% endif %}

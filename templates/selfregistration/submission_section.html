@@ -1,4 +1,4 @@
-{% load django_bootstrap5 i18n %}
+{% load i18n %}
 {% with field_wrapper=section.key|yesno:"mb-0,mb-3" required_wrapper=section.key|yesno:"mb-0 required-field,mb-3 required-field" %}
   <div class="my-3
               {% if nested %}
@@ -70,14 +70,12 @@
                    {% endif %}>
                 {% for input in item.fields %}
                   {% if forloop.first and item.suggestions %}
-                    <div class="position-relative sr-autofill-field">
-                      {% if item.mandatory %}
-                        {% bootstrap_field input label_class="fw-bold" wrapper_class=required_wrapper show_errors=show_form_errors %}
-                      {% else %}
-                        {% bootstrap_field input label_class="fw-bold" wrapper_class=field_wrapper show_errors=show_form_errors %}
-                      {% endif %}
+                    <div class="d-flex align-items-start gap-1">
+                      <div class="w-100">
+                        {% include "selfregistration/question_field.html" %}
+                      </div>
                       <button type="button"
-                              class="btn sr-autofill-trigger"
+                              class="btn btn-link flex-shrink-0 p-1"
                               data-sr-open-suggestions
                               aria-haspopup="dialog"
                               aria-controls="{{ input.auto_id }}-suggestions"
@@ -150,10 +148,8 @@
                       </div>
                     </div>
                   </div>
-                {% elif forloop.first and item.mandatory %}
-                  {% bootstrap_field input label_class="fw-bold" wrapper_class=required_wrapper show_errors=show_form_errors %}
                 {% else %}
-                  {% bootstrap_field input label_class="fw-bold" wrapper_class=field_wrapper show_errors=show_form_errors %}
+                  {% include "selfregistration/question_field.html" %}
                 {% endif %}
               {% endfor %}
             </div>

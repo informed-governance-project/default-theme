@@ -3,8 +3,18 @@
 {% block title %}
   {% translate "New procedure" %}
 {% endblock %}
+{% block bootstrap5_extra_head %}
+  {{ block.super }}
+  {% if page %}
+    <link rel="stylesheet"
+          href="{% static 'npm_components/@eonasdan/tempus-dominus/dist/css/tempus-dominus.min.css' %}">
+  {% endif %}
+{% endblock %}
 {% block bootstrap5_extra_script %}
   {{ block.super }}
+  {% if page %}
+    {% include "selfregistration/date_picker_scripts.html" %}
+  {% endif %}
   <script src="{% static 'js/selfregistration/new_procedure.js' %}" defer></script>
 {% endblock %}
 {% block heading %}

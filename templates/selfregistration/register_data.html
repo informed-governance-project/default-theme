@@ -19,8 +19,7 @@
   {% endif %}
   {% if is_regulator %}
     <!-- Tempus Dominus v6, for the deregistration's effective date -->
-    <script src="{% static 'npm_components/@popperjs/core/dist/umd/popper.min.js' %}"></script>
-    <script src="{% static 'npm_components/@eonasdan/tempus-dominus/dist/js/tempus-dominus.min.js' %}"></script>
+    {% include "selfregistration/date_picker_scripts.html" %}
     <script src="{% static 'js/selfregistration/deregistration.js' %}" defer></script>
   {% endif %}
 {% endblock %}

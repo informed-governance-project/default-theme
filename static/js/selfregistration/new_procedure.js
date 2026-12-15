@@ -1,4 +1,4 @@
-{
+$(function () {
   const regulation = document.querySelector("select#sr-regulation");
   const procedure = document.querySelector("select#sr-procedure");
   const wizard = document.getElementById("sr-wizard");
@@ -26,21 +26,26 @@
     element,
     triggers: JSON.parse(element.dataset.srConditions),
   }));
-  if (conditionalFields.length) {
-    const updateConditionalFields = () => {
-      const answers = new FormData(wizard);
-      conditionalFields.forEach(({ element, triggers }) => {
-        element.hidden = !triggers.some(([name, choice]) => answers.getAll(name).includes(choice));
-      });
-    };
-    wizard.addEventListener("change", updateConditionalFields);
-    updateConditionalFields();
-  }
-
   if (wizard) {
+    initMultiselect(wizard, {
+      numberDisplayed: 5,
+      includeSelectAllOption: false,
+      onChange() {
+        this.$select[0].dispatchEvent(new Event("change", { bubbles: true }));
+      },
+    });
+    if (wizard.querySelector(".datetimepicker-input")) initProcedureDatePickers(wizard);
+
+    const namedFields = name => {
+      const field = wizard.elements.namedItem(name);
+      if (!field) return [];
+      return field instanceof RadioNodeList ? Array.from(field) : [field];
+    };
     const questions = Array.from(wizard.querySelectorAll("[data-sr-question]"), element => ({
       element,
-      input: wizard.elements.namedItem(element.dataset.srQuestion),
+      controls: namedFields(element.dataset.srQuestion).map(field =>
+        field.closest(".multiselect-native-select")?.querySelector("button.multiselect") ?? field
+      ),
     }));
     const counter = wizard.querySelector("[data-sr-missing-count]");
     const repeatGroups = Array.from(wizard.querySelectorAll("[data-sr-repeat-group]"), group => ({
@@ -50,11 +55,16 @@
       ),
     }));
     const updateIndicators = () => {
+      const answers = new FormData(wizard);
+      conditionalFields.forEach(({ element, triggers }) => {
+        element.hidden = !triggers.some(([name, choice]) => answers.getAll(name).includes(choice));
+      });
       let missing = 0;
-      questions.forEach(({ element, input }) => {
+      questions.forEach(({ element, controls }) => {
         const incomplete = element.hasAttribute("data-sr-required")
-        && !element.closest("[hidden]") && !input.value.trim();
-        input.classList.toggle("sr-required-missing", incomplete);
+        && !element.closest("[hidden]")
+        && !answers.getAll(element.dataset.srQuestion).some(value => value.trim());
+        controls.forEach(control => control.classList.toggle("sr-required-missing", incomplete));
         missing += Number(incomplete);
       });
       if (counter) {
@@ -62,7 +72,6 @@
         counter.querySelector("[data-sr-missing-number]").textContent = missing;
       }
       if (repeatGroups.length) {
-        const answers = new FormData(wizard);
         const answered = element => {
           const name = element.dataset.srQuestion;
           return !element.closest("[hidden]") && [...answers.getAll(name), ...answers.getAll(`${name}-comment`)]
@@ -74,7 +83,7 @@
         });
       }
     };
-    questions.forEach(({ element, input }) => {
+    questions.forEach(({ element, controls }) => {
       const trigger = element.querySelector("[data-sr-open-suggestions]");
       if (!trigger) return;
 
@@ -86,36 +95,46 @@
       trigger.addEventListener("click", () => modal.show());
       // Opened from script, the modal does not give focus back on its own: the filled field takes it after a choice, the trigger otherwise.
       dialog.addEventListener("hidden.bs.modal", () => {
-        (usedSuggestion ? input : trigger).focus();
+        (usedSuggestion ? controls.find(control => control.checked) ?? controls[0] : trigger).focus();
         usedSuggestion = false;
       });
-      element.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(field => {
-        field.addEventListener("input", () => {
+      const clearProvenance = event => {
+        const name = element.dataset.srQuestion;
+        if (event.target.name === name || event.target.name === `${name}-comment`) {
           source.value = "";
           provenance.hidden = true;
-        });
-      });
+        }
+      };
+      element.addEventListener("input", clearProvenance);
+      element.addEventListener("change", clearProvenance, true);
       dialog.querySelectorAll("[data-sr-suggestion]").forEach(button => {
         button.addEventListener("click", () => {
           for (const [name, values] of Object.entries(JSON.parse(button.dataset.srSuggestion))) {
-            const field = wizard.elements.namedItem(name);
-            if (field.multiple) {
-              Array.from(field.options).forEach(option => { option.selected = values.includes(option.value); });
-            } else {
-              field.value = values[0] ?? "";
+            for (const field of namedFields(name)) {
+              if (field.type === "radio" || field.type === "checkbox") {
+                field.checked = values.includes(field.value);
+              } else if (field.multiple) {
+                $(field).val(values).multiselect("refresh");
+              } else {
+                field.value = values[0] ?? "";
+                if (field.matches(".datetimepicker-input")) {
+                  field.dispatchEvent(new Event("change"));
+                }
+              }
             }
           }
           source.value = button.dataset.srReference;
           provenance.querySelector("span").textContent = `${button.dataset.srRegulation} · ${source.value}`;
           provenance.hidden = false;
-          input.dispatchEvent(new Event("change", { bubbles: true }));
+          updateIndicators();
           usedSuggestion = true;
           modal.hide();
         });
       });
     });
     wizard.addEventListener("input", updateIndicators);
-    wizard.addEventListener("change", updateIndicators);
+    // Tempus Dominus dispatches a non-bubbling change on its input.
+    wizard.addEventListener("change", updateIndicators, true);
     updateIndicators();
   }
-}
+});
