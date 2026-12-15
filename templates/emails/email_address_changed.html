@@ -1,0 +1,27 @@
+{% load i18n %}
+{% spaceless %}
+  <p>
+    {% translate "Dear Madam or Sir," %}
+  </p>
+  <p>
+    {% blocktranslate trimmed with site_name=site_name new_email=new_email %}
+      The email address of your {{ site_name }} account has been changed by an administrator. The account now uses {{ new_email }}.
+    {% endblocktranslate %}
+  </p>
+  <p>
+    {% blocktranslate trimmed %}
+      This address can no longer be used to sign in. The password and the two-factor authentication of the account have been reset, and a link to set a new password has been sent to the new address.
+    {% endblocktranslate %}
+  </p>
+  <p>
+    {% blocktranslate trimmed with contact_email=regulator.contact_email %}
+      If you did not expect this change, please contact {{ contact_email }}.
+    {% endblocktranslate %}
+  </p>
+  <p>
+    {% translate "Best regards," %}
+  </p>
+  <p>
+    {{ regulator.name }}
+  </p>
+{% endspaceless %}

@@ -550,6 +550,70 @@ div:has(> #header-inner) {
     font-weight: 600;
 }
 
+/* Unfold resets the margins of p, ul and dl: space the blocks of a message evenly. */
+.admin-dialog-message > * + * {
+    margin-top: 0.75rem;
+}
+
+/* The email change (templates/admin/custom_change_user_form.html): the two addresses one under the other,
+   the new one set apart so a typo stands out. */
+.admin-dialog-emails {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius, 6px);
+    background: var(--color-base-50);
+}
+
+.admin-dialog-emails dt {
+    color: var(--color-base-500);
+}
+
+.admin-dialog-emails dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-dialog-new-email {
+    color: var(--color-base-900);
+    font-weight: 600;
+}
+
+.admin-dialog-list {
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.admin-dialog-list li + li {
+    margin-top: 0.125rem;
+}
+
+.admin-dialog-emphasis {
+    color: var(--color-base-900);
+    font-weight: 600;
+}
+
+.admin-dialog-warning {
+    padding: 0.75rem 1rem;
+    border-left: 3px solid #d97706;
+    border-radius: 0 var(--border-radius, 6px) var(--border-radius, 6px) 0;
+    background: #fffbeb;
+    color: #78350f;
+}
+
+.admin-dialog-warning > * + * {
+    margin-top: 0.25rem;
+}
+
+.admin-dialog-warning-title {
+    font-weight: 600;
+}
+
+.admin-dialog-domains {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 .admin-dialog-buttons {
     display: flex;
     justify-content: flex-end;
