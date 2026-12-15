@@ -17,15 +17,13 @@
     <nav class="hstack gap-4 pe-2"
          aria-label="{% translate 'Self-registration' %}">
       {% if is_regulator %}
-        {% if is_regulator_admin %}
-          <a class="fw-bold spinner-trigger"
-             href="{% url 'selfregistration' %}"
-             {% if request.resolver_match.url_name == "selfregistration" %}
-               aria-current="page"
-             {% endif %}>
-            {% translate "Dashboard" %}
-          </a>
-        {% endif %}
+        <a class="fw-bold spinner-trigger"
+           href="{% url 'selfregistration' %}"
+           {% if request.resolver_match.url_name == "selfregistration" %}
+             aria-current="page"
+           {% endif %}>
+          {% translate "Dashboard" %}
+        </a>
         <a class="fw-bold spinner-trigger"
            href="{% url 'selfregistration_register_data' %}"
            {% if request.resolver_match.url_name == "selfregistration_register_data" %}

@@ -1,10 +1,4 @@
 document.addEventListener("click", async (event) => {
-  const closer = event.target.closest("[data-sr-close]");
-  if (closer) {
-    closer.closest("dialog").close();
-    return;
-  }
-
   const versions = event.target.closest("[data-sr-versions]");
   if (!versions || versions.getAttribute("aria-busy") === "true") return;
 
@@ -20,7 +14,7 @@ document.addEventListener("click", async (event) => {
   } finally {
     versions.removeAttribute("aria-busy");
   }
-  if (!dialog.open) dialog.showModal();
+  bootstrap.Modal.getOrCreateInstance(dialog).show();
 });
 
 const deleteProcedureModal = document.getElementById("sr-delete-procedure");

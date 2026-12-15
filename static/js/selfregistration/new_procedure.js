@@ -78,11 +78,17 @@
       const trigger = element.querySelector("[data-sr-open-suggestions]");
       if (!trigger) return;
 
-      const dialog = element.querySelector("dialog");
+      const dialog = element.querySelector(".modal");
       const source = element.querySelector("[data-sr-source]");
       const provenance = element.querySelector("[data-sr-provenance]");
-      trigger.addEventListener("click", () => dialog.showModal());
-      dialog.querySelector("[data-sr-close-suggestions]").addEventListener("click", () => dialog.close());
+      const modal = bootstrap.Modal.getOrCreateInstance(dialog);
+      let usedSuggestion = false;
+      trigger.addEventListener("click", () => modal.show());
+      // Opened from script, the modal does not give focus back on its own: the filled field takes it after a choice, the trigger otherwise.
+      dialog.addEventListener("hidden.bs.modal", () => {
+        (usedSuggestion ? input : trigger).focus();
+        usedSuggestion = false;
+      });
       element.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(field => {
         field.addEventListener("input", () => {
           source.value = "";
@@ -103,8 +109,8 @@
           provenance.querySelector("span").textContent = `${button.dataset.srRegulation} · ${source.value}`;
           provenance.hidden = false;
           input.dispatchEvent(new Event("change", { bubbles: true }));
-          dialog.close();
-          input.focus();
+          usedSuggestion = true;
+          modal.hide();
         });
       });
     });
