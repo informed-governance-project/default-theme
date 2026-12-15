@@ -5,11 +5,17 @@
   {{ block.super }}
   <link rel="stylesheet"
         href="{% static 'css/selfregistration_dashboard.css' %}">
+  <link rel="stylesheet"
+        href="{% static 'npm_components/@eonasdan/tempus-dominus/dist/css/tempus-dominus.min.css' %}">
 {% endblock %}
 {% block bootstrap5_extra_script %}
   {{ block.super }}
   <script src="{% static 'js/selfregistration/dashboard_actions.js' %}" defer></script>
   <script src="{% static 'js/selfregistration/dashboard_sort.js' %}" defer></script>
+  <!-- Tempus Dominus v6, for the deregistration's effective date -->
+  <script src="{% static 'npm_components/@popperjs/core/dist/umd/popper.min.js' %}"></script>
+  <script src="{% static 'npm_components/@eonasdan/tempus-dominus/dist/js/tempus-dominus.min.js' %}"></script>
+  <script src="{% static 'js/selfregistration/deregistration.js' %}" defer></script>
 {% endblock %}
 {% block content %}
   {{ sort_field|json_script:"sort_field_sr_table" }}
@@ -353,12 +359,47 @@
                       {% if not is_regulator %}
                         <li>
                           <div class="dropdown-item">
-                            <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
-                                    type="button"
-                                    disabled>
-                              <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
-                              {% translate "Request deregistration" %}
-                            </button>
+                            {# Each row is the procedure's latest version, so a passed row is one that can leave the register. #}
+                            {% if answer.status == "PASSED" %}
+                              <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                      type="button"
+                                      data-sr-deregistration="{% url 'selfregistration_request_deregistration' answer.public_id %}?dialog=1"
+                                      aria-haspopup="dialog"
+                                      aria-controls="sr-deregistration">
+                                <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
+                                {% translate "Request deregistration" %}
+                              </button>
+                            {% else %}
+                              <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                      type="button"
+                                      disabled>
+                                <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
+                                {% translate "Request deregistration" %}
+                              </button>
+                            {% endif %}
+                          </div>
+                        </li>
+                      {% else %}
+                        <li>
+                          <div class="dropdown-item">
+                            {# Each row is the procedure's latest submitted version, so a passed row is one that can leave the register. #}
+                            {% if answer.status == "PASSED" %}
+                              <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                      type="button"
+                                      data-sr-deregistration="{% url 'selfregistration_deregister_operator' answer.public_id %}?dialog=1&amp;from=dashboard"
+                                      aria-haspopup="dialog"
+                                      aria-controls="sr-deregistration">
+                                <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
+                                {% translate "Deregister operator" %}
+                              </button>
+                            {% else %}
+                              <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                      type="button"
+                                      disabled>
+                                <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
+                                {% translate "Deregister operator" %}
+                              </button>
+                            {% endif %}
                           </div>
                         </li>
                       {% endif %}
@@ -397,4 +438,10 @@
     </div>
   </div>
   {% include "modals/sr_version_control.html" %}
+  {% if is_regulator %}
+    {% translate "Deregister operator" as deregistration_title %}
+  {% else %}
+    {% translate "Request deregistration" as deregistration_title %}
+  {% endif %}
+  {% include "modals/sr_deregistration.html" with title=deregistration_title %}
 {% endblock %}

@@ -1,0 +1,49 @@
+{% load i18n django_bootstrap5 %}
+<form method="post"
+      action="{{ action_url }}"
+      data-sr-deregistration-form
+      data-return-url="{{ dialog.return_url }}">
+  {% csrf_token %}
+  <div class="modal-body px-4 py-4">
+    <div class="bg-body-tertiary rounded px-3 py-2 mb-4">
+      <p class="fw-bold mb-0">
+        {% if dialog.initiator == "REGULATOR" %}
+          {% firstof answer.company_name answer.company.name "—" %} ·
+        {% endif %}
+        {{ answer.reference }}
+      </p>
+      <p class="small text-body-secondary mb-0">
+        {{ answer.procedure_template.regulator }} · {{ answer.procedure_template.regulation }} · {{ answer.get_status_display }}
+      </p>
+    </div>
+    {% bootstrap_form_errors form type="non_fields" %}
+    <div class="row g-3">
+      <div class="col-sm-6">
+        {% bootstrap_field form.reason label_class="fw-bold required-field" %}
+      </div>
+      <div class="col-sm-6">
+        {% bootstrap_field form.effective_date label_class="fw-bold required-field" %}
+      </div>
+    </div>
+    {% bootstrap_field form.justification label_class="fw-bold required-field" %}
+    <div class="alert alert-info d-flex gap-2 small mb-0" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <span>{{ dialog.notice }}</span>
+    </div>
+  </div>
+  <div class="modal-footer px-4">
+    <button class="btn btn-outline-dark" type="button" data-bs-dismiss="modal">
+      {% translate "Cancel" %}
+    </button>
+    <button class="btn
+                   {% if dialog.initiator == 'REGULATOR' %}
+                     btn-primary
+                   {% else %}
+                     btn-dark
+                   {% endif %}"
+            type="submit">
+      {{ dialog.submit_label }}
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</form>

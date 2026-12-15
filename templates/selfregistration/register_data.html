@@ -7,11 +7,21 @@
   {{ block.super }}
   <link rel="stylesheet"
         href="{% static 'css/selfregistration_dashboard.css' %}">
+  {% if is_regulator %}
+    <link rel="stylesheet"
+          href="{% static 'npm_components/@eonasdan/tempus-dominus/dist/css/tempus-dominus.min.css' %}">
+  {% endif %}
 {% endblock %}
 {% block bootstrap5_extra_script %}
   {{ block.super }}
   {% if template %}
     <script src="{% static 'js/selfregistration/dashboard_sort.js' %}" defer></script>
+  {% endif %}
+  {% if is_regulator %}
+    <!-- Tempus Dominus v6, for the deregistration's effective date -->
+    <script src="{% static 'npm_components/@popperjs/core/dist/umd/popper.min.js' %}"></script>
+    <script src="{% static 'npm_components/@eonasdan/tempus-dominus/dist/js/tempus-dominus.min.js' %}"></script>
+    <script src="{% static 'js/selfregistration/deregistration.js' %}" defer></script>
   {% endif %}
 {% endblock %}
 {% block content %}
@@ -183,15 +193,53 @@
                   {% endif %}
                 {% endfor %}
                 <td class="table-group-divider py-3 border-left-dashed">
-                  {% if is_regulator_admin %}
-                    {% with first=cells.0 %}
-                      <a class="btn btn-outline-dark btn-sm text-nowrap"
-                         href="{% url 'selfregistration_snapshot' entry.answer.public_id %}?step=confirmation">
-                        <i class="bi bi-eye" aria-hidden="true"></i>
-                        {% translate "Details" %}
-                        <span class="visually-hidden">{{ first.2 }}</span>
-                      </a>
-                    {% endwith %}
+                  {% if is_regulator %}
+                    <div class="d-flex align-items-center gap-2">
+                      {% with first=cells.0 %}
+                        <a class="btn btn-outline-dark btn-sm text-nowrap"
+                           href="{% url 'selfregistration_snapshot' entry.answer.public_id %}?step=confirmation">
+                          <i class="bi bi-eye" aria-hidden="true"></i>
+                          {% translate "Details" %}
+                          <span class="visually-hidden">{{ first.2 }}</span>
+                        </a>
+                      {% endwith %}
+                      <div class="dropdown"
+                           data-bs-placement="top"
+                           data-bs-toggle="tooltip"
+                           title="{% translate 'More options' %}">
+                        <button class="btn p-0 border-0"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                          <i class="custom-icon-more-options h4" aria-hidden="true"></i>
+                          <span class="visually-hidden">{% translate "More options" %}</span>
+                        </button>
+                        <ul class="dropdown-menu more-actions-dropdown">
+                          <li>
+                            <div class="dropdown-item">
+                              {# Only the latest version of a procedure, still passed, can leave the register. #}
+                              {% if entry.answer_id in deregistrable_answers %}
+                                <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                        type="button"
+                                        data-sr-deregistration="{% url 'selfregistration_deregister_operator' entry.answer.public_id %}?dialog=1"
+                                        aria-haspopup="dialog"
+                                        aria-controls="sr-deregistration">
+                                  <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
+                                  {% translate "Deregister operator" %}
+                                </button>
+                              {% else %}
+                                <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
+                                        type="button"
+                                        disabled>
+                                  <i class="custom-icon-deregistration h4" aria-hidden="true"></i>
+                                  {% translate "Deregister operator" %}
+                                </button>
+                              {% endif %}
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
                   {% endif %}
                 </td>
               </tr>
@@ -214,6 +262,10 @@
   {% endif %}
 {% endblock %}
 {% block app_modals %}
+  {% if is_regulator %}
+    {% translate "Deregister operator" as deregistration_title %}
+    {% include "modals/sr_deregistration.html" with title=deregistration_title %}
+  {% endif %}
   {% if template and columns %}
     {% include "modals/sr_register_filters.html" %}
     <div class="modal fade"

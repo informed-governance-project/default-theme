@@ -1,0 +1,26 @@
+{% load i18n %}
+{# The form is fetched from the menu item's URL: the operator's request or the regulator's decision. #}
+<div class="modal fade"
+     id="sr-deregistration"
+     tabindex="-1"
+     aria-labelledby="sr-deregistration-title"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content overflow-hidden">
+      <div class="modal-header bg-primary text-white px-4">
+        <h2 class="modal-title fs-5 fw-bold" id="sr-deregistration-title">
+          {{ title }}
+        </h2>
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal"
+                aria-label="{% translate 'Close' %}">
+        </button>
+      </div>
+      <div data-sr-deregistration-body
+           data-load-error="{% translate 'Unable to load the deregistration form. Please try again.' %}"
+           data-submit-error="{% translate 'Unable to send the deregistration. Please try again.' %}">
+      </div>
+    </div>
+  </div>
+</div>
