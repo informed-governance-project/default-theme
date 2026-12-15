@@ -1,0 +1,15 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+{% block extrahead %}
+  {{ block.super }}
+  <script src='{% static "js/admin_company_sectors.js" %}'></script>
+{% endblock %}
+{% block content %}
+  {{ block.super }}
+  {% if sector_removal_message %}
+    <span id="company-sector-removal-confirm"
+          hidden
+          data-confirm-message="{{ sector_removal_message }}"></span>
+    {% include "admin/includes/account_actions_confirm.html" %}
+  {% endif %}
+{% endblock %}
