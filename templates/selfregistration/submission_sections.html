@@ -13,7 +13,8 @@
 {% endfor %}
 {% if not read_only %}
   <div class="text-end">
-    <output class="sr-autofill-count small rounded-pill border px-3 py-1"
+    {# No display utility here: its !important would override the hidden attribute the script toggles. #}
+    <output class="small fw-bold text-orange-dark bg-orange bg-opacity-10 border border-orange-dark rounded-pill px-3 py-1"
             data-sr-missing-count
             hidden>
       <span data-sr-missing-number></span> {% translate "Required fields left to complete" %}

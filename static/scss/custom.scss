@@ -31,7 +31,9 @@ $unsubmitted: #2673e5;
 $overdue: #e40521;
 $dark-gray: #4c4c4c;
 $uninitiated:#4c4c4c;
-$answer-modified: #fd7e14;
+$answer-modified: $orange;
+// Bootstrap's orange is under 3:1 on white; this shade passes 4.5:1, enough for icons and text.
+$orange-dark: shade-color($orange, 35%);
 
 $custom-colors: (
     "no-impact": $no-impact,
@@ -48,6 +50,8 @@ $custom-colors: (
     "dark-gray": $dark-gray,
     "uninitiated": $uninitiated,
     "answer-modified": $answer-modified,
+    "orange": $orange,
+    "orange-dark": $orange-dark,
 );
 
 $theme-colors: map-merge($theme-colors, $custom-colors);

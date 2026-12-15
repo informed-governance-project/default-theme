@@ -84,7 +84,8 @@
                               aria-label="{% blocktranslate with label=input.label %}
                                             Known values for {{ label }}
                                           {% endblocktranslate %}">
-                        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                        <i class="bi bi-exclamation-triangle text-orange-dark"
+                           aria-hidden="true"></i>
                       </button>
                     </div>
                     <input type="hidden"
@@ -104,43 +105,51 @@
                       {% endif %}
                     </span>
                   </p>
-                  <dialog id="{{ input.auto_id }}-suggestions"
-                          class="sr-autofill-dialog bg-body border-0 rounded-3 shadow p-0"
-                          aria-labelledby="{{ input.auto_id }}-suggestions-title">
-                    <header class="sr-autofill-header d-flex align-items-center justify-content-between gap-3 px-3 py-2">
-                      <h4 id="{{ input.auto_id }}-suggestions-title" class="h6 fw-bold m-0">
-                        {{ input.label }}
-                      </h4>
-                      <button type="button"
-                              class="btn p-1"
-                              data-sr-close-suggestions
-                              aria-label="{% translate 'Close' %}">
-                        <i class="bi bi-x-circle" aria-hidden="true"></i>
-                      </button>
-                    </header>
-                    <ul class="list-group list-group-flush m-3">
-                      {% for suggestion in item.suggestions %}
-                        <li class="list-group-item d-flex align-items-center justify-content-between gap-3">
-                          <div class="text-break">
-                            <div class="fw-semibold">
-                              {{ suggestion.label }}
-                            </div>
-                            <small class="text-body-secondary">{{ suggestion.regulation }} · {{ suggestion.reference }} · {{ suggestion.submitted_at|date:"SHORT_DATE_FORMAT" }}</small>
-                          </div>
+                  <div class="modal fade"
+                       id="{{ input.auto_id }}-suggestions"
+                       tabindex="-1"
+                       aria-labelledby="{{ input.auto_id }}-suggestions-title"
+                       aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                      <div class="modal-content overflow-hidden">
+                        <div class="modal-header text-bg-orange px-4 small">
+                          <h2 id="{{ input.auto_id }}-suggestions-title"
+                              class="modal-title h6 fw-bold">
+                            {{ input.label }}
+                          </h2>
                           <button type="button"
-                                  class="btn btn-link btn-sm"
-                                  aria-label="{% blocktranslate with label=suggestion.label %}
-                                                Use {{ label }}
-                                              {% endblocktranslate %}"
-                                  data-sr-suggestion="{{ suggestion.inputs }}"
-                                  data-sr-reference="{{ suggestion.reference }}"
-                                  data-sr-regulation="{{ suggestion.regulation }}">
-                            {% translate "Use" %}
+                                  class="btn-close"
+                                  data-bs-dismiss="modal"
+                                  aria-label="{% translate 'Close' %}">
                           </button>
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  </dialog>
+                        </div>
+                        <div class="modal-body">
+                          <ul class="list-group list-group-flush">
+                            {% for suggestion in item.suggestions %}
+                              <li class="list-group-item d-flex align-items-center justify-content-between gap-3">
+                                <div class="text-break">
+                                  <div class="fw-semibold">
+                                    {{ suggestion.label }}
+                                  </div>
+                                  <small class="text-body-secondary">{{ suggestion.regulation }} · {{ suggestion.reference }} · {{ suggestion.submitted_at|date:"SHORT_DATE_FORMAT" }}</small>
+                                </div>
+                                <button type="button"
+                                        class="btn btn-link btn-sm"
+                                        aria-label="{% blocktranslate with label=suggestion.label %}
+                                                      Use {{ label }}
+                                                    {% endblocktranslate %}"
+                                        data-sr-suggestion="{{ suggestion.inputs }}"
+                                        data-sr-reference="{{ suggestion.reference }}"
+                                        data-sr-regulation="{{ suggestion.regulation }}">
+                                  {% translate "Use" %}
+                                </button>
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 {% elif forloop.first and item.mandatory %}
                   {% bootstrap_field input label_class="fw-bold" wrapper_class=required_wrapper show_errors=show_form_errors %}
                 {% else %}

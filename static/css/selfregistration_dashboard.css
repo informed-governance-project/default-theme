@@ -76,51 +76,6 @@
   width: min(400px, 100%);
 }
 
-.sr-dashboard-dialog {
-  width: min(22.5rem, calc(100% - 2rem));
-  max-height: calc(100% - 2rem);
-  padding: 0;
-  border: 0;
-  border-radius: var(--bs-border-radius-lg);
-  background-color: var(--bs-body-bg);
-  color: var(--bs-body-color);
-}
-
-.sr-dashboard-dialog::backdrop {
-  background-color: rgb(0 0 0 / 48%);
-}
-
-.sr-dashboard-dialog .modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-block: 1rem;
-}
-
-html:has(.sr-dashboard-dialog[open]) {
-  overflow: hidden;
-}
-
-.sr-dashboard-dialog--versions {
-  width: min(27rem, calc(100% - 2rem));
-}
-
-.sr-dashboard-dialog--versions .modal-body {
-  padding-block: 2rem 3.25rem;
-}
-
-.sr-dialog-close {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
 .sr-version-status {
   color: var(--sr-status-color, var(--bs-body-color));
 }

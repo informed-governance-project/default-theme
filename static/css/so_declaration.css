@@ -206,7 +206,7 @@
         grid-column: 1 / -1;
         grid-row: 2 / -1;
         inset: 0.25rem;
-        border: 2px dashed #fd7e14;
+        border: 2px dashed var(--bs-answer-modified);
         border-radius: var(--bs-border-radius-lg);
         pointer-events: none;
     }
