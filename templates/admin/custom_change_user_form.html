@@ -20,5 +20,54 @@
           hidden
           data-confirm-message="{{ delete_confirm_message }}"></span>
   {% endif %}
+  {% if email_change_confirm %}
+    {# Copied into the confirmation dialog, with the address typed filled in, when the email changes. #}
+    <template id="account-email-change-confirm">
+      <p>
+        {% translate "You are changing the email address of this account:" %}
+      </p>
+      <dl class="admin-dialog-emails">
+        <dt>
+          {% translate "Current" %}
+        </dt>
+        <dd>
+          {{ original.email }}
+        </dd>
+        <dt>
+          {% translate "New" %}
+        </dt>
+        <dd class="admin-dialog-new-email" data-new-email>
+        </dd>
+      </dl>
+      <p>
+        {% translate "When you confirm:" %}
+      </p>
+      <ul class="admin-dialog-list">
+        <li>
+          {% translate "the password and the 2FA of the account are reset, and the user is logged out;" %}
+        </li>
+        <li>
+          {% translate "a link to set a new password is sent to the new address;" %}
+        </li>
+        <li>
+          {% translate "a notice is sent to the current address." %}
+        </li>
+      </ul>
+      <p class="admin-dialog-emphasis">
+        {% translate "Check the new address carefully: whoever receives the link gets the account." %}
+      </p>
+      <div class="admin-dialog-warning" data-domain-warning hidden>
+        <p class="admin-dialog-warning-title">
+          {% translate "The new address is at another domain" %}
+        </p>
+        <p class="admin-dialog-domains">
+          <span data-old-domain></span> → <span data-new-domain></span>
+        </p>
+        <p>
+          {% translate "Make sure the request comes from the account's owner through a channel you already know, not from the new address." %}
+        </p>
+      </div>
+    </template>
+  {% endif %}
   {% include "admin/includes/account_actions_confirm.html" %}
 {% endblock %}

@@ -1,0 +1,3 @@
+{% load i18n %}{% autoescape off %}
+{% blocktranslate %}The email address of your {{ site_name }} account has been changed{% endblocktranslate %}
+{% endautoescape %}

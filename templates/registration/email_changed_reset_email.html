@@ -1,0 +1,17 @@
+{% load i18n %}
+{% autoescape off %}
+  {% blocktranslate trimmed %}
+    An administrator has changed the email address of your account at {{ site_name }}. Your username is now this address: {{ email }}
+  {% endblocktranslate %}
+  {% blocktranslate trimmed %}
+    For your security, the password and the two-factor authentication of the account have been reset. Please go to the following page and set a new password:
+  {% endblocktranslate %}
+  {{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+  {% blocktranslate trimmed %}
+    This link works once and expires after {{ timeout_minutes }} minutes. After that, ask for a new one with “Password forgotten?” on the login page, with this address. At your next login, you will set up two-factor authentication again.
+  {% endblocktranslate %}
+  {% blocktranslate trimmed %}
+    If you did not expect this change, do not use the link and contact {{ contact_email }}.
+  {% endblocktranslate %}
+  {% blocktranslate %}The {{ site_name }} team{% endblocktranslate %}
+{% endautoescape %}

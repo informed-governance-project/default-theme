@@ -13,8 +13,9 @@
   <h2 id="account-action-confirm-title">
     {% translate "Attention" %}
   </h2>
-  <p data-account-action-message>
-  </p>
+  {# A div, not a p: the email change puts a list in it. #}
+  <div class="admin-dialog-message" data-account-action-message>
+  </div>
   <div class="admin-dialog-buttons">
     <button type="button" class="admin-button" data-account-action-cancel>
       {% translate "Cancel" %}
