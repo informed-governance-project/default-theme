@@ -65,12 +65,12 @@
                  aria-label="{% translate 'View' %}">
                 <i class="custom-icon-view" aria-hidden="true"></i>
               </a>
-              <button class="btn p-0 border-0"
-                      type="button"
-                      disabled
-                      aria-label="{% translate 'Download PDF report (unavailable)' %}">
+              <a class="btn p-0 border-0 js-async-pdf"
+                 href="{% url 'selfregistration_version_pdf' version.public_id %}"
+                 title="{% translate 'Download PDF report' %}"
+                 aria-label="{% translate 'Download PDF report' %}">
                 <i class="custom-icon-pdf-small" aria-hidden="true"></i>
-              </button>
+              </a>
             </div>
           </td>
         </tr>

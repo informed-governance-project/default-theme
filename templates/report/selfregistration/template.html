@@ -1,0 +1,174 @@
+{% extends "report/base/template.html" %}
+{% load i18n %}
+{% block report_head_title %}
+  <title>{% translate "Self-registration" %} · {{ answer.reference }}</title>
+  <style>
+      #page {
+          overflow-wrap: anywhere;
+      }
+
+      h2,
+      h3,
+      dt {
+          break-after: avoid;
+      }
+
+      tr {
+          break-inside: avoid;
+      }
+
+      dd {
+          white-space: pre-wrap;
+      }
+  </style>
+{% endblock %}
+{% block report_pages %}
+  {% include "report/selfregistration/header.html" %}
+  {% include "report/base/footer.html" %}
+  {% include "report/selfregistration/cover.html" %}
+  {% if history %}
+    <h2 class="text-primary">
+      {% translate "Version control" %}
+    </h2>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">
+            {% translate "Version" %}
+          </th>
+          <th scope="col">
+            {% translate "Submission date" %}
+          </th>
+          <th scope="col">
+            {% translate "Status" %}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for number, submission, pages in versions %}
+          <tr>
+            <td>
+              <a href="#version-{{ number }}">V{{ number }}</a>
+            </td>
+            <td>
+              {{ submission.submission_date|date:"SHORT_DATETIME_FORMAT" }}
+            </td>
+            <td>
+              {{ submission.get_status_display }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+  {% for number, submission, pages in versions %}
+    <h2 id="version-{{ number }}"
+        class="text-primary
+               {% if history %}
+                 page-break
+               {% endif %}">
+      {% translate "Version" %} {{ number }}
+    </h2>
+    <dl>
+      <dt>
+        {% translate "Operator" %}
+      </dt>
+      <dd>
+        {% firstof submission.company_name submission.company.name "—" %}
+      </dd>
+      <dt>
+        {% translate "Creator" %}
+      </dt>
+      <dd>
+        {{ submission.creator_name|default:"—" }}
+      </dd>
+      <dt>
+        {% translate "Creation date" %}
+      </dt>
+      <dd>
+        {{ submission.creation_date|date:"SHORT_DATETIME_FORMAT" }}
+      </dd>
+      <dt>
+        {% translate "Submission date" %}
+      </dt>
+      <dd>
+        {{ submission.submission_date|date:"SHORT_DATETIME_FORMAT" }}
+      </dd>
+    </dl>
+    {% for page, questions in pages %}
+      {% if questions %}
+        <h3 class="text-primary">
+          {{ page.category }}
+        </h3>
+        <dl>
+          {% for order, label, value in questions %}
+            <dt>
+              {{ label }}
+            </dt>
+            <dd>
+              {{ value }}
+            </dd>
+          {% endfor %}
+        </dl>
+      {% endif %}
+    {% endfor %}
+    <h3 class="text-primary">
+      {% translate "Regulator decision & feedback" %}
+    </h3>
+    <dl>
+      <dt>
+        {% translate "Status" %}
+      </dt>
+      <dd>
+        {{ submission.get_status_display }}
+      </dd>
+      {% if submission.revision_deadline %}
+        <dt>
+          {% translate "Revision deadline" %}
+        </dt>
+        <dd>
+          {{ submission.revision_deadline|date:"SHORT_DATE_FORMAT" }}
+        </dd>
+      {% endif %}
+      {% if submission.review_comment %}
+        <dt>
+          {% translate "Review comment" %}
+        </dt>
+        <dd>
+          {{ submission.review_comment|striptags }}
+        </dd>
+      {% endif %}
+    </dl>
+    {% for withdrawal in submission.deregistrations.all %}
+      <h3 class="text-primary">
+        {% translate "Deregistration" %} · {{ withdrawal.created_at|date:"SHORT_DATETIME_FORMAT" }}
+      </h3>
+      <dl>
+        <dt>
+          {% translate "Creator" %}
+        </dt>
+        <dd>
+          {{ withdrawal.creator_name }} ({{ withdrawal.get_initiated_by_display }})
+        </dd>
+        <dt>
+          {% translate "Reason" %}
+        </dt>
+        <dd>
+          {{ withdrawal.reason }}
+        </dd>
+        <dt>
+          {% translate "Effective date" %}
+        </dt>
+        <dd>
+          {{ withdrawal.effective_date|date:"SHORT_DATE_FORMAT" }}
+        </dd>
+        <dt>
+          {% translate "Justification" %}
+        </dt>
+        <dd>
+          {{ withdrawal.justification }}
+        </dd>
+      </dl>
+    {% endfor %}
+  {% endfor %}
+{% endblock %}

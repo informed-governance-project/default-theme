@@ -1,0 +1,13 @@
+{% extends "report/base/header.html" %}
+{% load i18n %}
+{% block report_header_left %}
+  <div class="text-primary fw-bold ps-2">
+    {% translate "Self-registration" %}
+  </div>
+  <div class="ps-2">
+    {{ generated|date:"SHORT_DATETIME_FORMAT" }}
+  </div>
+{% endblock %}
+{% block report_header_right %}
+  <strong>{{ answer.reference }}</strong>
+{% endblock %}

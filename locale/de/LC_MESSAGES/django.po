@@ -3644,3 +3644,21 @@ msgstr "Verwenden"
 
 msgid "Required fields left to complete"
 msgstr "Noch auszufüllende Pflichtfelder"
+
+msgid "Self-registration"
+msgstr "Selbstregistrierung"
+
+msgid "Regulator decision & feedback"
+msgstr "Entscheidung und Rückmeldung der Aufsichtsbehörde"
+
+msgid "Revision deadline"
+msgstr "Überarbeitungsfrist"
+
+msgid "Deregistration"
+msgstr "Abmeldung"
+
+msgid "Reason"
+msgstr "Grund"
+
+msgid "Effective date"
+msgstr "Datum des Inkrafttretens"

@@ -10,6 +10,7 @@
 {% endblock %}
 {% block bootstrap5_extra_script %}
   {{ block.super }}
+  <script src="{% static 'js/async_pdf_download.js' %}" defer></script>
   <script src="{% static 'js/selfregistration/dashboard_actions.js' %}" defer></script>
   <script src="{% static 'js/selfregistration/dashboard_sort.js' %}" defer></script>
   <!-- Tempus Dominus v6, for the deregistration's effective date -->
@@ -282,16 +283,21 @@
                     </form>
                   {% endif %}
                   <!-- PDF Download -->
-                  <span class="d-inline-block"
-                        tabindex="0"
-                        data-bs-placement="top"
-                        data-bs-toggle="tooltip"
-                        title="{% translate 'Download PDF report (unavailable)' %}">
+                  {% if is_regulator or answer.has_submissions %}
+                    <a class="btn p-0 border-0 js-async-pdf"
+                       href="{% url 'selfregistration_pdf' answer.public_id %}"
+                       data-bs-placement="top"
+                       data-bs-toggle="tooltip"
+                       title="{% translate 'Download PDF report' %}">
+                      <i class="custom-icon-pdf h4" aria-hidden="true"></i>
+                      <span class="visually-hidden">{% translate "Download PDF report" %}</span>
+                    </a>
+                  {% else %}
                     <button class="btn p-0 border-0" type="button" disabled>
                       <i class="custom-icon-pdf h4" aria-hidden="true"></i>
                       <span class="visually-hidden">{% translate "Download PDF report (unavailable)" %}</span>
                     </button>
-                  </span>
+                  {% endif %}
                   <!-- Delete -->
                   {% if not is_regulator %}
                     {% if answer.status == "UNSUBMITTED" and not answer.has_responses %}

@@ -3688,3 +3688,21 @@ msgstr "Utiliser"
 
 msgid "Required fields left to complete"
 msgstr "Champs obligatoires restant à compléter"
+
+msgid "Self-registration"
+msgstr "Auto-enregistrement"
+
+msgid "Regulator decision & feedback"
+msgstr "Décision et commentaires du régulateur"
+
+msgid "Revision deadline"
+msgstr "Date limite de révision"
+
+msgid "Deregistration"
+msgstr "Désinscription"
+
+msgid "Reason"
+msgstr "Motif"
+
+msgid "Effective date"
+msgstr "Date de prise d’effet"
