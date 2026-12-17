@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:40+0100\n"
+"POT-Creation-Date: 2026-12-17 08:56+0100\n"
 "PO-Revision-Date: 2026-12-07 13:59+0000\n"
 "Last-Translator: Pascal Bertrand <Pascal.bertrand+RegAdmin@ilr.lu>\n"
 "Language-Team: \n"
@@ -16,7 +16,7 @@ msgstr ""
 #: theme/templates/account/api_keys.html:5
 #: theme/templates/account/api_keys.html:16
 #: theme/templates/admin/includes/header_links.html:41
-#: theme/templates/api/swagger_ui.html:32 theme/templates/parts/header.html:102
+#: theme/templates/api/swagger_ui.html:32 theme/templates/parts/header.html:108
 msgid "API keys"
 msgstr "API Schlüssel"
 
@@ -68,7 +68,7 @@ msgstr ""
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
-#: theme/templates/admin/app_list.html:76
+#: theme/templates/admin/app_list.html:74
 msgid "You don’t have permission to view or edit anything."
 msgstr "Sie haben keine Berechtigung, Inhalte anzuzeigen oder zu bearbeiten."
 
@@ -76,6 +76,51 @@ msgstr "Sie haben keine Berechtigung, Inhalte anzuzeigen oder zu bearbeiten."
 #, python-format
 msgid "Add this user to Company %(company)s?"
 msgstr "Diesen Benutzer mit Unternehmen %(company)s verbinden?"
+
+#: theme/templates/admin/custom_change_user_form.html:27
+msgid "You are changing the email address of this account:"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:31
+msgid "Current"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:37
+msgid "New"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:43
+msgid "When you confirm:"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:47
+msgid ""
+"the password and the 2FA of the account are reset, and the user is logged "
+"out;"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:50
+msgid "a link to set a new password is sent to the new address;"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:53
+msgid "a notice is sent to the current address."
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:57
+msgid ""
+"Check the new address carefully: whoever receives the link gets the account."
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:61
+msgid "The new address is at another domain"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:67
+msgid ""
+"Make sure the request comes from the account's owner through a channel you "
+"already know, not from the new address."
+msgstr ""
 
 #: theme/templates/admin/custom_change_user_list.html:16
 msgid ""
@@ -148,7 +193,7 @@ msgstr "Fortschritt"
 msgid "Attention"
 msgstr "Achtung"
 
-#: theme/templates/admin/includes/account_actions_confirm.html:20
+#: theme/templates/admin/includes/account_actions_confirm.html:21
 #: theme/templates/incidents/declaration.html:280
 #: theme/templates/modals/assign_incident.html:63
 #: theme/templates/modals/create_api_key.html:74
@@ -165,7 +210,7 @@ msgstr "Achtung"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: theme/templates/admin/includes/account_actions_confirm.html:25
+#: theme/templates/admin/includes/account_actions_confirm.html:26
 msgid "Confirm"
 msgstr "Bestätigen"
 
@@ -198,7 +243,7 @@ msgstr "Ersetzt durch"
 #: theme/templates/admin/includes/email_placeholders_help.html:43
 #: theme/templates/incidents/declaration.html:282
 #: theme/templates/incidents/incidents_base.html:715
-#: theme/templates/modals/accept_terms.html:37
+#: theme/templates/modals/accept_terms.html:63
 #: theme/templates/modals/access_log_base.html:22
 #: theme/templates/modals/assign_incident.html:10
 #: theme/templates/modals/contacts_incident.html:12
@@ -241,7 +286,7 @@ msgid "Close"
 msgstr "Schließen"
 
 #: theme/templates/admin/includes/header_links.html:11
-#: theme/templates/parts/header.html:92
+#: theme/templates/parts/header.html:98
 msgid "Account"
 msgstr "Konto"
 
@@ -250,18 +295,18 @@ msgid "Return to user interface"
 msgstr "Zurück zur Benutzeroberfläche"
 
 #: theme/templates/admin/includes/header_links.html:38
-#: theme/templates/parts/header.html:95
+#: theme/templates/parts/header.html:101
 msgid "Security"
 msgstr "Sicherheit"
 
 #: theme/templates/admin/includes/header_links.html:39
-#: theme/templates/parts/header.html:98
+#: theme/templates/parts/header.html:104
 msgid "Password"
 msgstr "Passwort"
 
 #: theme/templates/admin/includes/header_links.html:44
-#: theme/templates/parts/header.html:109
-#: theme/templates/registration/base.html:44
+#: theme/templates/parts/header.html:115
+#: theme/templates/registration/base.html:45
 msgid "Log out"
 msgstr "Abmelden"
 
@@ -270,6 +315,7 @@ msgid "Variables Django Settings"
 msgstr "Django-Einstellungsvariablen"
 
 #: theme/templates/admin/settings_list.html:19
+#: theme/templates/cookiebanner/admin.html:29
 #: theme/templates/cookiebanner/bootstrap5.html:53
 #: theme/templates/home/contact.html:32
 #: theme/templates/incidents/contact_form.html:13
@@ -316,31 +362,66 @@ msgstr ""
 "Ihren Schlüssel ein: Er wird nur so lange gespeichert, bis Sie diese Seite "
 "verlassen."
 
+#: theme/templates/cookiebanner/admin.html:20
 #: theme/templates/cookiebanner/bootstrap5.html:44
 msgid "Details"
 msgstr "Details"
 
+#: theme/templates/cookiebanner/admin.html:24
 #: theme/templates/cookiebanner/bootstrap5.html:49
 msgid "Cookies description"
 msgstr "Beschreibung der Cookies"
 
+#: theme/templates/cookiebanner/admin.html:32
 #: theme/templates/cookiebanner/bootstrap5.html:56
 #: theme/templates/reporting/add_recommendations.html:107
 #: theme/templates/reporting/recommendations.html:53
 msgid "Description"
 msgstr "Beschreibung"
 
+#: theme/templates/cookiebanner/admin.html:35
 #: theme/templates/cookiebanner/bootstrap5.html:59
 msgid "Content"
 msgstr "Inhalt"
 
+#: theme/templates/cookiebanner/admin.html:38
 #: theme/templates/cookiebanner/bootstrap5.html:62
 msgid "Maximum duration"
 msgstr "Maximale Dauer"
 
+#: theme/templates/cookiebanner/admin.html:73
 #: theme/templates/cookiebanner/bootstrap5.html:98
 msgid "Accept"
 msgstr "Akzeptieren"
+
+#: theme/templates/emails/email_address_changed.html:4
+#: theme/templates/emails/suggestion_link_user_account.html:9
+msgid "Dear Madam or Sir,"
+msgstr "Sehr geehrte Frau, sehr geehrter Herr,"
+
+#: theme/templates/emails/email_address_changed.html:7
+#, python-format
+msgid ""
+"The email address of your %(site_name)s account has been changed by an "
+"administrator. The account now uses %(new_email)s."
+msgstr ""
+
+#: theme/templates/emails/email_address_changed.html:12
+msgid ""
+"This address can no longer be used to sign in. The password and the two-"
+"factor authentication of the account have been reset, and a link to set a "
+"new password has been sent to the new address."
+msgstr ""
+
+#: theme/templates/emails/email_address_changed.html:17
+#, python-format
+msgid "If you did not expect this change, please contact %(contact_email)s."
+msgstr ""
+
+#: theme/templates/emails/email_address_changed.html:22
+#: theme/templates/emails/suggestion_link_user_account.html:53
+msgid "Best regards,"
+msgstr "Mit freundlichen Grüßen,"
 
 #: theme/templates/emails/incident_mass_export.html:4
 #: theme/templates/emails/security_objective_mass_export.html:4
@@ -405,10 +486,6 @@ msgstr "Sicherheitsziele"
 msgid "Dear %(operator_admin_name)s,"
 msgstr "Sehr geehrte(r) %(operator_admin_name)s,"
 
-#: theme/templates/emails/suggestion_link_user_account.html:9
-msgid "Dear Madam or Sir,"
-msgstr "Sehr geehrte Frau, sehr geehrter Herr,"
-
 #: theme/templates/emails/suggestion_link_user_account.html:13
 #, python-format
 msgid ""
@@ -463,10 +540,6 @@ msgstr "Andernfalls können Sie diese Nachricht gerne ignorieren."
 #: theme/templates/emails/suggestion_link_user_account.html:50
 msgid "Thank you."
 msgstr "Vielen Dank."
-
-#: theme/templates/emails/suggestion_link_user_account.html:53
-msgid "Best regards,"
-msgstr "Mit freundlichen Grüßen,"
 
 #: theme/templates/home/bootstrap.html:50
 msgid "Skip to main content"
@@ -630,7 +703,7 @@ msgid "Term defined in Article 1 of SERIMA's Terms of Use."
 msgstr "Term defined in Article 1 of SERIMA's Terms of Use."
 
 #: theme/templates/home/index.html:10
-#: theme/templates/unfold/helpers/welcomemsg.html:12
+#: theme/templates/unfold/helpers/welcomemsg.html:13
 msgid "Home"
 msgstr "Startseite"
 
@@ -2459,15 +2532,17 @@ msgstr "Suchen"
 msgid "Saved automatically - Last saved at"
 msgstr "Wurde automatisch gespeichert – Zuletzt gespeichert am"
 
-#: theme/templates/modals/accept_terms.html:9
-#: theme/templates/modals/accept_terms.html:23
+#: theme/templates/modals/accept_terms.html:17
 #: theme/templates/modals/accept_terms.html:27
-#: theme/templates/modals/accept_terms.html:57
+#: theme/templates/modals/accept_terms.html:36
+#: theme/templates/modals/accept_terms.html:58
+#: theme/templates/modals/accept_terms.html:80
 #: theme/templates/registration/signup.html:59
 msgid "Terms of Service"
 msgstr "Nutzungsbedingungen"
 
-#: theme/templates/modals/accept_terms.html:67
+#: theme/templates/modals/accept_terms.html:41
+#: theme/templates/modals/accept_terms.html:86
 msgid "Continue"
 msgstr "Weiter"
 
@@ -3010,15 +3085,15 @@ msgid "Accessibility statement"
 msgstr "Erklärung zur Barrierefreiheit"
 
 #: theme/templates/parts/header.html:9
-#: theme/templates/registration/base.html:20
+#: theme/templates/registration/base.html:21
 msgid "Main menu"
 msgstr "Hauptmenü"
 
-#: theme/templates/parts/header.html:76
+#: theme/templates/parts/header.html:82
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: theme/templates/parts/header.html:116
+#: theme/templates/parts/header.html:122
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -3046,22 +3121,63 @@ msgstr "der"
 msgid "entries"
 msgstr "Einträgen"
 
-#: theme/templates/registration/base.html:14
+#: theme/templates/registration/base.html:15
 #: theme/templates/registration/login.html:37
 msgid "Sign in"
 msgstr "Anmelden"
 
-#: theme/templates/registration/base.html:48
+#: theme/templates/registration/base.html:49
 #: theme/templates/registration/login.html:61
 msgid "Login"
 msgstr "Login"
 
-#: theme/templates/registration/base.html:53
+#: theme/templates/registration/base.html:54
 #: theme/templates/registration/login.html:96
 #: theme/templates/registration/signup.html:11
 #: theme/templates/registration/signup.html:66
 msgid "Create account"
 msgstr "Benutzerkonto erstellen"
+
+#: theme/templates/registration/email_changed_reset_email.html:3
+#, python-format
+msgid ""
+"An administrator has changed the email address of your account at "
+"%(site_name)s. Your username is now this address: %(email)s"
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:6
+msgid ""
+"For your security, the password and the two-factor authentication of the "
+"account have been reset. Please go to the following page and set a new "
+"password:"
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:10
+#, python-format
+msgid ""
+"This link works once and expires after %(timeout_minutes)s minutes. After "
+"that, ask for a new one with “Password forgotten?” on the login page, with "
+"this address. At your next login, you will set up two-factor authentication "
+"again."
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:13
+#, python-format
+msgid ""
+"If you did not expect this change, do not use the link and contact "
+"%(contact_email)s."
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:16
+#: theme/templates/registration/password_reset_email.html:12
+#, python-format
+msgid "The %(site_name)s team"
+msgstr "Ihr %(site_name)s-Team"
+
+#: theme/templates/registration/email_changed_reset_subject.txt:2
+#, python-format
+msgid "The email address of your %(site_name)s account has been changed"
+msgstr ""
 
 #: theme/templates/registration/login.html:27
 msgid "Report an incident <strong>with</strong> account"
@@ -3218,11 +3334,6 @@ msgstr "Ihr Benutzername:"
 #: theme/templates/registration/password_reset_email.html:11
 msgid "Thank you for visiting our website!"
 msgstr "Vielen Dank für Ihren Besuch auf unserer Webseite!"
-
-#: theme/templates/registration/password_reset_email.html:12
-#, python-format
-msgid "The %(site_name)s team"
-msgstr "Ihr %(site_name)s-Team"
 
 #: theme/templates/registration/password_reset_form.html:14
 msgid "Forgot your password? Enter your email to receive reset instructions."
@@ -3611,18 +3722,22 @@ msgstr "Nächste Seite"
 msgid "Last page"
 msgstr "Letzte Seite"
 
-#: theme/templates/unfold/helpers/welcomemsg.html:29
+#: theme/templates/unfold/helpers/welcomemsg.html:19
+msgid "Toggle navigation"
+msgstr ""
+
+#: theme/templates/unfold/helpers/welcomemsg.html:36
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
 msgstr[0] "%(counter)s Ergebnis"
 msgstr[1] "%(counter)s Ergebnisse"
 
-#: theme/templates/unfold/helpers/welcomemsg.html:31
+#: theme/templates/unfold/helpers/welcomemsg.html:38
 #, python-format
 msgid "%(full_result_count)s total"
 msgstr "%(full_result_count)s insgesamt"
 
-#: theme/templates/unfold/helpers/welcomemsg.html:33
+#: theme/templates/unfold/helpers/welcomemsg.html:40
 msgid "Show all"
 msgstr "Alle anzeigen"
