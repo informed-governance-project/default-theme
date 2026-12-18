@@ -1,0 +1,7 @@
+{% if unlink_title %}
+  <span class="material-symbols-outlined md-18 text-red-600 dark:text-red-500"
+        aria-hidden="true">person_remove</span>
+  <span class="sr-only">{{ unlink_title }}</span>
+{% else %}
+  <span class="material-symbols-outlined md-18 text-red-600 dark:text-red-500">delete</span>
+{% endif %}

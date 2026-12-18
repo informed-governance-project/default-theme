@@ -1,0 +1,29 @@
+{% load unfold %}
+{% comment %}
+  Unfold's inline delete control, with plain tags rather than its computed tag name, which djLint
+  breaks apart. An inline that links an account to an entity (unlink_title on the inline,
+  governanceplatform/admin.py) removes the link, not the account: inline_delete_icon.html then shows
+  a remove-person icon with a tooltip saying so, instead of the bin.
+{% endcomment %}
+{% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}
+  {% with unlink_title=inline_admin_formset.opts.unlink_title %}
+    {% if inline_admin_form.original %}
+      <label class="cursor-pointer flex h-[38px] w-[38px] items-center justify-center rounded-default select-none transition-colors hover:bg-base-50 dark:hover:bg-base-800"
+             {% if unlink_title %}
+               title="{{ unlink_title }}"
+             {% endif %}>
+        {% include "unfold/helpers/edit_inline/inline_delete_icon.html" %}
+        <div class="hidden">
+          {{ inline_admin_form.deletion_field.field|add_css_class:"delete" }}
+        </div>
+      </label>
+    {% else %}
+      <div class="cursor-pointer flex h-[38px] w-[38px] items-center justify-center rounded-default select-none transition-colors hover:bg-base-50 dark:hover:bg-base-800 delete-template"
+           {% if unlink_title %}
+             title="{{ unlink_title }}"
+           {% endif %}>
+        {% include "unfold/helpers/edit_inline/inline_delete_icon.html" %}
+      </div>
+    {% endif %}
+  {% endwith %}
+{% endif %}
