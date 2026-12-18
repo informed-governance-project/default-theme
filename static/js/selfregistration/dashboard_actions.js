@@ -26,3 +26,18 @@ deleteProcedureModal?.addEventListener("show.bs.modal", (event) => {
   }
   document.getElementById("sr-delete-procedure-form").action = url;
 });
+
+$(document).on("click", "[data-sr-log]", function () {
+  const dialog = document.getElementById("sr-access-log");
+  if (dialog.hasAttribute("aria-busy")) return;
+
+  dialog.setAttribute("aria-busy", "true");
+  $(dialog).find(".modal-dialog").load(this.dataset.srLog, function (_, status) {
+    dialog.removeAttribute("aria-busy");
+    if (status === "error" || !dialog.querySelector("#access_log_label")) {
+      window.location.reload();
+      return;
+    }
+    bootstrap.Modal.getOrCreateInstance(dialog).show();
+  });
+});

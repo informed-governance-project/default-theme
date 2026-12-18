@@ -343,7 +343,9 @@
                         <div class="dropdown-item">
                           <button class="btn btn-sm border-0 p-0 d-flex justify-content-start w-100 text-start"
                                   type="button"
-                                  disabled>
+                                  data-sr-log="{% url 'selfregistration_access_log' answer.public_id %}"
+                                  aria-haspopup="dialog"
+                                  aria-controls="sr-access-log">
                             <i class="custom-icon-log h4" aria-hidden="true"></i>
                             {% translate "Access Log" %}
                           </button>
@@ -440,6 +442,14 @@
        aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       {% include "modals/sr_dashboard_columns.html" %}
+    </div>
+  </div>
+  <div class="modal fade"
+       id="sr-access-log"
+       tabindex="-1"
+       aria-labelledby="access_log_label"
+       aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
     </div>
   </div>
   {% include "modals/sr_version_control.html" %}

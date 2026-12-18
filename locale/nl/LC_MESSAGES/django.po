@@ -3653,3 +3653,6 @@ msgstr "Reden"
 
 msgid "Effective date"
 msgstr "Ingangsdatum"
+
+msgid "Version submitted at"
+msgstr "Versie ingediend op"
