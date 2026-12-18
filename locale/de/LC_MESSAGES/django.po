@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:56+0100\n"
+"POT-Creation-Date: 2026-12-18 10:08+0100\n"
 "PO-Revision-Date: 2026-12-07 13:59+0000\n"
 "Last-Translator: Pascal Bertrand <Pascal.bertrand+RegAdmin@ilr.lu>\n"
 "Language-Team: \n"
@@ -77,46 +77,46 @@ msgstr "Sie haben keine Berechtigung, Inhalte anzuzeigen oder zu bearbeiten."
 msgid "Add this user to Company %(company)s?"
 msgstr "Diesen Benutzer mit Unternehmen %(company)s verbinden?"
 
-#: theme/templates/admin/custom_change_user_form.html:27
+#: theme/templates/admin/custom_change_user_form.html:32
 msgid "You are changing the email address of this account:"
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:31
+#: theme/templates/admin/custom_change_user_form.html:36
 msgid "Current"
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:37
+#: theme/templates/admin/custom_change_user_form.html:42
 msgid "New"
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:43
+#: theme/templates/admin/custom_change_user_form.html:48
 msgid "When you confirm:"
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:47
+#: theme/templates/admin/custom_change_user_form.html:52
 msgid ""
 "the password and the 2FA of the account are reset, and the user is logged "
 "out;"
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:50
+#: theme/templates/admin/custom_change_user_form.html:55
 msgid "a link to set a new password is sent to the new address;"
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:53
+#: theme/templates/admin/custom_change_user_form.html:58
 msgid "a notice is sent to the current address."
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:57
+#: theme/templates/admin/custom_change_user_form.html:62
 msgid ""
 "Check the new address carefully: whoever receives the link gets the account."
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:61
+#: theme/templates/admin/custom_change_user_form.html:66
 msgid "The new address is at another domain"
 msgstr ""
 
-#: theme/templates/admin/custom_change_user_form.html:67
+#: theme/templates/admin/custom_change_user_form.html:72
 msgid ""
 "Make sure the request comes from the account's owner through a channel you "
 "already know, not from the new address."
@@ -146,6 +146,90 @@ msgstr ""
 #: theme/templates/admin/custom_change_user_list.html:28
 msgid "Reset accepted cookies"
 msgstr "Akzeptierte Cookies zurücksetzen"
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:22
+#: theme/templates/modals/create_report_project.html:100
+#: theme/templates/modals/review_comment_so_declaration.html:40
+msgid "Save"
+msgstr "Speichern"
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:38
+msgid "Save and continue editing"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:40
+msgid "Save and view"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:46
+msgid "Save and add another"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:51
+msgid "Save as new"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:59
+#: theme/templates/admin/includes/email_placeholders_help.html:43
+#: theme/templates/incidents/declaration.html:282
+#: theme/templates/incidents/incidents_base.html:715
+#: theme/templates/modals/accept_terms.html:63
+#: theme/templates/modals/access_log_base.html:22
+#: theme/templates/modals/assign_incident.html:10
+#: theme/templates/modals/contacts_incident.html:12
+#: theme/templates/modals/copy_so_declaration.html:16
+#: theme/templates/modals/create_api_key.html:15
+#: theme/templates/modals/create_report_project.html:22
+#: theme/templates/modals/create_so_declaration.html:16
+#: theme/templates/modals/delete_incident.html:12
+#: theme/templates/modals/delete_report_project.html:12
+#: theme/templates/modals/delete_report_recommendation.html:12
+#: theme/templates/modals/delete_so_declaration.html:12
+#: theme/templates/modals/export_incidents.html:22
+#: theme/templates/modals/export_security_objectives.html:17
+#: theme/templates/modals/incidents_dashboard_hide_columns.html:11
+#: theme/templates/modals/previous_answer.html:11
+#: theme/templates/modals/report_versions.html:12
+#: theme/templates/modals/report_versions_workflow_comment.html:8
+#: theme/templates/modals/reporting_dashboard_hide_columns.html:11
+#: theme/templates/modals/review_comment_report.html:15
+#: theme/templates/modals/review_comment_so_declaration.html:14
+#: theme/templates/modals/revoke_api_key.html:10
+#: theme/templates/modals/risk_analysis_import.html:16
+#: theme/templates/modals/so_contacts.html:13
+#: theme/templates/modals/so_dashboard_hide_columns.html:11
+#: theme/templates/modals/so_previous_version_measure.html:11
+#: theme/templates/modals/so_previous_version_planned_actions.html:11
+#: theme/templates/modals/so_versions.html:12
+#: theme/templates/modals/so_versions_review_comment_so_declaration.html:8
+#: theme/templates/modals/update_so_declaration.html:12
+#: theme/templates/modals/workflow_comment.html:20
+#: theme/templates/parts/messages.html:16
+#: theme/templates/parts/messages.html:17
+#: theme/templates/reporting/add_recommendations.html:65
+#: theme/templates/reporting/dashboard.html:327
+#: theme/templates/reporting/project_dashboard.html:353
+#: theme/templates/security_objectives/declaration.html:193
+#: theme/templates/security_objectives/declaration.html:619
+#: theme/templates/security_objectives/so_dashboard_base.html:436
+msgid "Close"
+msgstr "Schließen"
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:69
+#: theme/templates/modals/delete_incident.html:29
+#: theme/templates/modals/delete_report_project.html:27
+#: theme/templates/modals/delete_report_recommendation.html:28
+#: theme/templates/modals/delete_so_declaration.html:41
+#: theme/templates/operator/incidents.html:117
+#: theme/templates/operator/incidents.html:120
+#: theme/templates/operator/so_dashboard.html:132
+#: theme/templates/operator/so_dashboard.html:187
+#: theme/templates/regulator/so_dashboard.html:108
+#: theme/templates/regulator/so_dashboard.html:164
+#: theme/templates/reporting/dashboard.html:290
+#: theme/templates/reporting/recommendations.html:78
+msgid "Delete"
+msgstr "Löschen"
 
 #: theme/templates/admin/import_export_extensions/celery_import_results.html:30
 msgid ""
@@ -239,51 +323,6 @@ msgstr "Platzhalter"
 #: theme/templates/admin/includes/email_placeholders_help.html:24
 msgid "Replaced by"
 msgstr "Ersetzt durch"
-
-#: theme/templates/admin/includes/email_placeholders_help.html:43
-#: theme/templates/incidents/declaration.html:282
-#: theme/templates/incidents/incidents_base.html:715
-#: theme/templates/modals/accept_terms.html:63
-#: theme/templates/modals/access_log_base.html:22
-#: theme/templates/modals/assign_incident.html:10
-#: theme/templates/modals/contacts_incident.html:12
-#: theme/templates/modals/copy_so_declaration.html:16
-#: theme/templates/modals/create_api_key.html:15
-#: theme/templates/modals/create_report_project.html:22
-#: theme/templates/modals/create_so_declaration.html:16
-#: theme/templates/modals/delete_incident.html:12
-#: theme/templates/modals/delete_report_project.html:12
-#: theme/templates/modals/delete_report_recommendation.html:12
-#: theme/templates/modals/delete_so_declaration.html:12
-#: theme/templates/modals/export_incidents.html:22
-#: theme/templates/modals/export_security_objectives.html:17
-#: theme/templates/modals/incidents_dashboard_hide_columns.html:11
-#: theme/templates/modals/previous_answer.html:11
-#: theme/templates/modals/report_versions.html:12
-#: theme/templates/modals/report_versions_workflow_comment.html:8
-#: theme/templates/modals/reporting_dashboard_hide_columns.html:11
-#: theme/templates/modals/review_comment_report.html:15
-#: theme/templates/modals/review_comment_so_declaration.html:14
-#: theme/templates/modals/revoke_api_key.html:10
-#: theme/templates/modals/risk_analysis_import.html:16
-#: theme/templates/modals/so_contacts.html:13
-#: theme/templates/modals/so_dashboard_hide_columns.html:11
-#: theme/templates/modals/so_previous_version_measure.html:11
-#: theme/templates/modals/so_previous_version_planned_actions.html:11
-#: theme/templates/modals/so_versions.html:12
-#: theme/templates/modals/so_versions_review_comment_so_declaration.html:8
-#: theme/templates/modals/update_so_declaration.html:12
-#: theme/templates/modals/workflow_comment.html:20
-#: theme/templates/parts/messages.html:16
-#: theme/templates/parts/messages.html:17
-#: theme/templates/reporting/add_recommendations.html:65
-#: theme/templates/reporting/dashboard.html:327
-#: theme/templates/reporting/project_dashboard.html:353
-#: theme/templates/security_objectives/declaration.html:193
-#: theme/templates/security_objectives/declaration.html:619
-#: theme/templates/security_objectives/so_dashboard_base.html:436
-msgid "Close"
-msgstr "Schließen"
 
 #: theme/templates/admin/includes/header_links.html:11
 #: theme/templates/parts/header.html:98
@@ -2741,11 +2780,6 @@ msgstr "Projekt bearbeiten"
 msgid "New project"
 msgstr "Neues Projekt"
 
-#: theme/templates/modals/create_report_project.html:100
-#: theme/templates/modals/review_comment_so_declaration.html:40
-msgid "Save"
-msgstr "Speichern"
-
 #: theme/templates/modals/create_so_declaration.html:11
 msgid "Create a new security objectives statement"
 msgstr "Neue Erklärung der Sicherheitsziele erstellen"
@@ -2757,21 +2791,6 @@ msgstr "Vorfall löschen"
 #: theme/templates/modals/delete_incident.html:19
 msgid "Are you sure that you want to delete the incident?"
 msgstr "Sind Sie sicher, dass Sie den Vorfall löschen möchten?"
-
-#: theme/templates/modals/delete_incident.html:29
-#: theme/templates/modals/delete_report_project.html:27
-#: theme/templates/modals/delete_report_recommendation.html:28
-#: theme/templates/modals/delete_so_declaration.html:41
-#: theme/templates/operator/incidents.html:117
-#: theme/templates/operator/incidents.html:120
-#: theme/templates/operator/so_dashboard.html:132
-#: theme/templates/operator/so_dashboard.html:187
-#: theme/templates/regulator/so_dashboard.html:108
-#: theme/templates/regulator/so_dashboard.html:164
-#: theme/templates/reporting/dashboard.html:290
-#: theme/templates/reporting/recommendations.html:78
-msgid "Delete"
-msgstr "Löschen"
 
 #: theme/templates/modals/delete_report_project.html:7
 msgid "Confirm Deletion of Project"
@@ -3697,6 +3716,14 @@ msgstr "Zurück zur Kontosicherheit"
 #: theme/templates/two_factor/core/setup_complete.html:30
 msgid "Add Phone Number"
 msgstr "Telefonnummer hinzufügen"
+
+#: theme/templates/unfold/helpers/edit_inline/inline_delete_undo.html:14
+msgid "This item will be deleted."
+msgstr ""
+
+#: theme/templates/unfold/helpers/edit_inline/inline_delete_undo.html:17
+msgid "Click to cancel"
+msgstr ""
 
 #: theme/templates/unfold/helpers/edit_inline/stacked_title.html:42
 msgid "Show or hide the details"
