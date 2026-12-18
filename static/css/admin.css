@@ -1091,7 +1091,8 @@ body > #page {
     color: var(--color-base-700);
 }
 
-.inline-toggle:focus-visible {
+.inline-toggle:focus-visible,
+.inline-nested-toggle:focus-visible {
     outline: 2px solid var(--color-primary-400);
     outline-offset: 2px;
 }
@@ -1305,4 +1306,10 @@ table:is(.import-preview-table, .import-preview) > thead th {
 .admin-sidebar-toggle:focus-visible {
     outline: 2px solid var(--color-primary-400);
     outline-offset: 2px;
+}
+
+#pages-group .nested-formset th > span > span:first-child {
+    max-inline-size: 10ch;
+    white-space: normal;
+    text-wrap: balance;
 }

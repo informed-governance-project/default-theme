@@ -1,0 +1,21 @@
+{% if nested_inline %}
+  <h2 class="dark:border-base-800 flex flex-row items-center gap-3 font-semibold text-font-important-light dark:text-font-important-dark">
+    {% if inline_admin_formset.is_collapsible %}
+      <button type="button"
+              class="inline-nested-toggle flex w-full items-center text-left cursor-pointer"
+              x-on:click="open = !open"
+              x-bind:aria-expanded="open.toString()">
+      {% endif %}
+      {% if inline_admin_formset.formset.max_num == 1 %}
+        {{ inline_admin_formset.opts.verbose_name|capfirst }}
+      {% else %}
+        {{ inline_admin_formset.opts.verbose_name_plural|capfirst }}
+      {% endif %}
+      {% if inline_admin_formset.is_collapsible %}
+        <span class="material-symbols-outlined ml-auto transition-transform"
+              aria-hidden="true"
+              x-bind:class="{ 'rotate-180': open }">expand_more</span>
+      </button>
+    {% endif %}
+  </h2>
+{% endif %}
