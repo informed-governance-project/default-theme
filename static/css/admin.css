@@ -650,6 +650,15 @@ div:has(> #header-inner) {
     gap: 8px;
 }
 
+/* Why the operator or account form offers no Delete button (custom_change_company_form.html,
+   custom_change_user_form.html). */
+.delete-unavailable-note {
+    max-width: 48rem;
+    margin-top: 1rem;
+    color: var(--color-base-500);
+    font-size: 0.875rem;
+}
+
 /* Prompt shown above the user detail form while a suggestion to link the account is pending. */
 .pending-link-prompt {
     max-width: 500px;

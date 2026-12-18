@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:40+0100\n"
+"POT-Creation-Date: 2026-12-18 10:08+0100\n"
 "PO-Revision-Date: 2026-12-07 13:59+0000\n"
 "Last-Translator: Christophe Vermeulen <Christophe.Vermeulen@ibpt.be>\n"
 "Language: nl\n"
@@ -15,7 +15,7 @@ msgstr ""
 #: theme/templates/account/api_keys.html:5
 #: theme/templates/account/api_keys.html:16
 #: theme/templates/admin/includes/header_links.html:41
-#: theme/templates/api/swagger_ui.html:32 theme/templates/parts/header.html:102
+#: theme/templates/api/swagger_ui.html:32 theme/templates/parts/header.html:108
 msgid "API keys"
 msgstr ""
 
@@ -61,7 +61,7 @@ msgstr "Velden met een sterretje (*) zijn verplicht."
 msgid "Save changes"
 msgstr "Wijzigingen opslaan"
 
-#: theme/templates/admin/app_list.html:76
+#: theme/templates/admin/app_list.html:74
 msgid "You don’t have permission to view or edit anything."
 msgstr ""
 
@@ -69,6 +69,51 @@ msgstr ""
 #, python-format
 msgid "Add this user to Company %(company)s?"
 msgstr "Deze gebruiker toevoegen aan Onderneming%(company)s?"
+
+#: theme/templates/admin/custom_change_user_form.html:32
+msgid "You are changing the email address of this account:"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:36
+msgid "Current"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:42
+msgid "New"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:48
+msgid "When you confirm:"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:52
+msgid ""
+"the password and the 2FA of the account are reset, and the user is logged "
+"out;"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:55
+msgid "a link to set a new password is sent to the new address;"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:58
+msgid "a notice is sent to the current address."
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:62
+msgid ""
+"Check the new address carefully: whoever receives the link gets the account."
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:66
+msgid "The new address is at another domain"
+msgstr ""
+
+#: theme/templates/admin/custom_change_user_form.html:72
+msgid ""
+"Make sure the request comes from the account's owner through a channel you "
+"already know, not from the new address."
+msgstr ""
 
 #: theme/templates/admin/custom_change_user_list.html:16
 msgid ""
@@ -93,6 +138,90 @@ msgstr ""
 #: theme/templates/admin/custom_change_user_list.html:28
 msgid "Reset accepted cookies"
 msgstr "Aanvaarde cookies resetten"
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:22
+#: theme/templates/modals/create_report_project.html:100
+#: theme/templates/modals/review_comment_so_declaration.html:40
+msgid "Save"
+msgstr "Opslaan"
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:38
+msgid "Save and continue editing"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:40
+msgid "Save and view"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:46
+msgid "Save and add another"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:51
+msgid "Save as new"
+msgstr ""
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:59
+#: theme/templates/admin/includes/email_placeholders_help.html:43
+#: theme/templates/incidents/declaration.html:282
+#: theme/templates/incidents/incidents_base.html:715
+#: theme/templates/modals/accept_terms.html:63
+#: theme/templates/modals/access_log_base.html:22
+#: theme/templates/modals/assign_incident.html:10
+#: theme/templates/modals/contacts_incident.html:12
+#: theme/templates/modals/copy_so_declaration.html:16
+#: theme/templates/modals/create_api_key.html:15
+#: theme/templates/modals/create_report_project.html:22
+#: theme/templates/modals/create_so_declaration.html:16
+#: theme/templates/modals/delete_incident.html:12
+#: theme/templates/modals/delete_report_project.html:12
+#: theme/templates/modals/delete_report_recommendation.html:12
+#: theme/templates/modals/delete_so_declaration.html:12
+#: theme/templates/modals/export_incidents.html:22
+#: theme/templates/modals/export_security_objectives.html:17
+#: theme/templates/modals/incidents_dashboard_hide_columns.html:11
+#: theme/templates/modals/previous_answer.html:11
+#: theme/templates/modals/report_versions.html:12
+#: theme/templates/modals/report_versions_workflow_comment.html:8
+#: theme/templates/modals/reporting_dashboard_hide_columns.html:11
+#: theme/templates/modals/review_comment_report.html:15
+#: theme/templates/modals/review_comment_so_declaration.html:14
+#: theme/templates/modals/revoke_api_key.html:10
+#: theme/templates/modals/risk_analysis_import.html:16
+#: theme/templates/modals/so_contacts.html:13
+#: theme/templates/modals/so_dashboard_hide_columns.html:11
+#: theme/templates/modals/so_previous_version_measure.html:11
+#: theme/templates/modals/so_previous_version_planned_actions.html:11
+#: theme/templates/modals/so_versions.html:12
+#: theme/templates/modals/so_versions_review_comment_so_declaration.html:8
+#: theme/templates/modals/update_so_declaration.html:12
+#: theme/templates/modals/workflow_comment.html:20
+#: theme/templates/parts/messages.html:16
+#: theme/templates/parts/messages.html:17
+#: theme/templates/reporting/add_recommendations.html:65
+#: theme/templates/reporting/dashboard.html:327
+#: theme/templates/reporting/project_dashboard.html:353
+#: theme/templates/security_objectives/declaration.html:193
+#: theme/templates/security_objectives/declaration.html:619
+#: theme/templates/security_objectives/so_dashboard_base.html:436
+msgid "Close"
+msgstr "Sluiten"
+
+#: theme/templates/admin/governanceplatform/user/submit_line.html:69
+#: theme/templates/modals/delete_incident.html:29
+#: theme/templates/modals/delete_report_project.html:27
+#: theme/templates/modals/delete_report_recommendation.html:28
+#: theme/templates/modals/delete_so_declaration.html:41
+#: theme/templates/operator/incidents.html:117
+#: theme/templates/operator/incidents.html:120
+#: theme/templates/operator/so_dashboard.html:132
+#: theme/templates/operator/so_dashboard.html:187
+#: theme/templates/regulator/so_dashboard.html:108
+#: theme/templates/regulator/so_dashboard.html:164
+#: theme/templates/reporting/dashboard.html:290
+#: theme/templates/reporting/recommendations.html:78
+msgid "Delete"
+msgstr "Verwijderen"
 
 #: theme/templates/admin/import_export_extensions/celery_import_results.html:30
 msgid ""
@@ -138,7 +267,7 @@ msgstr "Vordering"
 msgid "Attention"
 msgstr "Opgelet"
 
-#: theme/templates/admin/includes/account_actions_confirm.html:20
+#: theme/templates/admin/includes/account_actions_confirm.html:21
 #: theme/templates/incidents/declaration.html:280
 #: theme/templates/modals/assign_incident.html:63
 #: theme/templates/modals/create_api_key.html:74
@@ -155,7 +284,7 @@ msgstr "Opgelet"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: theme/templates/admin/includes/account_actions_confirm.html:25
+#: theme/templates/admin/includes/account_actions_confirm.html:26
 msgid "Confirm"
 msgstr "Bevestigen"
 
@@ -185,53 +314,8 @@ msgstr "Placeholder"
 msgid "Replaced by"
 msgstr "Vervangen door"
 
-#: theme/templates/admin/includes/email_placeholders_help.html:43
-#: theme/templates/incidents/declaration.html:282
-#: theme/templates/incidents/incidents_base.html:715
-#: theme/templates/modals/accept_terms.html:37
-#: theme/templates/modals/access_log_base.html:22
-#: theme/templates/modals/assign_incident.html:10
-#: theme/templates/modals/contacts_incident.html:12
-#: theme/templates/modals/copy_so_declaration.html:16
-#: theme/templates/modals/create_api_key.html:15
-#: theme/templates/modals/create_report_project.html:22
-#: theme/templates/modals/create_so_declaration.html:16
-#: theme/templates/modals/delete_incident.html:12
-#: theme/templates/modals/delete_report_project.html:12
-#: theme/templates/modals/delete_report_recommendation.html:12
-#: theme/templates/modals/delete_so_declaration.html:12
-#: theme/templates/modals/export_incidents.html:22
-#: theme/templates/modals/export_security_objectives.html:17
-#: theme/templates/modals/incidents_dashboard_hide_columns.html:11
-#: theme/templates/modals/previous_answer.html:11
-#: theme/templates/modals/report_versions.html:12
-#: theme/templates/modals/report_versions_workflow_comment.html:8
-#: theme/templates/modals/reporting_dashboard_hide_columns.html:11
-#: theme/templates/modals/review_comment_report.html:15
-#: theme/templates/modals/review_comment_so_declaration.html:14
-#: theme/templates/modals/revoke_api_key.html:10
-#: theme/templates/modals/risk_analysis_import.html:16
-#: theme/templates/modals/so_contacts.html:13
-#: theme/templates/modals/so_dashboard_hide_columns.html:11
-#: theme/templates/modals/so_previous_version_measure.html:11
-#: theme/templates/modals/so_previous_version_planned_actions.html:11
-#: theme/templates/modals/so_versions.html:12
-#: theme/templates/modals/so_versions_review_comment_so_declaration.html:8
-#: theme/templates/modals/update_so_declaration.html:12
-#: theme/templates/modals/workflow_comment.html:20
-#: theme/templates/parts/messages.html:16
-#: theme/templates/parts/messages.html:17
-#: theme/templates/reporting/add_recommendations.html:65
-#: theme/templates/reporting/dashboard.html:327
-#: theme/templates/reporting/project_dashboard.html:353
-#: theme/templates/security_objectives/declaration.html:193
-#: theme/templates/security_objectives/declaration.html:619
-#: theme/templates/security_objectives/so_dashboard_base.html:436
-msgid "Close"
-msgstr "Sluiten"
-
 #: theme/templates/admin/includes/header_links.html:11
-#: theme/templates/parts/header.html:92
+#: theme/templates/parts/header.html:98
 msgid "Account"
 msgstr "Account"
 
@@ -240,18 +324,18 @@ msgid "Return to user interface"
 msgstr "Terug naar de gebruikersinterface"
 
 #: theme/templates/admin/includes/header_links.html:38
-#: theme/templates/parts/header.html:95
+#: theme/templates/parts/header.html:101
 msgid "Security"
 msgstr "Veiligheid"
 
 #: theme/templates/admin/includes/header_links.html:39
-#: theme/templates/parts/header.html:98
+#: theme/templates/parts/header.html:104
 msgid "Password"
 msgstr "Wachtwoord"
 
 #: theme/templates/admin/includes/header_links.html:44
-#: theme/templates/parts/header.html:109
-#: theme/templates/registration/base.html:44
+#: theme/templates/parts/header.html:115
+#: theme/templates/registration/base.html:45
 msgid "Log out"
 msgstr "Uitloggen"
 
@@ -260,6 +344,7 @@ msgid "Variables Django Settings"
 msgstr "Django-instellingen"
 
 #: theme/templates/admin/settings_list.html:19
+#: theme/templates/cookiebanner/admin.html:29
 #: theme/templates/cookiebanner/bootstrap5.html:53
 #: theme/templates/home/contact.html:32
 #: theme/templates/incidents/contact_form.html:13
@@ -298,31 +383,66 @@ msgid ""
 "it is kept only until you leave this page."
 msgstr ""
 
+#: theme/templates/cookiebanner/admin.html:20
 #: theme/templates/cookiebanner/bootstrap5.html:44
 msgid "Details"
 msgstr "Details"
 
+#: theme/templates/cookiebanner/admin.html:24
 #: theme/templates/cookiebanner/bootstrap5.html:49
 msgid "Cookies description"
 msgstr "Beschrijving van cookies"
 
+#: theme/templates/cookiebanner/admin.html:32
 #: theme/templates/cookiebanner/bootstrap5.html:56
 #: theme/templates/reporting/add_recommendations.html:107
 #: theme/templates/reporting/recommendations.html:53
 msgid "Description"
 msgstr "Beschrijving"
 
+#: theme/templates/cookiebanner/admin.html:35
 #: theme/templates/cookiebanner/bootstrap5.html:59
 msgid "Content"
 msgstr "Inhoud"
 
+#: theme/templates/cookiebanner/admin.html:38
 #: theme/templates/cookiebanner/bootstrap5.html:62
 msgid "Maximum duration"
 msgstr "Maximale duur"
 
+#: theme/templates/cookiebanner/admin.html:73
 #: theme/templates/cookiebanner/bootstrap5.html:98
 msgid "Accept"
 msgstr "Aanvaarden"
+
+#: theme/templates/emails/email_address_changed.html:4
+#: theme/templates/emails/suggestion_link_user_account.html:9
+msgid "Dear Madam or Sir,"
+msgstr "Geachte heer, mevrouw,"
+
+#: theme/templates/emails/email_address_changed.html:7
+#, python-format
+msgid ""
+"The email address of your %(site_name)s account has been changed by an "
+"administrator. The account now uses %(new_email)s."
+msgstr ""
+
+#: theme/templates/emails/email_address_changed.html:12
+msgid ""
+"This address can no longer be used to sign in. The password and the two-"
+"factor authentication of the account have been reset, and a link to set a "
+"new password has been sent to the new address."
+msgstr ""
+
+#: theme/templates/emails/email_address_changed.html:17
+#, python-format
+msgid "If you did not expect this change, please contact %(contact_email)s."
+msgstr ""
+
+#: theme/templates/emails/email_address_changed.html:22
+#: theme/templates/emails/suggestion_link_user_account.html:53
+msgid "Best regards,"
+msgstr "Met vriendelijke groet,"
 
 #: theme/templates/emails/incident_mass_export.html:4
 #: theme/templates/emails/security_objective_mass_export.html:4
@@ -384,10 +504,6 @@ msgstr "Beveiligingsdoelstellingen"
 msgid "Dear %(operator_admin_name)s,"
 msgstr "Geachte heer of mevrouw %(operator_admin_name)s,"
 
-#: theme/templates/emails/suggestion_link_user_account.html:9
-msgid "Dear Madam or Sir,"
-msgstr "Geachte heer, mevrouw,"
-
 #: theme/templates/emails/suggestion_link_user_account.html:13
 #, python-format
 msgid ""
@@ -438,10 +554,6 @@ msgstr "U mag dit bericht negeren."
 #: theme/templates/emails/suggestion_link_user_account.html:50
 msgid "Thank you."
 msgstr "Bedankt."
-
-#: theme/templates/emails/suggestion_link_user_account.html:53
-msgid "Best regards,"
-msgstr "Met vriendelijke groet,"
 
 #: theme/templates/home/bootstrap.html:50
 msgid "Skip to main content"
@@ -607,7 +719,7 @@ msgstr ""
 "Begrip gedefinieerd in artikel 1 van de Gebruiksvoorwaarden van SERIMA."
 
 #: theme/templates/home/index.html:10
-#: theme/templates/unfold/helpers/welcomemsg.html:12
+#: theme/templates/unfold/helpers/welcomemsg.html:13
 msgid "Home"
 msgstr "Home"
 
@@ -2471,15 +2583,17 @@ msgstr "Zoeken"
 msgid "Saved automatically - Last saved at"
 msgstr "Automatisch opgeslagen - Laatst opgeslagen op"
 
-#: theme/templates/modals/accept_terms.html:9
-#: theme/templates/modals/accept_terms.html:23
+#: theme/templates/modals/accept_terms.html:17
 #: theme/templates/modals/accept_terms.html:27
-#: theme/templates/modals/accept_terms.html:57
+#: theme/templates/modals/accept_terms.html:36
+#: theme/templates/modals/accept_terms.html:58
+#: theme/templates/modals/accept_terms.html:80
 #: theme/templates/registration/signup.html:59
 msgid "Terms of Service"
 msgstr "Algemene gebruiksvoorwaarden"
 
-#: theme/templates/modals/accept_terms.html:67
+#: theme/templates/modals/accept_terms.html:41
+#: theme/templates/modals/accept_terms.html:86
 msgid "Continue"
 msgstr "Verder"
 
@@ -2671,11 +2785,6 @@ msgstr "Project bewerken"
 msgid "New project"
 msgstr "Nieuw project"
 
-#: theme/templates/modals/create_report_project.html:100
-#: theme/templates/modals/review_comment_so_declaration.html:40
-msgid "Save"
-msgstr "Opslaan"
-
 #: theme/templates/modals/create_so_declaration.html:11
 msgid "Create a new security objectives statement"
 msgstr "Nieuwe beveiligingsdoelstellingenverklaring aanmaken"
@@ -2687,21 +2796,6 @@ msgstr "Het incident verwijderen"
 #: theme/templates/modals/delete_incident.html:19
 msgid "Are you sure that you want to delete the incident?"
 msgstr "Weet u zeker dat u het incident wilt verwijderen?"
-
-#: theme/templates/modals/delete_incident.html:29
-#: theme/templates/modals/delete_report_project.html:27
-#: theme/templates/modals/delete_report_recommendation.html:28
-#: theme/templates/modals/delete_so_declaration.html:41
-#: theme/templates/operator/incidents.html:117
-#: theme/templates/operator/incidents.html:120
-#: theme/templates/operator/so_dashboard.html:132
-#: theme/templates/operator/so_dashboard.html:187
-#: theme/templates/regulator/so_dashboard.html:108
-#: theme/templates/regulator/so_dashboard.html:164
-#: theme/templates/reporting/dashboard.html:290
-#: theme/templates/reporting/recommendations.html:78
-msgid "Delete"
-msgstr "Verwijderen"
 
 #: theme/templates/modals/delete_report_project.html:7
 msgid "Confirm Deletion of Project"
@@ -3011,15 +3105,15 @@ msgid "Accessibility statement"
 msgstr "Toegankelijkheidsverklaring"
 
 #: theme/templates/parts/header.html:9
-#: theme/templates/registration/base.html:20
+#: theme/templates/registration/base.html:21
 msgid "Main menu"
 msgstr "Hoofdmenu"
 
-#: theme/templates/parts/header.html:76
+#: theme/templates/parts/header.html:82
 msgid "Settings"
 msgstr "Instellingen"
 
-#: theme/templates/parts/header.html:116
+#: theme/templates/parts/header.html:122
 msgid "Contact"
 msgstr "Aanspreekpunt"
 
@@ -3047,22 +3141,63 @@ msgstr "van"
 msgid "entries"
 msgstr "resultaten"
 
-#: theme/templates/registration/base.html:14
+#: theme/templates/registration/base.html:15
 #: theme/templates/registration/login.html:37
 msgid "Sign in"
 msgstr "Inloggen"
 
-#: theme/templates/registration/base.html:48
+#: theme/templates/registration/base.html:49
 #: theme/templates/registration/login.html:61
 msgid "Login"
 msgstr "Inloggen"
 
-#: theme/templates/registration/base.html:53
+#: theme/templates/registration/base.html:54
 #: theme/templates/registration/login.html:96
 #: theme/templates/registration/signup.html:11
 #: theme/templates/registration/signup.html:66
 msgid "Create account"
 msgstr "Een account aanmaken"
+
+#: theme/templates/registration/email_changed_reset_email.html:3
+#, python-format
+msgid ""
+"An administrator has changed the email address of your account at "
+"%(site_name)s. Your username is now this address: %(email)s"
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:6
+msgid ""
+"For your security, the password and the two-factor authentication of the "
+"account have been reset. Please go to the following page and set a new "
+"password:"
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:10
+#, python-format
+msgid ""
+"This link works once and expires after %(timeout_minutes)s minutes. After "
+"that, ask for a new one with “Password forgotten?” on the login page, with "
+"this address. At your next login, you will set up two-factor authentication "
+"again."
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:13
+#, python-format
+msgid ""
+"If you did not expect this change, do not use the link and contact "
+"%(contact_email)s."
+msgstr ""
+
+#: theme/templates/registration/email_changed_reset_email.html:16
+#: theme/templates/registration/password_reset_email.html:12
+#, python-format
+msgid "The %(site_name)s team"
+msgstr "Het %(site_name)s-team"
+
+#: theme/templates/registration/email_changed_reset_subject.txt:2
+#, python-format
+msgid "The email address of your %(site_name)s account has been changed"
+msgstr ""
 
 #: theme/templates/registration/login.html:27
 msgid "Report an incident <strong>with</strong> account"
@@ -3214,11 +3349,6 @@ msgstr "Uw gebruikersnaam:"
 #: theme/templates/registration/password_reset_email.html:11
 msgid "Thank you for visiting our website!"
 msgstr "Bedankt voor uw bezoek aan onze website!"
-
-#: theme/templates/registration/password_reset_email.html:12
-#, python-format
-msgid "The %(site_name)s team"
-msgstr "Het %(site_name)s-team"
 
 #: theme/templates/registration/password_reset_form.html:14
 msgid "Forgot your password? Enter your email to receive reset instructions."
@@ -3578,6 +3708,14 @@ msgstr "Terug naar Accountbeveiliging"
 msgid "Add Phone Number"
 msgstr "Een telefoonnummer toevoegen"
 
+#: theme/templates/unfold/helpers/edit_inline/inline_delete_undo.html:14
+msgid "This item will be deleted."
+msgstr ""
+
+#: theme/templates/unfold/helpers/edit_inline/inline_delete_undo.html:17
+msgid "Click to cancel"
+msgstr ""
+
 #: theme/templates/unfold/helpers/edit_inline/stacked_title.html:42
 msgid "Show or hide the details"
 msgstr ""
@@ -3602,19 +3740,23 @@ msgstr ""
 msgid "Last page"
 msgstr ""
 
-#: theme/templates/unfold/helpers/welcomemsg.html:29
+#: theme/templates/unfold/helpers/welcomemsg.html:19
+msgid "Toggle navigation"
+msgstr ""
+
+#: theme/templates/unfold/helpers/welcomemsg.html:36
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: theme/templates/unfold/helpers/welcomemsg.html:31
+#: theme/templates/unfold/helpers/welcomemsg.html:38
 #, python-format
 msgid "%(full_result_count)s total"
 msgstr ""
 
-#: theme/templates/unfold/helpers/welcomemsg.html:33
+#: theme/templates/unfold/helpers/welcomemsg.html:40
 msgid "Show all"
 msgstr ""
 

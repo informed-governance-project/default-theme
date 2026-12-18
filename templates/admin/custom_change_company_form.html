@@ -6,6 +6,11 @@
 {% endblock %}
 {% block content %}
   {{ block.super }}
+  {% if delete_unavailable_message %}
+    <p class="delete-unavailable-note">
+      {{ delete_unavailable_message }}
+    </p>
+  {% endif %}
   {% if sector_removal_message %}
     <span id="company-sector-removal-confirm"
           hidden
