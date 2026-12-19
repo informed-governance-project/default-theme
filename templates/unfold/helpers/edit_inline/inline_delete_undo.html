@@ -11,7 +11,13 @@
               {% else %}
                 z-50
               {% endif %}">
-    <span>{% firstof inline_admin_form.form.unlink_message inline_admin_formset.opts.unlink_message _("This item will be deleted.") %}</span>
+    {% comment %}
+      Bound with "with" first: a missing attribute in a filter argument raises instead of resolving
+      to "", and the error then empties the whole change page through {{ block.super }}.
+    {% endcomment %}
+    {% with inline_unlink_message=inline_admin_formset.opts.unlink_message %}
+      <span>{{ inline_admin_form.form.unlink_message|default:inline_unlink_message|default:_("This item will be deleted.") }}</span>
+    {% endwith %}
     <label for="{{ inline_admin_form.deletion_field.field.id_for_label }}"
            class="cursor-pointer font-medium flex gap-1 items-center text-red-600 dark:text-red-500">
       {% trans "Click to cancel" %} <span class="material-symbols-outlined rtl:-scale-x-100">undo</span>
